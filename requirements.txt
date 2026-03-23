@@ -1,0 +1,19 @@
+torch==2.3.0
+transformers
+peft==0.6.2
+datasets
+accelerate
+geoopt
+rdflib
+tqdm
+scikit-learn
+safetensors
+
+# visualization
+umap-learn
+networkx
+matplotlib
+seaborn
+pandas
+adjustText
+wordcloud

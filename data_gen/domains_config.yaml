@@ -1,0 +1,72 @@
+# Domain configuration - only domains with working generators and simulators
+# Verified: 2024-12-01
+#
+# Complexity Formula (fitted on GNN baseline per-domain BCE, r=0.73, p=0.027
+#   against LoFT; rho=0.77, p=0.016):
+#   Difficulty = 0.0078 × T + 0.0061 × I
+#
+# where:
+#   T = N_types  (number of user-defined types)
+#   I = Interdependency = predicate_uses / n_predicates
+#
+# Coefficients are derived by regressing PDDL structural features against
+# the GNN baseline's per-domain NSP BCE loss (a standard, model-independent
+# anchor), then normalizing raw scores to [1, 10].
+#
+# Rationale:
+# 1. Type Diversity (T): More types = richer entity roles = harder to generalize
+# 2. Predicate Coupling (I): Higher interdep = predicates shared across many
+#    actions = broader state entanglement per transition step
+#
+# Raw scores normalized to [1, 10] range where 1=easiest, 10=hardest
+
+domains:
+# Easy (complexity 1-3)
+- name: visitall
+  path: classical-domains/classical/visitall-opt11-strips/domain.pddl
+  complexity: 1.0   # T=1, I=1.67
+
+- name: hanoi
+  path: classical-domains/classical/hanoi/domain.pddl
+  complexity: 1.9   # T=1, I=2.67
+
+- name: ferry
+  path: classical-domains/classical/ferry/domain.pddl
+  complexity: 2.1   # T=1, I=3.00
+
+- name: gripper
+  path: classical-domains/classical/gripper/domain.pddl
+  complexity: 2.3   # T=1, I=3.14
+
+- name: grid
+  path: classical-domains/classical/grid/domain.pddl
+  complexity: 2.7   # T=1, I=3.67
+
+# Medium (complexity 3-6)
+- name: logistics
+  path: classical-domains/classical/logistics98/domain.pddl
+  complexity: 3.7   # T=1, I=4.78
+
+- name: satellite
+  path: classical-domains/classical/satellite/domain.pddl
+  complexity: 5.4   # T=4, I=3.00
+
+# Hard (complexity 6-10)
+- name: driverlog
+  path: classical-domains/classical/driverlog/domain.pddl
+  complexity: 8.0   # T=5, I=4.67
+
+- name: mprime
+  path: classical-domains/classical/mprime/domain.pddl
+  complexity: 8.7   # T=6, I=4.25
+
+- name: rovers
+  path: classical-domains/classical/rovers/domain.pddl
+  complexity: 8.7   # T=7, I=3.00
+
+- name: zenotravel
+  path: classical-domains/classical/zenotravel/domain.pddl
+  complexity: 10.0  # T=5, I=7.00
+
+generation:
+  base_seed: 42

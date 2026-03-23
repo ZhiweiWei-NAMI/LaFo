@@ -1,0 +1,1189 @@
+{
+  "hanoi": {
+    "domain_score": 2.78,
+    "configs": [
+      {
+        "params": {
+          "n_discs": 3
+        },
+        "n_objects": 6,
+        "max_viable_steps": 15,
+        "level": 0,
+        "param_ranges": {
+          "n_discs": [
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "n_discs": 4
+        },
+        "n_objects": 7,
+        "max_viable_steps": 26,
+        "level": 1,
+        "param_ranges": {
+          "n_discs": [
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "params": {
+          "n_discs": 5
+        },
+        "n_objects": 8,
+        "max_viable_steps": 35,
+        "level": 2,
+        "param_ranges": {
+          "n_discs": [
+            5,
+            5
+          ]
+        }
+      },
+      {
+        "params": {
+          "n_discs": 6
+        },
+        "n_objects": 9,
+        "max_viable_steps": 27,
+        "level": 3,
+        "param_ranges": {
+          "n_discs": [
+            6,
+            7
+          ]
+        }
+      }
+    ]
+  },
+  "visitall": {
+    "domain_score": 2.0,
+    "configs": [
+      {
+        "params": {
+          "size": 3,
+          "ratio": 50
+        },
+        "n_objects": 9,
+        "max_viable_steps": 21,
+        "level": 0,
+        "param_ranges": {
+          "size": [
+            3,
+            4
+          ],
+          "ratio": 50
+        }
+      },
+      {
+        "params": {
+          "size": 5,
+          "ratio": 50
+        },
+        "n_objects": 25,
+        "max_viable_steps": 17,
+        "level": 1,
+        "param_ranges": {
+          "size": [
+            5,
+            6
+          ],
+          "ratio": 50
+        }
+      },
+      {
+        "params": {
+          "size": 8,
+          "ratio": 50
+        },
+        "n_objects": 64,
+        "max_viable_steps": 38,
+        "level": 2,
+        "param_ranges": {
+          "size": [
+            7,
+            9
+          ],
+          "ratio": 50
+        }
+      },
+      {
+        "params": {
+          "size": 12,
+          "ratio": 50
+        },
+        "n_objects": 144,
+        "max_viable_steps": 21,
+        "level": 3,
+        "param_ranges": {
+          "size": [
+            10,
+            15
+          ],
+          "ratio": 50
+        }
+      }
+    ]
+  },
+  "ferry": {
+    "domain_score": 4.65,
+    "configs": [
+      {
+        "params": {
+          "locations": 5,
+          "cars": 2
+        },
+        "n_objects": 7,
+        "max_viable_steps": 16,
+        "level": 0,
+        "param_ranges": {
+          "locations": [
+            4,
+            6
+          ],
+          "cars": [
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "locations": 9,
+          "cars": 4
+        },
+        "n_objects": 13,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "locations": [
+            7,
+            12
+          ],
+          "cars": [
+            3,
+            6
+          ]
+        }
+      },
+      {
+        "params": {
+          "locations": 16,
+          "cars": 8
+        },
+        "n_objects": 24,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "locations": [
+            13,
+            20
+          ],
+          "cars": [
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "params": {
+          "locations": 30,
+          "cars": 15
+        },
+        "n_objects": 45,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "locations": [
+            21,
+            40
+          ],
+          "cars": [
+            10,
+            20
+          ]
+        }
+      }
+    ]
+  },
+  "gripper": {
+    "domain_score": 4.74,
+    "configs": [
+      {
+        "params": {
+          "n_balls": 3
+        },
+        "n_objects": 7,
+        "max_viable_steps": 23,
+        "level": 0,
+        "param_ranges": {
+          "n_balls": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "params": {
+          "n_balls": 6
+        },
+        "n_objects": 10,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "n_balls": [
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "params": {
+          "n_balls": 12
+        },
+        "n_objects": 16,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "n_balls": [
+            9,
+            15
+          ]
+        }
+      },
+      {
+        "params": {
+          "n_balls": 23
+        },
+        "n_objects": 27,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "n_balls": [
+            16,
+            30
+          ]
+        }
+      }
+    ]
+  },
+  "satellite": {
+    "domain_score": 7.15,
+    "configs": [
+      {
+        "params": {
+          "satellites": 1,
+          "instruments": 2,
+          "modes": 2,
+          "targets": 2,
+          "observations": 2
+        },
+        "n_objects": 9,
+        "max_viable_steps": 26,
+        "level": 0,
+        "param_ranges": {
+          "satellites": [
+            1,
+            1
+          ],
+          "instruments": [
+            2,
+            2
+          ],
+          "modes": [
+            2,
+            2
+          ],
+          "targets": [
+            2,
+            3
+          ],
+          "observations": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "satellites": 2,
+          "instruments": 2,
+          "modes": 2,
+          "targets": 5,
+          "observations": 6
+        },
+        "n_objects": 19,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "satellites": [
+            2,
+            2
+          ],
+          "instruments": [
+            2,
+            3
+          ],
+          "modes": [
+            2,
+            3
+          ],
+          "targets": [
+            4,
+            6
+          ],
+          "observations": [
+            4,
+            8
+          ]
+        }
+      },
+      {
+        "params": {
+          "satellites": 3,
+          "instruments": 3,
+          "modes": 3,
+          "targets": 9,
+          "observations": 11
+        },
+        "n_objects": 30,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "satellites": [
+            3,
+            4
+          ],
+          "instruments": [
+            3,
+            4
+          ],
+          "modes": [
+            3,
+            4
+          ],
+          "targets": [
+            6,
+            12
+          ],
+          "observations": [
+            8,
+            15
+          ]
+        }
+      },
+      {
+        "params": {
+          "satellites": 5,
+          "instruments": 5,
+          "modes": 4,
+          "targets": 15,
+          "observations": 27
+        },
+        "n_objects": 68,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "satellites": [
+            4,
+            6
+          ],
+          "instruments": [
+            4,
+            6
+          ],
+          "modes": [
+            3,
+            5
+          ],
+          "targets": [
+            10,
+            20
+          ],
+          "observations": [
+            15,
+            40
+          ]
+        }
+      }
+    ]
+  },
+  "logistics": {
+    "domain_score": 14.74,
+    "configs": [
+      {
+        "params": {
+          "airplanes": 1,
+          "cities": 2,
+          "city_size": 2,
+          "packages": 2
+        },
+        "n_objects": 11,
+        "max_viable_steps": 20,
+        "level": 0,
+        "param_ranges": {
+          "airplanes": [
+            1,
+            1
+          ],
+          "cities": [
+            2,
+            2
+          ],
+          "city_size": [
+            2,
+            2
+          ],
+          "packages": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "airplanes": 1,
+          "cities": 3,
+          "city_size": 2,
+          "packages": 5
+        },
+        "n_objects": 18,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "airplanes": [
+            1,
+            2
+          ],
+          "cities": [
+            3,
+            4
+          ],
+          "city_size": [
+            2,
+            3
+          ],
+          "packages": [
+            4,
+            6
+          ]
+        }
+      },
+      {
+        "params": {
+          "airplanes": 2,
+          "cities": 5,
+          "city_size": 3,
+          "packages": 8
+        },
+        "n_objects": 35,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "airplanes": [
+            2,
+            3
+          ],
+          "cities": [
+            4,
+            6
+          ],
+          "city_size": [
+            3,
+            4
+          ],
+          "packages": [
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "params": {
+          "airplanes": 4,
+          "cities": 8,
+          "city_size": 4,
+          "packages": 15
+        },
+        "n_objects": 67,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "airplanes": [
+            3,
+            5
+          ],
+          "cities": [
+            6,
+            10
+          ],
+          "city_size": [
+            3,
+            5
+          ],
+          "packages": [
+            10,
+            20
+          ]
+        }
+      }
+    ]
+  },
+  "driverlog": {
+    "domain_score": 14.9,
+    "configs": [
+      {
+        "params": {
+          "junctions": 4,
+          "drivers": 1,
+          "packages": 2,
+          "trucks": 1
+        },
+        "n_objects": 13,
+        "max_viable_steps": 14,
+        "level": 0,
+        "param_ranges": {
+          "junctions": [
+            4,
+            5
+          ],
+          "drivers": [
+            1,
+            1
+          ],
+          "packages": [
+            2,
+            3
+          ],
+          "trucks": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "params": {
+          "junctions": 7,
+          "drivers": 2,
+          "packages": 5,
+          "trucks": 2
+        },
+        "n_objects": 29,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "junctions": [
+            6,
+            8
+          ],
+          "drivers": [
+            2,
+            2
+          ],
+          "packages": [
+            4,
+            6
+          ],
+          "trucks": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "junctions": 10,
+          "drivers": 3,
+          "packages": 8,
+          "trucks": 3
+        },
+        "n_objects": 40,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "junctions": [
+            9,
+            12
+          ],
+          "drivers": [
+            3,
+            3
+          ],
+          "packages": [
+            6,
+            10
+          ],
+          "trucks": [
+            3,
+            4
+          ]
+        }
+      },
+      {
+        "params": {
+          "junctions": 16,
+          "drivers": 4,
+          "packages": 12,
+          "trucks": 5
+        },
+        "n_objects": 65,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "junctions": [
+            12,
+            20
+          ],
+          "drivers": [
+            4,
+            5
+          ],
+          "packages": [
+            10,
+            15
+          ],
+          "trucks": [
+            4,
+            6
+          ]
+        }
+      }
+    ]
+  },
+  "zenotravel": {
+    "domain_score": 11.18,
+    "configs": [
+      {
+        "params": {
+          "cities": 3,
+          "planes": 1,
+          "people": 2
+        },
+        "n_objects": 13,
+        "max_viable_steps": 32,
+        "level": 0,
+        "param_ranges": {
+          "cities": [
+            3,
+            4
+          ],
+          "planes": [
+            1,
+            1
+          ],
+          "people": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "cities": 6,
+          "planes": 2,
+          "people": 5
+        },
+        "n_objects": 20,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "cities": [
+            5,
+            7
+          ],
+          "planes": [
+            2,
+            2
+          ],
+          "people": [
+            4,
+            6
+          ]
+        }
+      },
+      {
+        "params": {
+          "cities": 10,
+          "planes": 3,
+          "people": 8
+        },
+        "n_objects": 28,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "cities": [
+            8,
+            12
+          ],
+          "planes": [
+            3,
+            4
+          ],
+          "people": [
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "params": {
+          "cities": 16,
+          "planes": 5,
+          "people": 15
+        },
+        "n_objects": 43,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "cities": [
+            12,
+            20
+          ],
+          "planes": [
+            4,
+            6
+          ],
+          "people": [
+            10,
+            20
+          ]
+        }
+      }
+    ]
+  },
+  "rovers": {
+    "domain_score": 15.0,
+    "configs": [
+      {
+        "params": {
+          "rovers": 1,
+          "waypoints": 4,
+          "objectives": 2,
+          "cameras": 1,
+          "goals": 2
+        },
+        "n_objects": 13,
+        "max_viable_steps": 11,
+        "level": 0,
+        "param_ranges": {
+          "rovers": [
+            1,
+            1
+          ],
+          "waypoints": [
+            4,
+            5
+          ],
+          "objectives": [
+            2,
+            2
+          ],
+          "cameras": [
+            1,
+            1
+          ],
+          "goals": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "rovers": 2,
+          "waypoints": 7,
+          "objectives": 3,
+          "cameras": 2,
+          "goals": 5
+        },
+        "n_objects": 21,
+        "max_viable_steps": 50,
+        "level": 1,
+        "param_ranges": {
+          "rovers": [
+            2,
+            2
+          ],
+          "waypoints": [
+            6,
+            8
+          ],
+          "objectives": [
+            3,
+            4
+          ],
+          "cameras": [
+            2,
+            2
+          ],
+          "goals": [
+            4,
+            6
+          ]
+        }
+      },
+      {
+        "params": {
+          "rovers": 3,
+          "waypoints": 10,
+          "objectives": 5,
+          "cameras": 3,
+          "goals": 8
+        },
+        "n_objects": 28,
+        "max_viable_steps": 50,
+        "level": 2,
+        "param_ranges": {
+          "rovers": [
+            3,
+            3
+          ],
+          "waypoints": [
+            8,
+            12
+          ],
+          "objectives": [
+            4,
+            6
+          ],
+          "cameras": [
+            3,
+            3
+          ],
+          "goals": [
+            6,
+            10
+          ]
+        }
+      },
+      {
+        "params": {
+          "rovers": 4,
+          "waypoints": 15,
+          "objectives": 8,
+          "cameras": 4,
+          "goals": 12
+        },
+        "n_objects": 39,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "rovers": [
+            4,
+            5
+          ],
+          "waypoints": [
+            12,
+            18
+          ],
+          "objectives": [
+            6,
+            10
+          ],
+          "cameras": [
+            4,
+            5
+          ],
+          "goals": [
+            10,
+            15
+          ]
+        }
+      }
+    ]
+  },
+  "grid": {
+    "domain_score": 9.23,
+    "configs": [
+      {
+        "params": {
+          "x": 3,
+          "y": 3,
+          "types": 2,
+          "keys": 2,
+          "locks": 2,
+          "prob": 50
+        },
+        "n_objects": 13,
+        "max_viable_steps": 41,
+        "level": 0,
+        "param_ranges": {
+          "x": [
+            3,
+            4
+          ],
+          "y": [
+            3,
+            4
+          ],
+          "types": [
+            2,
+            2
+          ],
+          "keys": [
+            2,
+            3
+          ],
+          "locks": [
+            2,
+            3
+          ],
+          "prob": 50
+        }
+      },
+      {
+        "params": {
+          "x": 5,
+          "y": 5,
+          "types": 3,
+          "keys": 4,
+          "locks": 4,
+          "prob": 50
+        },
+        "n_objects": 32,
+        "max_viable_steps": 13,
+        "level": 1,
+        "param_ranges": {
+          "x": [
+            5,
+            6
+          ],
+          "y": [
+            5,
+            6
+          ],
+          "types": [
+            3,
+            3
+          ],
+          "keys": [
+            3,
+            5
+          ],
+          "locks": [
+            3,
+            5
+          ],
+          "prob": 50
+        }
+      },
+      {
+        "params": {
+          "x": 8,
+          "y": 8,
+          "types": 4,
+          "keys": 6,
+          "locks": 6,
+          "prob": 50
+        },
+        "n_objects": 74,
+        "max_viable_steps": 29,
+        "level": 2,
+        "param_ranges": {
+          "x": [
+            7,
+            9
+          ],
+          "y": [
+            7,
+            9
+          ],
+          "types": [
+            4,
+            4
+          ],
+          "keys": [
+            5,
+            8
+          ],
+          "locks": [
+            5,
+            8
+          ],
+          "prob": 50
+        }
+      },
+      {
+        "params": {
+          "x": 11,
+          "y": 11,
+          "types": 5,
+          "keys": 10,
+          "locks": 10,
+          "prob": 50
+        },
+        "n_objects": 127,
+        "max_viable_steps": 13,
+        "level": 3,
+        "param_ranges": {
+          "x": [
+            10,
+            12
+          ],
+          "y": [
+            10,
+            12
+          ],
+          "types": [
+            5,
+            6
+          ],
+          "keys": [
+            8,
+            12
+          ],
+          "locks": [
+            8,
+            12
+          ],
+          "prob": 50
+        }
+      }
+    ]
+  },
+  "mprime": {
+    "domain_score": 8.0,
+    "configs": [
+      {
+        "params": {
+          "locations": 3,
+          "max_fuel": 3,
+          "max_space": 2,
+          "vehicles": 1,
+          "cargos": 2
+        },
+        "n_objects": 13,
+        "max_viable_steps": 10,
+        "level": 0,
+        "param_ranges": {
+          "locations": [
+            3,
+            4
+          ],
+          "max_fuel": [
+            3,
+            3
+          ],
+          "max_space": [
+            2,
+            2
+          ],
+          "vehicles": [
+            1,
+            1
+          ],
+          "cargos": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "params": {
+          "locations": 5,
+          "max_fuel": 4,
+          "max_space": 3,
+          "vehicles": 2,
+          "cargos": 4
+        },
+        "n_objects": 20,
+        "max_viable_steps": 43,
+        "level": 1,
+        "param_ranges": {
+          "locations": [
+            5,
+            6
+          ],
+          "max_fuel": [
+            4,
+            4
+          ],
+          "max_space": [
+            3,
+            3
+          ],
+          "vehicles": [
+            2,
+            2
+          ],
+          "cargos": [
+            3,
+            5
+          ]
+        }
+      },
+      {
+        "params": {
+          "locations": 8,
+          "max_fuel": 5,
+          "max_space": 3,
+          "vehicles": 2,
+          "cargos": 6
+        },
+        "n_objects": 26,
+        "max_viable_steps": 42,
+        "level": 2,
+        "param_ranges": {
+          "locations": [
+            7,
+            10
+          ],
+          "max_fuel": [
+            5,
+            5
+          ],
+          "max_space": [
+            3,
+            4
+          ],
+          "vehicles": [
+            2,
+            3
+          ],
+          "cargos": [
+            5,
+            8
+          ]
+        }
+      },
+      {
+        "params": {
+          "locations": 12,
+          "max_fuel": 6,
+          "max_space": 4,
+          "vehicles": 3,
+          "cargos": 10
+        },
+        "n_objects": 37,
+        "max_viable_steps": 50,
+        "level": 3,
+        "param_ranges": {
+          "locations": [
+            10,
+            15
+          ],
+          "max_fuel": [
+            6,
+            6
+          ],
+          "max_space": [
+            4,
+            5
+          ],
+          "vehicles": [
+            3,
+            4
+          ],
+          "cargos": [
+            8,
+            12
+          ]
+        }
+      }
+    ]
+  }
+}

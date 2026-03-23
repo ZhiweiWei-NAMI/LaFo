@@ -1,0 +1,683 @@
+@prefix aero: <http://example.org/aero#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <http://example.org/aero/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/aero/core>
+  a owl:Ontology ;
+  rdfs:label "AERO Core Concepts Ontology"@en , "AERO 核心概念本体"@zh ;
+  rdfs:comment "Core, SOSA-style minimal vocabulary for low-altitude autonomous systems. Provides reusable classes and relations for object/configuration/result/processing separation, spatiotemporal anchoring, quality/uncertainty, and computable constraints and authorizations."@en ;
+  owl:versionIRI <http://example.org/aero/core/1.0.0> ;
+  owl:imports
+      <http://www.w3.org/ns/sosa/> ,
+      <http://www.w3.org/ns/prov-o-20130430> ,
+      <http://www.opengis.net/ont/geosparql> ,
+      <http://www.w3.org/2006/time#2016> ,
+      <http://qudt.org/2.1/schema/qudt> .
+
+#################################################################
+# Core classes (aligned to SOSA/PROV/Time/GeoSPARQL where possible)
+#################################################################
+
+aero:Agent a owl:Class ;
+  owl:equivalentClass prov:Agent ;
+  rdfs:label "Agent"@en , "行动体"@zh ;
+  rdfs:comment "An entity that can act, e.g., a person, organization, service, or system component."@en .
+
+aero:SoftwareService a owl:Class ;
+  rdfs:subClassOf prov:SoftwareAgent ;
+  rdfs:label "Software Service"@en , "软件服务"@zh ;
+  rdfs:comment "A software-based agent providing capabilities (e.g., UTM/USSP, data fusion, authorization broker)."@en .
+
+aero:Activity a owl:Class ;
+  owl:equivalentClass prov:Activity ;
+  rdfs:label "Activity"@en , "活动"@zh ;
+  rdfs:comment "Something that occurs over time and acts upon or with entities; includes mission execution, processing steps, checks."@en .
+
+aero:Procedure a owl:Class ;
+  owl:equivalentClass sosa:Procedure ;
+  rdfs:subClassOf prov:Plan ;
+  rdfs:label "Procedure"@en , "流程/方法"@zh ;
+  rdfs:comment "A method, algorithm, or plan that guides how an activity or observation is carried out."@en .
+
+aero:Artifact a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Artifact"@en , "信息制品/工件"@zh ;
+  rdfs:comment "A concrete information or physical artifact, such as a data product, document, configuration file."@en .
+
+aero:Asset a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Asset"@en , "资产"@zh ;
+  rdfs:comment "A platform, vehicle, device, or other physical asset that can be configured and operated."@en .
+
+aero:Platform a owl:Class ;
+  rdfs:subClassOf aero:Asset , sosa:Platform ;
+  rdfs:label "Platform"@en , "平台"@zh ;
+  rdfs:comment "A physical or logical platform that hosts sensors and payloads (e.g., UAV, ground vehicle, vertiport system)."@en .
+
+aero:Component a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Component"@en , "组件"@zh ;
+  rdfs:comment "A constituent element of an asset or system (e.g., engine, battery, radio)."@en .
+
+aero:Payload a owl:Class ;
+  rdfs:subClassOf aero:Component ;
+  rdfs:label "Payload"@en , "载荷"@zh ;
+  rdfs:comment "A carried component providing mission capability (e.g., LiDAR, camera, package pod)."@en .
+
+aero:Configuration a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Configuration"@en , "配置"@zh ;
+  rdfs:comment "A context-specific setup or parameterization applied to an asset or activity for a run."@en .
+
+aero:State a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "State"@en , "状态"@zh ;
+  rdfs:comment "A time-indexed condition (e.g., location, energy reserve, link quality) with possible uncertainty."@en .
+
+aero:Observation a owl:Class ;
+  owl:equivalentClass sosa:Observation ;
+  rdfs:label "Observation"@en , "观测"@zh ;
+  rdfs:comment "An act of observing/estimating a property of a feature-of-interest at a time, yielding a result."@en .
+
+aero:Result a owl:Class ;
+  owl:equivalentClass sosa:Result ;
+  rdfs:label "Result"@en , "结果"@zh ;
+  rdfs:comment "The value or artifact resulting from an observation or processing step (e.g., numeric vector, file)."@en .
+
+aero:FeatureOfInterest a owl:Class ;
+  owl:equivalentClass sosa:FeatureOfInterest ;
+  rdfs:label "Feature of Interest"@en , "关注对象"@zh ;
+  rdfs:comment "The entity whose property is being observed (e.g., airspace volume, bird flock, route)."@en .
+
+aero:Sensor a owl:Class ;
+  owl:equivalentClass sosa:Sensor ;
+  rdfs:label "Sensor"@en , "传感器"@zh .
+
+aero:Quality a owl:Class ;
+  rdfs:label "Quality Assertion"@en , "质量断言"@zh ;
+  rdfs:comment "A multi-dimensional quality descriptor (e.g., calibration version, signature status, freshness, resolution)."@en .
+
+aero:Uncertainty a owl:Class ;
+  rdfs:label "Uncertainty"@en , "不确定性"@zh ;
+  rdfs:comment "A formal description of uncertainty (e.g., bounds, covariance, probability mass) attached to results, states, or geometries."@en .
+
+aero:Zone a owl:Class ;
+  rdfs:subClassOf geo:Feature ;
+  rdfs:label "Zone"@en , "区域"@zh ;
+  rdfs:comment "A spatial region used for operations, regulation, or planning (e.g., airspace cell, geofence)."@en .
+
+aero:Volume a owl:Class ;
+  rdfs:subClassOf aero:Zone ;
+  rdfs:label "Volume"@en , "体积区域"@zh ;
+  rdfs:comment "A 3D spatial region with explicit referencing of altitude/CRS and possible occupancy probability."@en .
+
+aero:ProbabilityVolume a owl:Class ;
+  rdfs:subClassOf aero:Volume ;
+  rdfs:label "Probabilistic Occupancy Volume"@en , "概率占据体积"@zh ;
+  rdfs:comment "A time-indexed 3D volume whose interior encodes occupancy probabilities (e.g., bird flock hazard)."@en .
+
+aero:Trajectory a owl:Class ;
+  rdfs:subClassOf geo:Feature ;
+  rdfs:label "Trajectory"@en , "轨迹"@zh ;
+  rdfs:comment "A path representation for a moving entity (e.g., flown track, planned route)."@en .
+
+aero:RouteSegment a owl:Class ;
+  rdfs:subClassOf aero:Trajectory ;
+  rdfs:label "Route Segment"@en , "航段"@zh .
+
+aero:Geometry a owl:Class ;
+  owl:equivalentClass geo:Geometry ;
+  rdfs:label "Geometry"@en , "几何"@zh .
+
+aero:TimeInterval a owl:Class ;
+  owl:equivalentClass time:Interval ;
+  rdfs:label "Time Interval"@en , "时间区间"@zh .
+
+aero:TemporalEntity a owl:Class ;
+  owl:equivalentClass time:TemporalEntity ;
+  rdfs:label "Temporal Entity"@en , "时间实体"@zh .
+
+aero:Constraint a owl:Class ;
+  rdfs:label "Constraint"@en , "约束"@zh ;
+  rdfs:comment "A computable restriction/condition over entities, activities, or environments."@en .
+
+aero:Provision a owl:Class ;
+  rdfs:label "Provision (Norm Atom)"@en , "规范条款原子"@zh ;
+  rdfs:comment "An atomic normative element such as obligation, prohibition, or right (to be specialized in LRO)."@en .
+
+aero:Authorization a owl:Class ;
+  rdfs:subClassOf prov:Entity ;
+  rdfs:label "Authorization"@en , "授权"@zh ;
+  rdfs:comment "A static or dynamic permission instance, potentially short-lived and service-issued."@en .
+
+aero:AltitudeReference a owl:Class ;
+  rdfs:label "Altitude Reference"@en , "高度基准"@zh ;
+  rdfs:comment "Reference for altitude measurements (e.g., AGL, MSL, Ellipsoid)."@en .
+
+aero:AGL a aero:AltitudeReference , owl:NamedIndividual ;
+  rdfs:label "Above Ground Level"@en , "相对地面高度"@zh .
+
+aero:MSL a aero:AltitudeReference , owl:NamedIndividual ;
+  rdfs:label "Mean Sea Level"@en , "平均海平面高度"@zh .
+
+aero:ELLIPSOID a aero:AltitudeReference , owl:NamedIndividual ;
+  rdfs:label "Ellipsoidal Height"@en , "椭球高"@zh .
+
+#################################################################
+# Core object properties (with mappings)
+#################################################################
+
+aero:hasPart a owl:ObjectProperty , owl:TransitiveProperty ;
+  rdfs:label "has part"@en , "具有部件"@zh ;
+  rdfs:comment "Generic mereology. Prefer hasComponent for engineered systems."@en .
+
+aero:partOf a owl:ObjectProperty ;
+  rdfs:label "part of"@en , "属于…的部分"@zh ;
+  owl:inverseOf aero:hasPart .
+
+aero:hasComponent a owl:ObjectProperty ;
+  rdfs:label "has component"@en , "有组件"@zh ;
+  rdfs:subPropertyOf aero:hasPart ;
+  rdfs:domain aero:Asset ;
+  rdfs:range aero:Component .
+
+aero:isComponentOf a owl:ObjectProperty ;
+  rdfs:label "is component of"@en , "是…的组件"@zh ;
+  owl:inverseOf aero:hasComponent .
+
+aero:hasPayload a owl:ObjectProperty ;
+  rdfs:label "has payload"@en , "有载荷"@zh ;
+  rdfs:subPropertyOf aero:hasComponent ;
+  rdfs:domain aero:Asset ;
+  rdfs:range aero:Payload .
+
+aero:hasConfiguration a owl:ObjectProperty ;
+  rdfs:label "has configuration"@en , "具有配置"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range aero:Configuration ;
+  rdfs:comment "Binds an asset or activity to the concrete setup used for a run."@en .
+
+aero:hasState a owl:ObjectProperty ;
+  rdfs:label "has state"@en , "具有状态"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range aero:State .
+
+aero:hasGeometry a owl:ObjectProperty ;
+  rdfs:label "has geometry"@en , "具有几何"@zh ;
+  rdfs:subPropertyOf geo:hasGeometry ;
+  rdfs:domain geo:Feature ;
+  rdfs:range geo:Geometry .
+
+aero:hasCRS a owl:ObjectProperty ;
+  rdfs:label "has CRS"@en , "具有坐标参考系"@zh ;
+  rdfs:subPropertyOf geo:hasCRS ;
+  rdfs:domain geo:Geometry ;
+  rdfs:range geo:SpatialReferenceSystem .
+
+aero:hasAltitudeReference a owl:ObjectProperty ;
+  rdfs:label "has altitude reference"@en , "具有高度基准"@zh ;
+  rdfs:domain geo:Geometry ;
+  rdfs:range aero:AltitudeReference .
+
+aero:hasRouteSegment a owl:ObjectProperty ;
+  rdfs:label "has route segment"@en , "包含航段"@zh ;
+  rdfs:domain aero:Trajectory ;
+  rdfs:range aero:RouteSegment .
+
+# Observation pattern (SOSA-aligned)
+aero:observedProperty a owl:ObjectProperty ;
+  rdfs:label "observed property"@en , "观测属性"@zh ;
+  owl:equivalentProperty sosa:observedProperty ;
+  rdfs:domain aero:Observation .
+
+aero:featureOfInterest a owl:ObjectProperty ;
+  rdfs:label "feature of interest"@en , "关注对象"@zh ;
+  owl:equivalentProperty sosa:featureOfInterest ;
+  rdfs:domain aero:Observation ;
+  rdfs:range aero:FeatureOfInterest .
+
+aero:hasResult a owl:ObjectProperty ;
+  rdfs:label "has result"@en , "具有结果"@zh ;
+  owl:equivalentProperty sosa:hasResult ;
+  rdfs:domain aero:Observation ;
+  rdfs:range aero:Result .
+
+aero:madeBySensor a owl:ObjectProperty ;
+  rdfs:label "made by sensor"@en , "由传感器产生"@zh ;
+  owl:equivalentProperty sosa:madeBySensor ;
+  rdfs:domain aero:Observation ;
+  rdfs:range aero:Sensor .
+
+aero:madeByAgent a owl:ObjectProperty ;
+  rdfs:label "made by agent"@en , "由行动体执行"@zh ;
+  rdfs:subPropertyOf prov:wasAssociatedWith ;
+  rdfs:domain owl:Thing ;
+  rdfs:range aero:Agent ;
+  rdfs:comment "Associate an activity or observation with a responsible agent (person/org/service)."@en .
+
+aero:resultTime a owl:DatatypeProperty ;
+  rdfs:label "result time"@en , "结果时间"@zh ;
+  rdfs:subPropertyOf sosa:resultTime ;
+  rdfs:domain aero:Observation ;
+  rdfs:range xsd:dateTime .
+
+aero:phenomenonTime a owl:DatatypeProperty ;
+  rdfs:label "phenomenon time"@en , "现象时间"@zh ;
+  rdfs:subPropertyOf sosa:phenomenonTime ;
+  rdfs:domain aero:Observation ;
+  rdfs:range xsd:dateTime .
+
+# Quality and uncertainty
+aero:hasQuality a owl:ObjectProperty ;
+  rdfs:label "has quality assertion"@en , "具有质量断言"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range aero:Quality .
+
+aero:hasUncertainty a owl:ObjectProperty ;
+  rdfs:label "has uncertainty"@en , "具有不确定性"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range aero:Uncertainty .
+
+aero:hasQuantityValue a owl:ObjectProperty ;
+  rdfs:label "has quantity value"@en , "具有量值"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range qudt:QuantityValue ;
+  rdfs:comment "Attach a QUDT QuantityValue to results/states/configuration fields."@en .
+
+# Provenance alignment
+aero:generatedBy a owl:ObjectProperty ;
+  rdfs:label "generated by"@en , "由…生成"@zh ;
+  rdfs:subPropertyOf prov:wasGeneratedBy ;
+  rdfs:domain owl:Thing ;
+  rdfs:range prov:Activity .
+
+aero:derivedFrom a owl:ObjectProperty ;
+  rdfs:label "derived from"@en , "派生自"@zh ;
+  rdfs:subPropertyOf prov:wasDerivedFrom ;
+  rdfs:domain owl:Thing ;
+  rdfs:range prov:Entity .
+
+aero:wasAttributedTo a owl:ObjectProperty ;
+  rdfs:label "was attributed to"@en , "归因于"@zh ;
+  rdfs:subPropertyOf prov:wasAttributedTo ;
+  rdfs:domain prov:Entity ;
+  rdfs:range prov:Agent .
+
+# Spatiotemporal scoping
+aero:validDuring a owl:ObjectProperty ;
+  rdfs:label "valid during"@en , "有效时间范围"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range time:TemporalEntity .
+
+aero:validIn a owl:ObjectProperty ;
+  rdfs:label "valid in (spatial)"@en , "有效空间范围"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range geo:Feature .
+
+# Constraints, provisions, and authorization
+aero:appliesTo a owl:ObjectProperty ;
+  rdfs:label "applies to"@en , "适用于"@zh ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( aero:Constraint aero:Provision ) ] ;
+  rdfs:range owl:Thing ;
+  rdfs:comment "Bind a constraint/provision to the regulated/affected entity or activity."@en .
+
+aero:appliesIn a owl:ObjectProperty ;
+  rdfs:label "applies in scope"@en , "适用范围"@zh ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( aero:Constraint aero:Provision ) ] ;
+  rdfs:range owl:Thing ;
+  rdfs:comment "Use together with validDuring/validIn to capture temporal and spatial scope."@en .
+
+aero:authorizedBy a owl:ObjectProperty ;
+  rdfs:label "authorized by"@en , "由…授权"@zh ;
+  rdfs:domain aero:Authorization ;
+  rdfs:range aero:Agent ;
+  rdfs:subPropertyOf prov:wasAttributedTo .
+
+aero:violates a owl:ObjectProperty ;
+  rdfs:label "violates"@en , "违反"@zh ;
+  rdfs:domain owl:Thing ;
+  rdfs:range aero:Provision ;
+  rdfs:comment "Indicates a violation of a provision by an activity, state, or artifact."@en .
+
+#################################################################
+# Core datatype properties
+#################################################################
+
+aero:occupancyProbability a owl:DatatypeProperty ;
+  rdfs:label "occupancy probability"@en , "占据概率"@zh ;
+  rdfs:domain aero:ProbabilityVolume ;
+  rdfs:range xsd:double ;
+  rdfs:comment "Probability mass (0..1) associated with the interior of a probabilistic volume at a given time/altitude band."@en .
+
+aero:freshness a owl:DatatypeProperty ;
+  rdfs:label "freshness (seconds)"@en , "新鲜度(秒)"@zh ;
+  rdfs:domain aero:Quality ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Age of data since production/observation."@en .
+
+aero:resolution a owl:DatatypeProperty ;
+  rdfs:label "spatial/temporal resolution"@en , "分辨率"@zh ;
+  rdfs:domain aero:Quality ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Resolution descriptor (e.g., 100m, 1s); pair with qudt:QuantityValue when numeric."@en .
+
+#################################################################
+# Helpful labels and notes
+#################################################################
+
+aero:hasComponent rdfs:comment "Modularizes engineered systems; enables reuse and clear provenance across assets and payloads."@en .
+aero:hasConfiguration rdfs:comment "Separates 'who/what' from 'how used this time' to avoid redundancy and enable reproducibility."@en .
+aero:hasQuality rdfs:comment "Quality is multi-dimensional; prefer explicit facets over a single score."@en .
+aero:hasUncertainty rdfs:comment "Attach formal uncertainty to observations, states, or geometries for risk-aware reasoning."@en .
+aero:hasCRS rdfs:comment "Make CRS explicit to avoid MSL/AGL or ellipsoid confusion; use GeoSPARQL 1.1 semantics where possible."@en .
+
+#################################################################
+# SHACL Shapes (结构/内容门禁、对齐治理)
+#################################################################
+
+# Observation must have FOI, resultTime, hasResult, madeBySensor; resultTime >= phenomenonTime
+shapes:ObservationShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Observation ;
+  sh:property [
+    sh:path sosa:featureOfInterest ;
+    sh:class aero:FeatureOfInterest ;
+    sh:minCount 1 ;
+    sh:message "Observation must have a FeatureOfInterest (aero:FeatureOfInterest)."@en ,
+               "Observation 必须指向一个关注对象（aero:FeatureOfInterest）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path sosa:hasResult ;
+    sh:class aero:Result ;
+    sh:minCount 1 ;
+    sh:message "Observation must link to a Result (aero:Result)."@en ,
+               "Observation 必须关联一个结果（aero:Result）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path sosa:madeBySensor ;
+    sh:class sosa:Sensor ;
+    sh:minCount 1 ;
+    sh:message "Observation must specify the Sensor (sosa:Sensor) that made it."@en ,
+               "Observation 必须指明产生它的传感器（sosa:Sensor）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path sosa:resultTime ;
+    sh:datatype xsd:dateTime ;
+    sh:minCount 1 ;
+    sh:message "Observation must have sosa:resultTime (xsd:dateTime)."@en ,
+               "Observation 必须具有 sosa:resultTime（xsd:dateTime）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path sosa:observedProperty ;
+    sh:minCount 1 ;
+    sh:message "Observation should specify an observedProperty."@en ,
+               "Observation 应指定 observedProperty。"@zh ;
+    sh:severity sh:Warning
+  ] ;
+  sh:sparql [
+    sh:message "resultTime must be >= phenomenonTime."@en ,
+               "结果时间必须不早于现象时间。"@zh ;
+    sh:select """
+      PREFIX sosa: <http://www.w3.org/ns/sosa/>
+      PREFIX aero: <http://example.org/aero#>
+      SELECT $this WHERE {
+        OPTIONAL { $this sosa:resultTime ?rt . }
+        OPTIONAL { $this aero:resultTime ?rtA . }
+        OPTIONAL { $this sosa:phenomenonTime ?pt . }
+        OPTIONAL { $this aero:phenomenonTime ?ptA . }
+        BIND (COALESCE(?rt, ?rtA) AS ?rtt)
+        BIND (COALESCE(?pt, ?ptA) AS ?pht)
+        FILTER(BOUND(?rtt) && BOUND(?pht) && ?rtt < ?pht)
+      }
+    """ ;
+  ] .
+
+# Result that has a QuantityValue must include qudt:numericValue and qudt:unit
+shapes:ResultQuantityShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Result ;
+  sh:property [
+    sh:path aero:hasQuantityValue ;
+    sh:node shapes:QuantityValueShape ;
+    sh:message "aero:hasQuantityValue must point to a well-formed qudt:QuantityValue."@en ,
+               "aero:hasQuantityValue 必须指向结构完整的 qudt:QuantityValue。"@zh ;
+    sh:severity sh:Violation
+  ] .
+
+shapes:QuantityValueShape
+  a sh:NodeShape ;
+  sh:targetClass qudt:QuantityValue ;
+  sh:property [
+    sh:path qudt:numericValue ;
+    sh:minCount 1 ;
+    sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:double ] [ sh:datatype xsd:float ] [ sh:datatype xsd:integer ] ) ;
+    sh:message "qudt:QuantityValue requires qudt:numericValue with numeric datatype."@en ,
+               "qudt:QuantityValue 必须具有数值类型的 qudt:numericValue。"@zh ;
+  ] ;
+  sh:property [
+    sh:path qudt:unit ;
+    sh:minCount 1 ;
+    sh:message "qudt:QuantityValue requires qudt:unit."@en ,
+               "qudt:QuantityValue 必须具有 qudt:unit。"@zh ;
+  ] .
+
+# Volume must have exactly one geometry, whose geometry must declare CRS, altitude reference and WKT
+shapes:VolumeShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Volume ;
+  sh:property [
+    sh:path aero:hasGeometry ;
+    sh:minCount 1 ; sh:maxCount 1 ;
+    sh:node shapes:GeometryWithCRSAndAltShape ;
+    sh:message "Volume must have exactly one geometry with CRS, altitude reference and WKT."@en ,
+               "Volume 必须具有且仅具有一个几何，并声明 CRS、高度基准与WKT。"@zh ;
+  ] .
+
+# ProbabilityVolume occupancy probability in [0,1]
+shapes:ProbabilityVolumeShape
+  a sh:NodeShape ;
+  sh:targetClass aero:ProbabilityVolume ;
+  sh:property [
+    sh:path aero:occupancyProbability ;
+    sh:datatype xsd:double ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+    sh:message "occupancyProbability must be in [0,1]."@en ,
+               "occupancyProbability 必须位于 [0,1]。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:hasGeometry ;
+    sh:minCount 1 ;
+    sh:node shapes:GeometryWithCRSAndAltShape ;
+    sh:message "ProbabilityVolume must provide geometry with CRS and altitude ref."@en ,
+               "ProbabilityVolume 必须提供带CRS与高度基准的几何。"@zh ;
+  ] .
+
+# Trajectory geometry must be LINESTRING or MULTILINESTRING and include CRS, altitude ref
+shapes:TrajectoryShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Trajectory ;
+  sh:property [
+    sh:path aero:hasGeometry ;
+    sh:minCount 1 ;
+    sh:node shapes:LineGeometryShape ;
+    sh:message "Trajectory must have geometry in WKT as LINESTRING/MULTILINESTRING with CRS and altitude reference."@en ,
+               "Trajectory 必须具有 WKT 几何（LINESTRING/MULTILINESTRING），并声明CRS与高度基准。"@zh ;
+  ] .
+
+# Geometry must have WKT, CRS, and altitude reference in {AGL, MSL, ELLIPSOID}
+shapes:GeometryWithCRSAndAltShape
+  a sh:NodeShape ;
+  sh:targetClass geo:Geometry ;
+  sh:property [
+    sh:path geo:asWKT ;
+    sh:datatype geo:wktLiteral ;
+    sh:minCount 1 ;
+    sh:message "Geometry must include geo:asWKT (geo:wktLiteral)."@en ,
+               "Geometry 必须包含 geo:asWKT（geo:wktLiteral）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:hasCRS ;
+    sh:minCount 1 ;
+    sh:message "Geometry must declare CRS via aero:hasCRS."@en ,
+               "Geometry 必须通过 aero:hasCRS 声明坐标参考系。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:hasAltitudeReference ;
+    sh:minCount 1 ;
+    sh:in ( aero:AGL aero:MSL aero:ELLIPSOID ) ;
+    sh:message "Geometry must declare altitude reference (AGL|MSL|ELLIPSOID)."@en ,
+               "Geometry 必须声明高度基准（AGL|MSL|ELLIPSOID）。"@zh ;
+  ] .
+
+# LineString/MultiLineString pattern check on WKT
+shapes:LineGeometryShape
+  a sh:NodeShape ;
+  sh:targetClass geo:Geometry ;
+  sh:property [
+    sh:path geo:asWKT ;
+    sh:datatype geo:wktLiteral ;
+    sh:pattern "(?i)^\\s*(LINESTRING|MULTILINESTRING)\\s*\\(.*\\)" ;
+    sh:flags "s" ;
+    sh:message "WKT must be LINESTRING or MULTILINESTRING."@en ,
+               "WKT 必须为 LINESTRING 或 MULTILINESTRING。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:hasCRS ;
+    sh:minCount 1 ;
+    sh:message "Trajectory geometry must specify CRS."@en ,
+               "轨迹几何必须指定 CRS。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:hasAltitudeReference ;
+    sh:minCount 1 ;
+    sh:in ( aero:AGL aero:MSL aero:ELLIPSOID ) ;
+    sh:message "Trajectory geometry must specify altitude reference (AGL|MSL|ELLIPSOID)."@en ,
+               "轨迹几何必须指定高度基准（AGL|MSL|ELLIPSOID）。"@zh ;
+  ] .
+
+# Authorization must have authorizedBy (Agent) and validDuring (time:Interval)
+shapes:AuthorizationShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Authorization ;
+  sh:property [
+    sh:path aero:authorizedBy ;
+    sh:class aero:Agent ;
+    sh:minCount 1 ;
+    sh:message "Authorization requires aero:authorizedBy (aero:Agent)."@en ,
+               "Authorization 必须具有 aero:authorizedBy（aero:Agent）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:validDuring ;
+    sh:class time:TemporalEntity ;
+    sh:minCount 1 ;
+    sh:message "Authorization requires aero:validDuring (time:TemporalEntity)."@en ,
+               "Authorization 必须具有 aero:validDuring（time:TemporalEntity）。"@zh ;
+  ] .
+
+# Time interval completeness: either (hasBeginning & hasEnd) or (hasDuration)
+shapes:TimeIntervalShape
+  a sh:NodeShape ;
+  sh:targetClass time:Interval ;
+  sh:or (
+    [ sh:and (
+        [ sh:property [ sh:path time:hasBeginning ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path time:hasEnd ; sh:minCount 1 ] ]
+      ) ]
+    [ sh:property [ sh:path time:hasDuration ; sh:minCount 1 ] ]
+  ) ;
+  sh:message "time:Interval must have both hasBeginning & hasEnd, or a hasDuration."@en ,
+             "time:Interval 必须同时具有 hasBeginning 与 hasEnd，或具有 hasDuration。"@zh .
+
+# Asset-component consistency: components must be aero:Component; payloads must be aero:Payload
+shapes:AssetComponentsShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Asset ;
+  sh:property [
+    sh:path aero:hasComponent ;
+    sh:class aero:Component ;
+    sh:message "aero:hasComponent objects must be aero:Component."@en ,
+               "aero:hasComponent 的对象必须是 aero:Component。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:hasPayload ;
+    sh:class aero:Payload ;
+    sh:message "aero:hasPayload objects must be aero:Payload."@en ,
+               "aero:hasPayload 的对象必须是 aero:Payload。"@zh ;
+  ] .
+
+# Provision must bind to at least one appliesTo, and have at least one scope (appliesIn or validDuring/validIn)
+shapes:ProvisionShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Provision ;
+  sh:property [
+    sh:path aero:appliesTo ;
+    sh:minCount 1 ;
+    sh:message "Provision must declare at least one aero:appliesTo target."@en ,
+               "Provision 必须声明至少一个 aero:appliesTo 目标。"@zh ;
+  ] ;
+  sh:or (
+    [ sh:property [ sh:path aero:appliesIn ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path aero:validDuring ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path aero:validIn ; sh:minCount 1 ] ]
+  ) ;
+  sh:message "Provision should have spatial/temporal scope: appliesIn or validDuring/validIn."@en ,
+             "Provision 应具有时空作用域：appliesIn 或 validDuring/validIn。"@zh .
+
+# Constraint must bind to at least one appliesTo, and have at least one scope (appliesIn or validDuring/validIn)
+shapes:ConstraintShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Constraint ;
+  sh:property [
+    sh:path aero:appliesTo ;
+    sh:minCount 1 ;
+    sh:message "Constraint must declare at least one aero:appliesTo target."@en ,
+               "Constraint 必须声明至少一个 aero:appliesTo 目标。"@zh ;
+  ] ;
+  sh:or (
+    [ sh:property [ sh:path aero:appliesIn ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path aero:validDuring ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path aero:validIn ; sh:minCount 1 ] ]
+  ) ;
+  sh:message "Constraint should have spatial/temporal scope: appliesIn or validDuring/validIn."@en ,
+             "Constraint 应具有时空作用域：appliesIn 或 validDuring/validIn。"@zh .
+
+# Quality assertions: freshness >= 0; optional resolution pattern
+shapes:QualityShape
+  a sh:NodeShape ;
+  sh:targetClass aero:Quality ;
+  sh:property [
+    sh:path aero:freshness ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0 ;
+    sh:message "aero:freshness must be a non-negative decimal (seconds)."@en ,
+               "aero:freshness 必须为非负小数（秒）。"@zh ;
+  ] ;
+  sh:property [
+    sh:path aero:resolution ;
+    sh:datatype xsd:string ;
+    sh:pattern "^[0-9]+(\\.[0-9]+)?\\s*(m|s|Hz|px)?$" ;
+    sh:message "aero:resolution should be a string like '100 m', '1 s', '10 Hz', or plain numeric."@en ,
+               "aero:resolution 建议为如 '100 m'、'1 s'、'10 Hz' 或纯数值的字符串。"@zh ;
+    sh:severity sh:Warning
+  ] .
+
+# Mapping governance (optional warnings): discourage direct typing with external bridge ontologies in domain graphs
+shapes:ExternalTypingWarning
+  a sh:NodeShape ;
+  sh:targetClass sosa:Observation ;
+  sh:message "Prefer typing instances as aero:Observation (aligned to SOSA) to keep dependencies centralized in AERO core."@en ,
+             "建议将实例声明为 aero:Observation（与 SOSA 对齐），以把外部依赖集中在 AERO 核心。"@zh ;
+  sh:severity sh:Warning .
+
+# End of SHACL shapes

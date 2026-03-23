@@ -1,0 +1,92 @@
+# -----------------------------
+# Python / tooling
+# -----------------------------
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# -----------------------------
+# Local env / editor
+# -----------------------------
+.venv/
+venv/
+.env
+.env.*
+.windsurf/
+
+# -----------------------------
+# Local manuscript / writing workspace
+# -----------------------------
+manuscript/
+outlines/
+plot/
+png/
+
+# -----------------------------
+# External repos (clone on demand)
+# -----------------------------
+classical-domains/
+pddl-generators/
+UniGraph/
+
+# -----------------------------
+# Data artifacts
+# -----------------------------
+data/trace_pretrain/
+data/trace_smoke/
+data/planning_tasks/
+data/train_data.jsonl
+
+# Keep ontology sources
+!data/.gitkeep
+!data/ontology/
+!data/ontology/*.ttl
+
+# -----------------------------
+# Model weights / checkpoints
+# -----------------------------
+*.pt
+*.safetensors
+ckpts/
+runs/
+models/
+pretrain/cache/
+
+# Keep cache builder source file
+!pretrain/cache/
+pretrain/cache/*
+!pretrain/cache/build_all_caches.py
+
+# -----------------------------
+# Outputs / logs / temp
+# -----------------------------
+logs/
+results/
+plots/output/
+plots/planning/
+plots/complexity/
+tmp/
+*.log
+*.out
+*.tmp
+
+# Ad-hoc scan reports / local notes
+data_gen/*_log.txt
+data_gen/step*.txt
+debug_*.py
+
+# -----------------------------
+# Generated manuscript figures
+# -----------------------------
+manuscript/pdf/figures/
+
+# -----------------------------
+# Misc binaries / dumps
+# -----------------------------
+gmon.out
+output.log

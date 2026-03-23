@@ -1,0 +1,976 @@
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lainfo: <https://example.org/lainfo#> .
+@prefix lapeo: <http://example.org/lapeo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+lainfo:AirspaceElement a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Airspace Element"@en,
+        "空域元素"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: The classes `AirspaceConcept` and `AirspaceService` represent two distinct but related aspects of an airspace management system. `AirspaceConcept` is a high-level framework, while `AirspaceService` is a specific function provided within that framework. A parent class `AirspaceElement` provides a logical and useful abstraction to group these fundamental building blocks of an airspace system. This establishes a clear 'is-a' relationship (`AirspaceConcept is-a AirspaceElement`, `AirspaceService is-a AirspaceElement`) and improves the model's structure by capturing the commonality that both are essential components defining and operating within an airspace."@en ;
+    skos:definition "An abstract class representing any fundamental component, concept, or service that constitutes or is related to the structure, management, and operation of an airspace."@en,
+        "一个抽象类，代表构成或与空域的结构、管理和运行相关的任何基本组成部分、概念或服务。"@zh .
+
+lainfo:MissionDescriptor a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Mission Descriptor"@en,
+        "任务描述符"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: Both MissionProfile and MissionStatus are not types of missions themselves, but rather descriptive components or metadata about a mission. MissionProfile describes the planned structure and phases, while MissionStatus describes its current state. A parent class 'MissionDescriptor' accurately captures this shared semantic role of being an attribute or descriptor of a mission. This creates a logical and abstract grouping for different facets of information that characterize a mission, improving the ontology's structure and clarity."@en ;
+    rdfs:subClassOf <http://example.org/aero#Configuration> ;
+    skos:definition "An abstract class representing various descriptive attributes, characteristics, or metadata related to a mission. It serves as a grouping for specific aspects that define or describe a mission, such as its profile or status."@en,
+        "一个表示与任务相关的各种描述性属性、特征或元数据的抽象类。它作为定义或描述任务的特定方面（例如其剖面或状态）的分组。"@zh .
+
+lainfo:NationalConcept a rdfs:Class,
+        owl:Class ;
+    rdfs:label "National Concept"@en,
+        "国家级概念"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: Both 'NationalStrategy' and 'NationalEcosystem' represent complex, abstract constructs that are fundamentally defined by their national scope. A 'NationalStrategy' is an intangible plan, and a 'NationalEcosystem' is a conceptualization of a complex system of interacting parts. The proposed parent class, 'NationalConcept', provides a suitable level of abstraction to group these and other similar nationally-scoped ideas (e.g., National Policy, National Standard) without being overly broad. This creates a clear and logical is-a relationship (a NationalStrategy is a type of NationalConcept) and improves the structural integrity of the ontology."@en ;
+    skos:definition "A general class for abstract concepts, systems, or constructs that are defined, operate, or are relevant at the national or country-wide level."@en,
+        "一个通用类别，用于表示在国家或全国范围内定义、运作或相关的抽象概念、系统或构造。"@zh .
+
+lapeo:MissionStatus rdfs:subClassOf lainfo:MissionDescriptor .
+
+lapeo:hasApplication rdfs:range lainfo:Topic .
+
+lapeo:isDefinedByRatioOf rdfs:domain lainfo:Concept .
+
+lapeo:wasProposedBy rdfs:domain lainfo:Concept .
+
+lainfo:ANRA_Technologies a lainfo:ServiceProviderCompany .
+
+lainfo:AcademicPaper a owl:Class ;
+    rdfs:label "Academic Paper"@en,
+        "学术论文"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Article,
+        lainfo:InformationArtifact .
+
+lainfo:AcceptanceDocument rdfs:subClassOf lainfo:RegulatoryDocument .
+
+lainfo:Advanced a lainfo:MaturityLevel .
+
+lainfo:AdvisoryCircular a owl:Class ;
+    rdfs:label "Advisory Circular"@en,
+        "咨询通告"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        lainfo:GuidanceMaterial .
+
+lainfo:BetaTechnologies a lainfo:OEM_Company .
+
+lainfo:Boeing a lainfo:OEM_Company .
+
+lainfo:CISP a owl:Class ;
+    rdfs:label "Common Information Service Provider (CISP)"@en,
+        "通用信息服务提供商"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        lainfo:ServiceProviderCompany ;
+    skos:definition "A unique, certified entity that provides foundational data for U-space services in a non-discriminatory manner, as defined by EASA."@en,
+        "一个独特的、经认证的实体，以非歧视的方式为U-space服务提供基础数据，由EASA定义。"@zh .
+
+lainfo:China_NationalStrategy_LAE a lainfo:NationalStrategy .
+
+lainfo:Committee rdfs:subClassOf lainfo:Organization .
+
+lainfo:ComponentSupplier a owl:Class ;
+    rdfs:label "Component Supplier"@en,
+        "组件供应商"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        lainfo:Company .
+
+lainfo:Concept_CrawlWalkRun a lainfo:Concept .
+
+lainfo:Concept_FederatedNetwork a lainfo:Concept .
+
+lainfo:Concept_HDV a lainfo:Concept .
+
+lainfo:Concept_Innovate28 a lainfo:Concept .
+
+lainfo:Concept_U1_U4_Phases a lainfo:Concept .
+
+lainfo:Conclusion_AnspRoleEvolution a lainfo:Conclusion .
+
+lainfo:Conclusion_ArchitecturalPivot a lainfo:Conclusion .
+
+lainfo:Conclusion_BatteryIsMultivariableProblem a lainfo:Conclusion .
+
+lainfo:Conclusion_CybersecurityIsFoundational a lainfo:Conclusion .
+
+lainfo:Conclusion_EconomicallyFeasible a lainfo:Conclusion .
+
+lainfo:Conclusion_GnssOverRelianceRisk a lainfo:Conclusion .
+
+lainfo:Conclusion_HighPowerDegradesBattery a lainfo:Conclusion .
+
+lainfo:Conclusion_LAE_IsEcosystemGame a lainfo:Conclusion .
+
+lainfo:Conclusion_RegulatoryPaceIsCompetitiveFactor a lainfo:Conclusion .
+
+lainfo:Conclusion_VulnerableArchitecture a lainfo:Conclusion .
+
+lainfo:Developed a lainfo:MaturityLevel .
+
+lainfo:Doc_ASTM_F3196 a lainfo:SpecificationStandard .
+
+lainfo:Doc_EUROCAE_ED269 a lainfo:SpecificationStandard .
+
+lainfo:Doc_FAA_UTM_ConOps_v1 a lainfo:OperationalConceptDocument .
+
+lainfo:Doc_FAA_UTM_ConOps_v2 a lainfo:OperationalConceptDocument .
+
+lainfo:Doc_GUTMA_Readiness_Index_2024 a lainfo:MarketReport .
+
+lainfo:Doc_RTCA_DO365 a lainfo:PerformanceStandard .
+
+lainfo:Doc_RTCA_DO377B a lainfo:PerformanceStandard .
+
+lainfo:Doc_SESAR_Blueprint a lainfo:OperationalConceptDocument .
+
+lainfo:Doc_Wisk_Boeing_ConOps a lainfo:OperationalConceptDocument .
+
+lainfo:Droniq a lainfo:ServiceProviderCompany .
+
+lainfo:EHang a lainfo:OEM_Company .
+
+lainfo:ENAIRE a lainfo:ServiceProviderCompany .
+
+lainfo:ElectraAero a lainfo:OEM_Company .
+
+lainfo:Emerging a lainfo:MaturityLevel .
+
+lainfo:EveAirMobility a lainfo:OEM_Company .
+
+lainfo:FlightPhase a owl:Class ;
+    rdfs:label "Flight Phase"@en,
+        "飞行阶段"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lapeo:FlightClassification ;
+    skos:definition "A distinct part of a mission profile, such as takeoff, cruise, or landing."@en,
+        "任务剖面的一个独立部分，例如起飞、巡航或着陆。"@zh .
+
+lainfo:GUTMA a lainfo:IndustryAssociation .
+
+lainfo:Gotion a lainfo:Company .
+
+lainfo:GovernmentAgency rdfs:subClassOf lainfo:Organization .
+
+lainfo:GroundInfrastructure rdfs:subClassOf lainfo:System .
+
+lainfo:IATF a lainfo:TrustFramework .
+
+lainfo:ImplementationPhase a owl:Class ;
+    rdfs:label "Implementation Phase"@en,
+        "实施阶段"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "A distinct stage within a larger implementation program, such as 'Crawl-Walk-Run' or 'U1-U4'."@en,
+        "一个更大的实施计划中的一个独立阶段，例如“爬行-行走-奔跑”或“U1-U4”。"@zh .
+
+lainfo:ImplementingRegulation rdfs:subClassOf lainfo:RegulatoryDocument .
+
+lainfo:JammingAttack a owl:Class ;
+    rdfs:label "Jamming Attack"@en,
+        "干扰攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:CybersecurityThreat .
+
+lainfo:JobyAviation a lainfo:OEM_Company .
+
+lainfo:LegislativeAct rdfs:subClassOf lainfo:RegulatoryDocument .
+
+lainfo:MarketSegment a owl:Class ;
+    rdfs:label "Market Segment"@en,
+        "市场细分"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest> ;
+    skos:definition "A subgroup of a larger market in which individuals, groups or organizations share one or more characteristics that cause them to have similar product needs."@en,
+        "更大市场中的一个子群体，其中的个人、团体或组织共享一个或多个导致他们有相似产品需求的特征。"@zh .
+
+lainfo:Mature a lainfo:MaturityLevel .
+
+lainfo:Microsoft a lainfo:Company .
+
+lainfo:MissionProfile a owl:Class ;
+    rdfs:label "Mission Profile"@en,
+        "任务剖面"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        lainfo:MissionDescriptor ;
+    skos:definition "A description of a flight from takeoff to landing, composed of distinct phases, each with its own performance requirements and operational characteristics."@en,
+        "对一次从起飞到降落的飞行的描述，由不同的阶段组成，每个阶段都有其自身的性能要求和操作特性。"@zh .
+
+lainfo:MitigationStrategy a owl:Class ;
+    rdfs:label "Mitigation Strategy"@en,
+        "缓解策略"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure> ;
+    skos:definition "A plan of action designed to reduce the severity or impact of a known threat or challenge."@en,
+        "为减少已知威胁或挑战的严重性或影响而设计的行动计划。"@zh .
+
+lainfo:Nascent a lainfo:MaturityLevel .
+
+lainfo:NationalEcosystem a owl:Class ;
+    rdfs:label "National Ecosystem"@en,
+        "国家生态系统"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest>,
+        lainfo:NationalConcept ;
+    skos:definition "The complex of organizations, regulations, technologies, and market forces within a country that collectively constitute its low-altitude economy."@en,
+        "一个国家内共同构成其低空经济的组织、法规、技术和市场力量的复合体。"@zh .
+
+lainfo:NewsArticle a owl:Class ;
+    rdfs:label "News Article"@en,
+        "新闻文章"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Article,
+        lainfo:InformationArtifact .
+
+lainfo:Overair a lainfo:OEM_Company .
+
+lainfo:PSU a owl:Class ;
+    rdfs:label "Provider of Services for UAM (PSU)"@en,
+        "UAM服务提供商"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        lainfo:ServiceProviderCompany .
+
+lainfo:Patent a owl:Class ;
+    rdfs:label "Patent"@en,
+        "专利"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Patent,
+        lainfo:InformationArtifact .
+
+lainfo:Person a owl:Class ;
+    rdfs:label "Person"@en,
+        "个人"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        prov:Agent,
+        foaf:Person ;
+    skos:definition "An individual human being, particularly one who authors or contributes to an information artifact."@en,
+        "一个独立的人，特别是撰写或贡献于信息制品的个人。"@zh .
+
+lainfo:Prog_AAM_National_Campaign a lainfo:ImplementationProgram .
+
+lainfo:Requirement a owl:Class ;
+    rdfs:label "Requirement"@en,
+        "需求"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A condition or capability needed by a user to solve a problem or achieve an objective, often specified in a standard or regulatory document."@en,
+        "用户为解决问题或实现目标所需的条件或能力，通常在标准或法规文件中规定。"@zh .
+
+lainfo:SESAR_JU a lainfo:Organization .
+
+lainfo:SafetyCase a owl:Class ;
+    rdfs:label "Safety Case"@en,
+        "安全案例"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Collection,
+        lainfo:InformationArtifact .
+
+lainfo:Service_ConflictDetection a lainfo:AirspaceService .
+
+lainfo:Service_ConformanceMonitoring a lainfo:AirspaceService .
+
+lainfo:Service_FlightAuthorization a lainfo:AirspaceService .
+
+lainfo:Service_GeoAwareness a lainfo:GeoAwarenessService .
+
+lainfo:Service_NetworkID a lainfo:NetworkIdentificationService .
+
+lainfo:Service_StrategicDeconfliction a lainfo:AirspaceService .
+
+lainfo:Service_TrafficInfo a lainfo:TrafficInformationService .
+
+lainfo:Service_Weather a lainfo:AirspaceService .
+
+lainfo:StandardsDevelopmentOrganization rdfs:subClassOf lainfo:Organization .
+
+lainfo:Supernal a lainfo:OEM_Company .
+
+lainfo:Sys_ADSB a lainfo:System .
+
+lainfo:Sys_DSS a lainfo:DSS .
+
+lainfo:Sys_FIMS a lainfo:FIMS .
+
+lainfo:Sys_GNSS a lainfo:System .
+
+lainfo:Sys_Radar a lainfo:System .
+
+lainfo:Threat_DenialOfService a lainfo:DenialOfServiceAttack .
+
+lainfo:Threat_ElevationOfPrivilege a lainfo:ElevationOfPrivilegeAttack .
+
+lainfo:Threat_GPSSpoofing a lainfo:SpoofingAttack .
+
+lainfo:Threat_InformationDisclosure a lainfo:InformationDisclosureAttack .
+
+lainfo:Threat_Repudiation a lainfo:RepudiationAttack .
+
+lainfo:Threat_Tampering a lainfo:TamperingAttack .
+
+lainfo:Topic_BatteryTech a lainfo:Topic .
+
+lainfo:Topic_C2Link a lainfo:Topic .
+
+lainfo:Topic_Cybersecurity a lainfo:Topic .
+
+lainfo:Topic_DAA a lainfo:Topic .
+
+lainfo:Topic_RemoteID a lainfo:Topic .
+
+lainfo:Topic_UTM a lainfo:Topic .
+
+lainfo:Topic_eVTOL a lainfo:Topic .
+
+lainfo:Toyota a lainfo:Company .
+
+lainfo:UAM_Corridor rdfs:subClassOf lainfo:AirspaceConcept .
+
+lainfo:UAS_Component rdfs:subClassOf lainfo:System .
+
+lainfo:UAS_Operator rdfs:subClassOf lainfo:Organization .
+
+lainfo:UAS_Platform rdfs:subClassOf lainfo:System .
+
+lainfo:USS a owl:Class ;
+    rdfs:label "UAS Service Supplier (USS)"@en,
+        "UAS服务供应商"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:ServiceProviderCompany ;
+    skos:definition "An entity that provides UAS traffic management services to UAS operators within the FAA's UTM framework."@en,
+        "在FAA的UTM框架内向UAS运营商提供UAS交通管理服务的实体。"@zh .
+
+lainfo:USSP a owl:Class ;
+    rdfs:label "U-space Service Provider (USSP)"@en,
+        "U-space服务提供商"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:ServiceProviderCompany ;
+    skos:definition "A certified entity providing U-space services to airspace users within the EASA's U-space framework."@en,
+        "在EASA的U-space框架内向空域用户提供U-space服务的认证实体。"@zh .
+
+lainfo:UTM_System a owl:Class ;
+    rdfs:label "UTM System"@en,
+        "无人机交通管理系统"@zh ;
+    rdfs:subClassOf lainfo:System ;
+    skos:definition "A traffic management ecosystem for uncontrolled airspace that is separate from, but complementary to, the traditional Air Traffic Management (ATM) system."@en,
+        "一个用于非受控空域的交通管理生态系统，它独立于但补充于传统的空中交通管理（ATM）系统。"@zh .
+
+lainfo:University rdfs:subClassOf lainfo:Organization .
+
+lainfo:UseCase_CargoLogistics a lainfo:UseCase .
+
+lainfo:UseCase_EmergencyMedicalService a lainfo:UseCase .
+
+lainfo:UseCase_PassengerTransport a lainfo:UseCase .
+
+lainfo:UseCase_Tourism a lainfo:UseCase .
+
+lainfo:WhitePaper a owl:Class ;
+    rdfs:label "White Paper"@en,
+        "白皮书"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Report,
+        lainfo:InformationArtifact .
+
+lainfo:Wing a lainfo:ServiceProviderCompany .
+
+lainfo:WiskAero a lainfo:OEM_Company .
+
+lainfo:Zipline a lainfo:ServiceProviderCompany .
+
+lainfo:amends a owl:ObjectProperty ;
+    rdfs:label "amends"@en,
+        "修订"@zh ;
+    rdfs:comment "Indicates that one document (e.g., an amendment) modifies or updates another document (e.g., a regulation) without completely replacing it."@en,
+        "指明一个文档（如修订案）修改或更新了另一个文档（如法规），但并未完全取代它。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> .
+
+lainfo:appliesTo a owl:ObjectProperty ;
+    rdfs:label "applies to"@en,
+        "适用于"@zh ;
+    rdfs:comment "Indicates the scope or subject matter a document or standard applies to."@en,
+        "指明一个文档或标准适用的范围或主题。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#appliesTo> .
+
+lainfo:cites a owl:ObjectProperty ;
+    rdfs:label "cites"@en,
+        "引用"@zh ;
+    rdfs:comment "Specifies that one information artifact formally cites another."@en,
+        "指明一个信息制品正式地引用了另一个。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    rdfs:subPropertyOf bibo:cites .
+
+lainfo:collaboratesOn a owl:ObjectProperty ;
+    rdfs:label "collaborates on"@en,
+        "在...上合作"@zh ;
+    rdfs:comment "A general property to link multiple organizations to a shared project, program, or standard development activity."@en,
+        "一个通用属性，用于将多个组织链接到一个共享的项目、计划或标准制定活动。"@zh .
+
+lainfo:contradicts a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "contradicts"@en,
+        "与...矛盾"@zh ;
+    rdfs:comment "Indicates that the claims or conclusions of one information artifact are in direct conflict with another."@en,
+        "指明一个信息制品的声明或结论与另一个直接冲突。"@zh .
+
+lainfo:developsConcept a owl:ObjectProperty ;
+    rdfs:label "develops concept"@en,
+        "发展概念"@zh ;
+    rdfs:comment "Relates an organization or project to a concept it is developing."@en,
+        "将一个组织或项目与其正在发展的概念关联起来。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#madeByAgent> .
+
+lainfo:enables a owl:ObjectProperty ;
+    rdfs:label "enables"@en,
+        "促成"@zh ;
+    rdfs:comment "A general property indicating that one entity makes another possible (e.g., a technology enables an operation)."@en,
+        "一个通用属性，指明一个实体使另一个实体成为可能（例如，一项技术促成一种操作）。"@zh .
+
+lainfo:evolvesFrom a owl:ObjectProperty ;
+    rdfs:label "evolves from"@en,
+        "演变自"@zh ;
+    rdfs:comment "Indicates that a concept, document, or standard is a direct evolution or refinement of a previous one."@en,
+        "指明一个概念、文档或标准是之前一个的直接演变或改进。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
+
+lainfo:funds a owl:ObjectProperty ;
+    rdfs:label "funds"@en,
+        "资助"@zh ;
+    rdfs:comment "Indicates that an organization provides financial support to a project, program, or another organization."@en,
+        "指明一个组织为一个项目、计划或另一个组织提供资金支持。"@zh .
+
+lainfo:hasAbstract a owl:DatatypeProperty ;
+    rdfs:label "has abstract"@en,
+        "有摘要"@zh ;
+    rdfs:subPropertyOf dcterms:abstract .
+
+lainfo:hasCAGR a owl:DatatypeProperty ;
+    rdfs:label "has CAGR (%)"@en,
+        "有复合年增长率 (%)"@zh ;
+    rdfs:comment "Compound Annual Growth Rate, a measure of an investment's annual growth rate over a specified time period."@en,
+        "复合年增长率，衡量一项投资在特定时期内的年增长率。"@zh .
+
+lainfo:hasCitationCount a owl:DatatypeProperty ;
+    rdfs:label "has citation count"@en,
+        "有引用次数"@zh .
+
+lainfo:hasComponent a owl:ObjectProperty ;
+    rdfs:label "has component"@en,
+        "拥有组件"@zh ;
+    rdfs:comment "Specifies a whole-part relationship, where a system is composed of one or more components."@en,
+        "指定一个整体-部分关系，其中一个系统由一个或多个组件构成。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#hasComponent> .
+
+lainfo:hasDOI a owl:DatatypeProperty ;
+    rdfs:label "has DOI"@en,
+        "有DOI"@zh ;
+    rdfs:subPropertyOf bibo:doi .
+
+lainfo:hasFleetSizeForecast a owl:DatatypeProperty ;
+    rdfs:label "has fleet size forecast (units)"@en,
+        "有机队规模预测 (单位)"@zh .
+
+lainfo:hasForecastYear a owl:DatatypeProperty ;
+    rdfs:label "has forecast year"@en,
+        "有预测年份"@zh .
+
+lainfo:hasImpactOn a owl:ObjectProperty ;
+    rdfs:label "has impact on"@en,
+        "对...有影响"@zh ;
+    rdfs:comment "Describes the consequence of an event or threat on a system, service, or concept, capturing cascading effects."@en,
+        "描述一个事件或威胁对一个系统、服务或概念的后果，捕捉级联效应。"@zh .
+
+lainfo:hasIndustryValue a owl:DatatypeProperty ;
+    rdfs:label "has industry value"@en,
+        "有产业价值"@zh ;
+    rdfs:comment "The economic value of a specific industry segment, including currency."@en,
+        "一个特定产业环节的经济价值，包括币种。"@zh .
+
+lainfo:hasMarketSize a owl:DatatypeProperty ;
+    rdfs:label "has market size"@en,
+        "有市场规模"@zh ;
+    rdfs:comment "The total size of a market, often expressed in monetary value or number of units."@en,
+        "一个市场的总体规模，通常以货币价值或单位数量表示。"@zh .
+
+lainfo:hasMarketValue a owl:DatatypeProperty ;
+    rdfs:label "has market value (USD millions)"@en,
+        "有市场价值 (百万美元)"@zh .
+
+lainfo:hasMaturityLevel a owl:ObjectProperty ;
+    rdfs:label "has maturity level"@en,
+        "有成熟度等级"@zh ;
+    rdfs:comment "Relates a national ecosystem to its assessed maturity level in a specific dimension."@en,
+        "将一个国家生态系统与其在特定维度上的评估成熟度等级关联起来。"@zh .
+
+lainfo:hasMaturityScore a owl:DatatypeProperty ;
+    rdfs:label "has maturity score"@en,
+        "有成熟度分数"@zh ;
+    rdfs:comment "A numerical score (e.g., 1-5) representing the maturity level of an ecosystem in a specific dimension, as per the GUTMA index."@en,
+        "一个代表生态系统在特定维度上成熟度水平的数字分数（例如1-5），依据GUTMA指数。"@zh .
+
+lainfo:hasNationalStrategy a owl:ObjectProperty ;
+    rdfs:label "has national strategy"@en,
+        "具有国家战略"@zh ;
+    rdfs:comment "Links a country or government to a high-level strategic positioning, such as designating an industry as a 'strategic emerging industry'."@en,
+        "将一个国家或政府与其高层战略定位联系起来，例如将某个产业指定为“战略性新兴产业”。"@zh .
+
+lainfo:hasNumberOfRoutes a owl:DatatypeProperty ;
+    rdfs:label "has number of routes"@en,
+        "有航线数量"@zh ;
+    rdfs:comment "The number of operational or planned routes within a specific region or ecosystem."@en,
+        "一个特定区域或生态系统内运营或规划的航线数量。"@zh .
+
+lainfo:hasOfficialTitle a owl:DatatypeProperty ;
+    rdfs:label "has official title"@en,
+        "有官方标题"@zh ;
+    rdfs:subPropertyOf dcterms:title .
+
+lainfo:hasParticipant a owl:ObjectProperty ;
+    rdfs:label "has participant"@en,
+        "有参与者"@zh ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    rdfs:subPropertyOf prov:hadMember .
+
+lainfo:hasPartnershipWith a owl:ObjectProperty ;
+    rdfs:label "has partnership with"@en,
+        "与...有合作关系"@zh ;
+    rdfs:comment "Indicates a formal partnership between two organizations."@en,
+        "指明两个组织之间的正式合作关系。"@zh .
+
+lainfo:hasPassengerVolumeForecast a owl:DatatypeProperty ;
+    rdfs:label "has passenger volume forecast (annual)"@en,
+        "有年客运量预测"@zh .
+
+lainfo:hasPatentCount a owl:DatatypeProperty ;
+    rdfs:label "has patent count"@en,
+        "有专利数量"@zh .
+
+lainfo:hasPublicationDate a owl:DatatypeProperty ;
+    rdfs:label "has publication date"@en,
+        "有发布日期"@zh ;
+    rdfs:subPropertyOf dcterms:created .
+
+lainfo:hasRegulatoryPace a owl:DatatypeProperty ;
+    rdfs:label "has regulatory pace"@en,
+        "有监管步伐"@zh ;
+    rdfs:comment "A qualitative assessment of the speed and nature of a country's regulatory approach (e.g., 'Accelerated', 'Deliberate')."@en,
+        "对一个国家监管方法的步伐和性质的定性评估（例如，“加速型”，“审慎型”）。"@zh .
+
+lainfo:hasRevenueForecast a owl:DatatypeProperty ;
+    rdfs:label "has revenue forecast (USD millions)"@en,
+        "有收入预测 (百万美元)"@zh .
+
+lainfo:hasShortTitle a owl:DatatypeProperty ;
+    rdfs:label "has short title"@en,
+        "有简称"@zh ;
+    rdfs:subPropertyOf bibo:shortTitle .
+
+lainfo:hasStatus a owl:DatatypeProperty ;
+    rdfs:label "has status"@en,
+        "有状态"@zh ;
+    rdfs:comment "The current status of a document, e.g., draft, active, withdrawn."@en,
+        "文档的当前状态，例如：草案、有效、已撤回。"@zh .
+
+lainfo:hasSubcommittee a owl:ObjectProperty ;
+    rdfs:label "has subcommittee"@en,
+        "拥有子委员会"@zh ;
+    rdfs:comment "Relates a parent committee to its subcommittee."@en,
+        "将一个父委员会与其子委员会关联起来。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    rdfs:subPropertyOf dcterms:hasPart .
+
+lainfo:hasUrl a owl:DatatypeProperty ;
+    rdfs:label "has URL"@en,
+        "有链接地址"@zh ;
+    rdfs:subPropertyOf foaf:page .
+
+lainfo:hasVersionIdentifier a owl:DatatypeProperty ;
+    rdfs:label "has version identifier"@en,
+        "有版本标识符"@zh ;
+    rdfs:comment "A version number or string for a document, e.g., 'v2.0'."@en,
+        "文档的版本号或字符串，例如 'v2.0'。"@zh .
+
+lainfo:isAuthoredBy a owl:ObjectProperty ;
+    rdfs:label "is authored by"@en,
+        "由...撰写"@zh ;
+    rdfs:subClassOf <http://example.org/aero#wasAttributedTo> ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+lainfo:isDependentOn a owl:ObjectProperty ;
+    rdfs:label "is dependent on"@en,
+        "依赖于"@zh ;
+    rdfs:comment "Indicates a critical dependency where the correct functioning of the domain entity relies on the range entity."@en,
+        "表示一种关键依赖关系，其中主语实体的正常运作依赖于宾语实体。"@zh .
+
+lainfo:isDrivenBy a owl:ObjectProperty ;
+    rdfs:label "is driven by"@en,
+        "由...驱动"@zh ;
+    rdfs:comment "Indicates that an action, plan, or market development is motivated by a high-level strategy, policy, or economic factor."@en,
+        "指明一个行动、计划或市场发展是由一个高层战略、政策或经济因素驱动的。"@zh .
+
+lainfo:isMemberOf a owl:ObjectProperty ;
+    rdfs:label "is member of"@en,
+        "是...的成员"@zh ;
+    rdfs:subClassOf <http://example.org/aero#partOf> .
+
+lainfo:isPrerequisiteFor a owl:ObjectProperty ;
+    rdfs:label "is prerequisite for"@en,
+        "是...的先决条件"@zh ;
+    rdfs:comment "Indicates that one service or capability must exist before another can be implemented (e.g., U1 is a prerequisite for U2)."@en,
+        "指明一个服务或能力必须在另一个被实现之前存在（例如，U1是U2的先决条件）。"@zh .
+
+lainfo:isPublishedBy a owl:ObjectProperty ;
+    rdfs:label "is published by"@en,
+        "由...发布"@zh ;
+    rdfs:subClassOf <http://example.org/aero#wasAttributedTo> ;
+    rdfs:subPropertyOf prov:wasAttributedTo .
+
+lainfo:isSubsidiaryOf a owl:ObjectProperty ;
+    rdfs:label "is subsidiary of"@en,
+        "是...的子公司"@zh ;
+    rdfs:subClassOf <http://example.org/aero#partOf> ;
+    rdfs:subPropertyOf dcterms:isPartOf .
+
+lainfo:isVersionOf a owl:ObjectProperty ;
+    rdfs:label "is version of"@en,
+        "是...的版本"@zh ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    rdfs:subPropertyOf dcterms:isVersionOf .
+
+lainfo:launchesProgram a owl:ObjectProperty ;
+    rdfs:label "launches program"@en,
+        "启动项目"@zh .
+
+lainfo:mentionsTopic a owl:ObjectProperty ;
+    rdfs:label "mentions topic"@en,
+        "提及主题"@zh ;
+    rdfs:comment "Relates an information artifact to a topic it discusses."@en,
+        "将信息制品与其讨论的主题关联起来。"@zh ;
+    rdfs:subPropertyOf dcterms:subject .
+
+lainfo:mitigatesThreat a owl:ObjectProperty ;
+    rdfs:label "mitigates threat"@en,
+        "缓解威胁"@zh ;
+    rdfs:comment "Connects a mitigation strategy to a threat it is designed to counter."@en,
+        "将一个缓解策略与其旨在应对的威胁连接起来。"@zh .
+
+lainfo:participatesInMarket a owl:ObjectProperty ;
+    rdfs:label "participates in market"@en,
+        "参与市场"@zh ;
+    rdfs:comment "Links a company to a market segment it operates in."@en,
+        "将一个公司与其运营的市场细分领域连接起来。"@zh .
+
+lainfo:proposes a owl:ObjectProperty ;
+    rdfs:label "proposes"@en,
+        "提议"@zh ;
+    rdfs:comment "Indicates that a document proposes a new concept, standard, or technology."@en,
+        "表明一个文档提出了一个新的概念、标准或技术。"@zh .
+
+lainfo:providesEvidenceFor a owl:ObjectProperty ;
+    rdfs:label "provides evidence for"@en,
+        "为...提供证据"@zh ;
+    rdfs:comment "Connects a data-providing artifact (like a test report or dataset) to a conclusion or concept it supports with empirical evidence."@en,
+        "将一个提供数据的制品（如测试报告或数据集）与其用经验证据支持的结论或概念连接起来。"@zh ;
+    rdfs:subPropertyOf lainfo:informs .
+
+lainfo:providesInputTo a owl:ObjectProperty ;
+    rdfs:label "provides input to"@en,
+        "为...提供输入"@zh ;
+    rdfs:comment "Indicates a dependency where one system's output is another's input, e.g., GNSS provides input to ADS-B."@en,
+        "表示一种依赖关系，其中一个系统的输出是另一个系统的输入，例如GNSS为ADS-B提供输入。"@zh .
+
+lainfo:providesValidationDataFor a owl:ObjectProperty ;
+    rdfs:label "provides validation data for"@en,
+        "为...提供验证数据"@zh ;
+    rdfs:comment "Indicates that a research output (e.g., a test campaign report) provides validation data for a concept or standard."@en,
+        "指明一个研究成果（如测试活动报告）为一个概念或标准提供了验证数据。"@zh .
+
+lainfo:reachesConclusion a owl:ObjectProperty ;
+    rdfs:label "reaches conclusion"@en,
+        "得出结论"@zh ;
+    rdfs:comment "Connects an information artifact to a conclusion or finding it asserts."@en,
+        "将信息制品与其断言的结论或发现连接起来。"@zh .
+
+lainfo:specifiesRequirement a owl:ObjectProperty ;
+    rdfs:label "specifies requirement"@en,
+        "明确需求"@zh ;
+    rdfs:comment "Relates a document (like a standard) to a requirement it defines."@en,
+        "将一个文档（如标准）与其定义的需求关联起来。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> .
+
+lainfo:supersedes a owl:ObjectProperty ;
+    rdfs:label "supersedes"@en,
+        "取代"@zh ;
+    rdfs:comment "Indicates that one document replaces or invalidates a previous one."@en,
+        "指明一个文档替换或废止了之前的文档。"@zh .
+
+lainfo:supplies a owl:ObjectProperty ;
+    rdfs:label "supplies"@en,
+        "供应"@zh ;
+    rdfs:comment "Indicates that a company provides a specific product or component."@en,
+        "表明一个公司提供特定的产品或组件。"@zh .
+
+lainfo:targets a owl:ObjectProperty ;
+    rdfs:label "targets"@en,
+        "攻击目标是"@zh ;
+    rdfs:comment "Connects a threat to the system or component it is directed against."@en,
+        "将一个威胁与其所针对的系统或组件连接起来。"@zh .
+
+lainfo:targetsMarketSegment a owl:ObjectProperty ;
+    rdfs:label "targets market segment"@en,
+        "以...为目标市场"@zh ;
+    rdfs:comment "Connects a product or company to a specific market segment it is designed for or aims to serve."@en,
+        "将一个产品或公司与其设计用于或旨在服务的特定市场细分领域连接起来。"@zh .
+
+lainfo:AirspaceConcept a owl:Class ;
+    rdfs:label "Airspace Concept"@en,
+        "空域概念"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        lainfo:AirspaceElement ;
+    skos:definition "A high-level framework that defines the structure, rules, and services for managing air traffic within a specific domain, such as U-space or UTM."@en,
+        "一个定义特定领域（如U-space或UTM）内空中交通管理结构、规则和服务的高层框架。"@zh .
+
+lainfo:Challenge a owl:Class ;
+    rdfs:label "Challenge"@en,
+        "挑战"@zh ;
+    skos:definition "A significant barrier or problem that must be overcome to achieve a goal, such as a technical limitation or a regulatory hurdle."@en,
+        "为实现目标必须克服的重大障碍或问题，例如技术限制或监管障碍。"@zh .
+
+lainfo:DSS a owl:Class ;
+    rdfs:label "Discovery and Synchronization Service (DSS)"@en,
+        "发现与同步服务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:InformationManagementSystem .
+
+lainfo:DenialOfServiceAttack a owl:Class ;
+    rdfs:label "Denial of Service Attack"@en,
+        "拒绝服务攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:STRIDE_ThreatCategory .
+
+lainfo:ElevationOfPrivilegeAttack a owl:Class ;
+    rdfs:label "Elevation of Privilege Attack"@en,
+        "权限提升攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:STRIDE_ThreatCategory .
+
+lainfo:FIMS a owl:Class ;
+    rdfs:label "Flight Information Management System (FIMS)"@en,
+        "飞行信息管理系统"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:InformationManagementSystem .
+
+lainfo:GeoAwarenessService a owl:Class ;
+    rdfs:label "Geo-Awareness Service"@en,
+        "地理感知服务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:AirspaceService .
+
+lainfo:GuidanceMaterial rdfs:subClassOf lainfo:RegulatoryDocument .
+
+lainfo:ImplementationProgram a owl:Class ;
+    rdfs:label "Implementation Program"@en,
+        "实施计划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        prov:Activity ;
+    skos:definition "A coordinated effort or initiative, often involving multiple stakeholders, aimed at putting a concept or strategy into practice."@en,
+        "一项协调一致的努力或倡议，通常涉及多个利益相关者，旨在将一个概念或战略付诸实践。"@zh .
+
+lainfo:IndustryAssociation a owl:Class ;
+    rdfs:label "Industry Association"@en,
+        "行业协会"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        lainfo:Organization .
+
+lainfo:InformationDisclosureAttack a owl:Class ;
+    rdfs:label "Information Disclosure Attack"@en,
+        "信息泄露攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:STRIDE_ThreatCategory .
+
+lainfo:MarketReport a owl:Class ;
+    rdfs:label "Market Report"@en,
+        "市场报告"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Report,
+        lainfo:InformationArtifact .
+
+lainfo:NationalStrategy a owl:Class ;
+    rdfs:label "National Strategy"@en,
+        "国家战略"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        lainfo:NationalConcept ;
+    skos:definition "A high-level plan or policy set by a national government to achieve specific long-term goals for an industry."@en,
+        "由国家政府为实现特定行业的长期目标而设定的高层计划或政策。"@zh .
+
+lainfo:NetworkIdentificationService a owl:Class ;
+    rdfs:label "Network Identification Service"@en,
+        "网络识别服务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:AirspaceService .
+
+lainfo:RepudiationAttack a owl:Class ;
+    rdfs:label "Repudiation Attack"@en,
+        "抵赖攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:STRIDE_ThreatCategory .
+
+lainfo:SpoofingAttack a owl:Class ;
+    rdfs:label "Spoofing Attack"@en,
+        "欺骗攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:STRIDE_ThreatCategory .
+
+lainfo:TamperingAttack a owl:Class ;
+    rdfs:label "Tampering Attack"@en,
+        "篡改攻击"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        lainfo:STRIDE_ThreatCategory .
+
+lainfo:TrafficInformationService a owl:Class ;
+    rdfs:label "Traffic Information Service"@en,
+        "交通信息服务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:AirspaceService .
+
+lainfo:TrustFramework a owl:Class ;
+    rdfs:label "Trust Framework"@en,
+        "信任框架"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure> ;
+    skos:definition "A set of policies, standards, and agreements that establish a basis for trust between different entities in a digital ecosystem."@en,
+        "一套策略、标准和协议，为数字生态系统中不同实体之间建立信任基础。"@zh .
+
+lainfo:informs a owl:ObjectProperty ;
+    rdfs:label "informs"@en,
+        "为...提供信息"@zh ;
+    rdfs:comment "Indicates that one document (e.g., a research paper) provides foundational knowledge for another (e.g., a standard)."@en,
+        "指明一个文档（如研究论文）为另一个文档（如标准）提供了基础知识。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> .
+
+lainfo:CybersecurityThreat a owl:Class ;
+    rdfs:label "Cybersecurity Threat"@en,
+        "网络安全威胁"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest>,
+        lainfo:Challenge .
+
+lainfo:InformationManagementSystem a owl:Class ;
+    rdfs:label "Information Management System"@en,
+        "信息管理系统"@zh ;
+    rdfs:subClassOf <http://example.org/aero#SoftwareService>,
+        lainfo:System .
+
+lainfo:PerformanceStandard a owl:Class ;
+    rdfs:label "Performance Standard"@en,
+        "性能标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        lainfo:TechnicalStandard .
+
+lainfo:SpecificationStandard a owl:Class ;
+    rdfs:label "Specification Standard"@en,
+        "规范标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        lainfo:TechnicalStandard .
+
+lainfo:TechnicalStandard a owl:Class ;
+    rdfs:label "Technical Standard"@en,
+        "技术标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:Standard,
+        lainfo:InformationArtifact .
+
+lainfo:OperationalConceptDocument a owl:Class ;
+    rdfs:label "Operational Concept Document"@en,
+        "运行概念文件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        lainfo:InformationArtifact .
+
+lainfo:RegulatoryDocument a owl:Class ;
+    rdfs:label "Regulatory Document"@en,
+        "法规文件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        bibo:LegalDocument,
+        lainfo:InformationArtifact .
+
+lainfo:UseCase a owl:Class ;
+    rdfs:label "Use Case"@en,
+        "用例"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure> ;
+    skos:definition "A specific situation in which a product or service could potentially be used."@en,
+        "一个产品或服务可能被使用的具体情境。"@zh .
+
+lainfo:MaturityLevel a owl:Class ;
+    rdfs:label "Maturity Level"@en,
+        "成熟度等级"@zh ;
+    skos:definition "A measure of the state of development or readiness of a system, process, or ecosystem, often as part of a staged model."@en,
+        "衡量一个系统、流程或生态系统的发展或准备状态的尺度，通常作为分阶段模型的一部分。"@zh .
+
+lainfo:Company a owl:Class ;
+    rdfs:label "Company"@en,
+        "公司"@zh ;
+    rdfs:subClassOf lainfo:Organization .
+
+lainfo:STRIDE_ThreatCategory a owl:Class ;
+    rdfs:label "STRIDE Threat Category"@en,
+        "STRIDE威胁类别"@zh ;
+    rdfs:subClassOf lainfo:CybersecurityThreat .
+
+lainfo:Concept a owl:Class ;
+    rdfs:label "Concept"@en,
+        "概念"@zh ;
+    skos:definition "An abstract idea or a general notion, such as a technology, an operational principle, or a theoretical model."@en,
+        "一个抽象的想法或一个普遍的观念，例如一项技术、一个操作原则或一个理论模型。"@zh .
+
+lainfo:AirspaceService a owl:Class ;
+    rdfs:label "Airspace Service"@en,
+        "空域服务"@zh ;
+    rdfs:subClassOf lainfo:AirspaceElement ;
+    skos:definition "A specific capability or function provided to air traffic participants to ensure safe and efficient operations, such as traffic information or flight authorization."@en,
+        "为确保安全高效运行而向空中交通参与者提供的特定能力或功能，例如交通信息或飞行授权。"@zh .
+
+lainfo:Organization a owl:Class ;
+    rdfs:label "Organization"@en,
+        "组织机构"@zh ;
+    rdfs:subClassOf prov:Agent ;
+    skos:definition "A formally constituted group of people with a particular purpose, such as a company, government body, or association."@en,
+        "为特定目的而正式成立的团体，例如公司、政府机构或协会。"@zh .
+
+lainfo:System a owl:Class ;
+    rdfs:label "System"@en,
+        "系统"@zh ;
+    skos:definition "A set of interacting or interdependent components forming an integrated whole that performs a specific function."@en,
+        "一组相互作用或相互依赖的组件，形成一个执行特定功能的集成整体。"@zh .
+
+lainfo:Topic a owl:Class ;
+    rdfs:label "Topic"@en,
+        "主题"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A subject of discourse or area of knowledge."@en,
+        "一个论述的主题或知识领域。"@zh .
+
+lainfo:InformationArtifact a owl:Class ;
+    rdfs:label "Information Artifact"@en,
+        "信息制品"@zh ;
+    rdfs:comment "This class serves as the superclass for all forms of documented knowledge within the low-altitude economy."@en,
+        "该类是低空经济中所有形式的文档化知识的超类。"@zh ;
+    rdfs:subClassOf dcterms:BibliographicResource,
+        bibo:Document ;
+    skos:definition "An identifiable, discrete unit of recorded information, such as a document, standard, or dataset, that serves as an input or output within the information ecosystem."@en,
+        "一个可识别的、离散的、被记录的信息单元，例如文档、标准或数据集，在信息生态系统中充当输入或输出。"@zh .
+
+lainfo:OEM_Company a owl:Class ;
+    rdfs:label "Original Equipment Manufacturer"@en,
+        "原始设备制造商"@zh ;
+    rdfs:subClassOf lainfo:Company .
+
+lainfo:ServiceProviderCompany a owl:Class ;
+    rdfs:label "Service Provider Company"@en,
+        "服务提供商公司"@zh ;
+    rdfs:subClassOf lainfo:Company .
+
+lainfo:Conclusion a owl:Class ;
+    rdfs:label "Conclusion"@en,
+        "结论"@zh ;
+    skos:definition "A judgment or decision reached by reasoning, based on evidence presented in an information artifact."@en,
+        "基于信息制品中呈现的证据，通过推理得出的判断或决定。"@zh .
+

@@ -1,0 +1,3153 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix lapeo: <http://example.org/lapeo#> .
+@prefix larule: <http://www.larule-ontology.org#> .
+@prefix ns1: <http://www.estrellaproject.org/lkif#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+larule:Activity a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Activity"@en,
+        "活动"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: All the provided classes represent specific types of activities. 'TransitLifecycleActivity' is an activity in a specific domain, 'ReplacementActivity' is an activity of substitution, 'ConditionalActivity' is an activity qualified by a condition, and 'ResearchActivity' is an activity of investigation. The common naming suffix 'Activity' and the definitions strongly support the creation of a general parent class 'Activity'. This parent class establishes a clear 'is-a' relationship, creating a logical and useful hierarchy that generalizes the common characteristics of its children, thereby improving the ontology's structure and semantic richness."@en ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "A process, action, or a set of actions undertaken to achieve a specific purpose or outcome. It represents a unit of work or an event that occurs over a period of time."@en,
+        "为实现特定目的或结果而进行的过程、行动或一系列行动。它代表一个工作单元或在一段时间内发生的事件。"@zh .
+
+larule:AdministrativeConcept a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Administrative Concept"@en,
+        "行政概念"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: Both 'AdministrativeArea' and 'AdministrativeLevel' are fundamental concepts used to define and structure a system of administration. 'AdministrativeArea' represents the spatial or geographical component, while 'AdministrativeLevel' represents the hierarchical or ranking component. Grouping them under a more abstract parent class, 'AdministrativeConcept', provides a logical superclass for any element or idea that is part of an administrative framework. This improves the ontology's structure by capturing the shared context of 'being a concept for administration' without forcing an incorrect physical or non-physical constraint on the parent."@en ;
+    skos:definition "A general concept or construct related to the organization, structure, and management of a territory or jurisdiction. It serves as a superclass for specific administrative elements like geographic divisions and hierarchical ranks."@en,
+        "与领土或管辖区的组织、结构和管理相关的通用概念或构造。它可作为特定行政要素（如地理区划和层级排名）的父类。"@zh .
+
+larule:GovernmentalBody a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Governmental Body"@en,
+        "政府机构"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor ;
+    skos:definition "An organization or institution that is part of the government structure responsible for administration, regulation, or law enforcement."@en,
+        "An organization that is part of the local, regional, or national government structure."@en,
+        "属于地方、区域或国家政府结构的组织。"@zh,
+        "负责行政、监管或执法的政府结构组成部分的组织或机构。"@zh .
+
+larule:GovernmentalMandate a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Governmental Mandate"@en,
+        "政府任务"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: The classes 'GovernmentalResponsibility', 'GovernmentalDuty', and 'GovernmentalFunction' are semantically very similar and often used as synonyms. They all refer to a task or obligation assigned to a governmental body by an authoritative source like a law or regulation. Creating a parent class 'GovernmentalMandate' provides a necessary level of abstraction to group these closely related concepts. This superclass represents the general concept of any officially assigned governmental task or obligation, improving the ontology's structure, consistency, and query flexibility."@en ;
+    rdfs:subClassOf <http://example.org/aero#Provision> ;
+    skos:definition "A specific task, role, or obligation, such as a duty, responsibility, or function, that is officially assigned to a governmental entity by a law, regulation, or other authoritative instrument."@en,
+        "由法律、法规或其他权威文书正式授予政府实体的具体任务、角色或义务，例如职责或职能。"@zh .
+
+larule:LocationClassification a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Location Classification"@en,
+        "位置分类"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: Both `LocationType` and `LocationCategory` are explicitly defined as types of classifications for locations. `LocationType` focuses on the classification of broad geographical areas (e.g., urban, rural), while `LocationCategory` pertains to the classification of specific building types or venues. A parent class `LocationClassification` provides a logical and useful abstraction for any scheme that categorizes locations. This generalization establishes a clear is-a relationship (`LocationType` is-a `LocationClassification`), improving the ontology's structure and enabling more general semantic queries."@en ;
+    rdfs:subClassOf <http://example.org/aero#Artifact> ;
+    skos:definition "A system or scheme used to classify or categorize locations, places, or geographical areas for various purposes such as regulation, planning, or analysis."@en,
+        "用于对位置、场所或地理区域进行分类或归类的系统或方案，以用于监管、规划或分析等目的。"@zh .
+
+larule:ManagementConstruct a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Management Construct"@en,
+        "管理构件"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: A strong semantic parent-child relationship exists. Both 'ManagementSystem' and 'ManagementTask' are abstract, human-defined constructs for the purpose of management. A 'ManagementSystem' is a complex, structural construct, while a 'ManagementTask' is a more granular, action-oriented construct. The proposed parent class 'ManagementConstruct' correctly generalizes these two by representing any conceptual artifact or element created for management purposes, thereby establishing a clear and logical 'is-a' hierarchy."@en ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "An abstract concept or artifact created for the purpose of organizing, directing, or controlling activities, resources, or people. It serves as a fundamental building block for management frameworks and operations."@en,
+        "为在组织或体系内组织、指导或控制活动、资源或人员而创建的抽象概念或人造物。它可作为管理框架和操作的基本构建块。"@zh .
+
+larule:ManagementSystem a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Management System"@en,
+        "管理制度"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint>,
+        larule:ManagementConstruct ;
+    skos:definition "A formal system or mechanism established to manage specific processes, risks, or collaborations, such as a joint conference or a responsibility system."@en,
+        "A formalized system to manage processes and responsibilities within an organization or collaboration, such as the 'Dual-Section Chief Responsibility System'."@en,
+        "为管理特定流程、风险或协作而建立的正式系统或机制，例如联席会议或责任制。"@zh,
+        "用于管理组织或协作内部流程和职责的正式化系统，例如“双段长责任制”。"@zh .
+
+larule:PenaltyAspect a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Penalty Aspect"@en,
+        "处罚方面"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: The classes `PenaltyStructure`, `PenaltySeverity`, and `PenaltyType` do not represent types of penalties themselves, but rather different aspects or characteristics used to describe, classify, or structure a penalty. `PenaltyType` categorizes the penalty (e.g., fine, suspension), `PenaltySeverity` qualifies its degree (e.g., minor, major), and `PenaltyStructure` defines its formal composition. A parent class `PenaltyAspect` logically groups these descriptive elements, representing any facet that characterizes a penalty. This creates a clear distinction between the core entity (a Penalty) and the metadata used to describe it, enhancing the ontology's structural integrity."@en ;
+    rdfs:subClassOf <http://example.org/aero#Entity> ;
+    skos:definition "A general class for concepts that describe, classify, or define various characteristics or facets of a penalty."@en,
+        "一个通用类别，用于描述、分类或定义处罚的各种特征或方面。"@zh .
+
+larule:ProtectedEntity a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Protected Entity"@en,
+        "受保护实体"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: Both 'ProtectedObject' and 'ProtectedAsset' represent entities that are subject to protection under a regulation. Their definitions significantly overlap, describing items, objects, features, or sites under protection. A parent class 'ProtectedEntity' provides a more general abstraction that captures this core shared concept. In ontology, 'Entity' is a common superclass for more specific concepts like 'Object' and 'Asset'. Creating this parent class establishes a clear 'is-a' hierarchy, improving the ontology's structure and enabling more powerful queries and logical reasoning across all types of protected things."@en ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest> ;
+    skos:definition "A general class for any physical or conceptual thing, such as an object, site, feature, or asset, that is designated for protection under a law, regulation, or official policy."@en,
+        "一个通用类别，指根据法律、法规或官方政策被指定需要保护的任何物理或概念性的事物，例如物品、地点、特征或资产。"@zh .
+
+larule:Purpose a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Purpose"@en,
+        "目的"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: Both 'RadioServicePurpose' and 'FlightPurpose' are specific types of purposes that define the intent or function within their respective domains (radio services and flights). They share a clear 'is-a' relationship with a more general concept of 'Purpose'. Creating the parent class `Purpose` provides a valuable abstraction for grouping and querying different kinds of specified purposes in the ontology. This generalization is strongly supported by the common 'Purpose' suffix in the class names and their definitions, which explicitly mention 'purpose', 'application', or 'function'."@en ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A classification of the reason, intent, or intended application for an activity, event, service, or object."@en,
+        "对活动、事件、服务或对象的理由、意图或预期应用的分类。"@zh .
+
+larule:Role a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Role"@en,
+        "角色"@zh ;
+    rdfs:comment "Parent class suggested by LLM analysis. Reasoning: All the provided classes represent a specific type of 'Role'. They each describe the function, capacity, or purpose of a particular entity (Actor, Agent, Person involved, Service, Job holder, Vehicle) within a certain context. Creating a general 'Role' parent class provides a powerful abstraction that captures this common semantic core. This establishes a clear 'is-a' relationship (e.g., a JobRole is-a Role, a VehicleRole is-a Role), which is fundamental to ontological modeling. The proposed parent class is more general than all child classes and serves as a logical root for this conceptual grouping, enhancing semantic interoperability and reasoning capabilities."@en ;
+    rdfs:subClassOf <http://example.org/aero#Entity> ;
+    skos:definition "A class representing the function, capacity, purpose, or position that an entity assumes or is assigned within a specific context. The entity playing the role can be an agent (like a person or organization) or an object (like a vehicle or asset)."@en,
+        "一个表示实体在特定情境下承担或被赋予的功能、能力、目的或职位的类别。扮演角色的实体可以是参与者（如个人或组织），也可以是物体（如载具或资产）。"@zh .
+
+lapeo:AccidentInvestigation rdfs:subClassOf larule:Assessment .
+
+lapeo:CensusDesignatedPlace rdfs:subClassOf larule:AdministrativeRegion .
+
+lapeo:FlightPurpose rdfs:subClassOf larule:Purpose .
+
+lapeo:InvolvementRole rdfs:subClassOf larule:Role .
+
+lapeo:JobRole rdfs:subClassOf larule:Role .
+
+lapeo:MeteorologicalCenter rdfs:subClassOf larule:Organization .
+
+lapeo:MilitaryOrganization rdfs:subClassOf larule:AgentRole .
+
+lapeo:NamingConvention rdfs:subClassOf larule:Regulation .
+
+lapeo:ReplacementActivity rdfs:subClassOf larule:Activity .
+
+lapeo:ResearchActivity rdfs:subClassOf larule:Activity .
+
+lapeo:ServiceRole rdfs:subClassOf larule:Role .
+
+lapeo:SpaceAgency rdfs:subClassOf larule:Organization .
+
+lapeo:TriggerCondition rdfs:subClassOf larule:Condition .
+
+lapeo:VehicleRole rdfs:subClassOf larule:Role .
+
+lapeo:fatalityIn rdfs:domain larule:Person .
+
+lapeo:hasOccupation rdfs:domain larule:Person .
+
+lapeo:hasParticipant rdfs:range larule:Organization .
+
+lapeo:hasPartner rdfs:range larule:Organization .
+
+lapeo:hasProfessionalRank rdfs:domain larule:Person .
+
+lapeo:hasProposer rdfs:range larule:Person .
+
+lapeo:hasRole rdfs:domain larule:Aircraft .
+
+lapeo:holdsPosition rdfs:domain larule:Person .
+
+lapeo:holdsTitle rdfs:domain larule:Person .
+
+lapeo:involvedOrganization rdfs:range larule:Organization .
+
+lapeo:isIssuedBy rdfs:domain larule:Regulation .
+
+lapeo:isUsedBy rdfs:range larule:Organization .
+
+lapeo:operatedBy rdfs:range larule:Organization .
+
+lapeo:tenureOperator rdfs:range larule:Organization .
+
+larule:AdministrativeGrouping a owl:Class ;
+    rdfs:label "Administrative Grouping"@en,
+        "行政区划组"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Group ;
+    skos:definition "A group of administrative regions or legal actors collaborating for a common administrative, economic, or developmental purpose."@en,
+        "为共同的行政、经济或发展目的而协作的行政区域或法律行为者的集合。"@zh .
+
+larule:AdministrativeLevel a owl:Class ;
+    rdfs:label "Administrative Level"@en,
+        "行政级别"@zh ;
+    rdfs:subClassOf larule:AdministrativeConcept ;
+    skos:definition "A classification representing the hierarchical level of a governmental or administrative body, such as provincial, prefectural, or county level."@en,
+        "A level in a government administrative hierarchy, such as provincial or county."@en,
+        "代表政府或行政机构层级（如省级、州级、县级）的分类。"@zh,
+        "政府行政层级中的一个级别，如省级或县级。"@zh .
+
+larule:AdvertisingFlightOperation a owl:Class ;
+    rdfs:label "Advertising Flight Operation"@en,
+        "广告飞行活动"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:FlightOperation ;
+    skos:definition "A flight operation conducted for the purpose of advertising, potentially using UAVs, paragliders, or balloons."@en,
+        "为广告目的而进行的飞行活动，可能使用无人机、滑翔伞或气球。"@zh .
+
+larule:AirFreedom a owl:Class ;
+    rdfs:label "Freedom of the Air"@en,
+        "航权"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        skos:Concept ;
+    skos:definition "A set of commercial aviation rights granting a country's airlines the privilege to enter and land in another country's airspace."@en,
+        "一套商业航空权利，授予一国航空公司进入另一国领空和降落的特权。"@zh .
+
+larule:AirTransport a larule:TransportMode .
+
+larule:AirborneObjectHazard rdfs:subClassOf larule:Hazard .
+
+larule:AmateurRadioOperator a owl:Class ;
+    rdfs:label "Amateur Radio Operator"@en,
+        "业余无线电爱好者"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor ;
+    skos:definition "An individual licensed to operate amateur radio equipment, who may be mobilized to provide emergency communication services."@en,
+        "持有执照操作业余无线电设备的个人，可能被动员以提供应急通信服务。"@zh .
+
+larule:ArticleAddition a larule:ModificationType .
+
+larule:ArticleDeletion a larule:ModificationType .
+
+larule:BasicSurveyingProject a owl:Class ;
+    rdfs:label "Basic Surveying Project"@en,
+        "基础测绘项目"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:SurveyingProject ;
+    skos:definition "A surveying project established for public interest to provide common geospatial data."@en,
+        "A surveying project that is of public interest, as defined by regulation."@en,
+        "为公共利益而建立，旨在提供通用地理空间数据的基础性测绘项目。"@zh,
+        "由法规定义的、具有公益性的测绘项目。"@zh .
+
+larule:BathingPlaceStandard a owl:Class ;
+    rdfs:label "Bathing Place Standard"@en,
+        "海水浴场标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:RegulatoryNorm ;
+    skos:definition "A regulatory document that specifies standards for seawater quality, facilities, safety, and management of a bathing place."@en,
+        "规定海水浴场水质、设施、安全和管理标准的法规文件。"@zh .
+
+larule:BusinessGuidance a larule:OrganizationalFunction .
+
+larule:CarryingCapacityAssessment a owl:Class ;
+    rdfs:label "Carrying Capacity Assessment"@en,
+        "承载力评估"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Assessment ;
+    skos:definition "An assessment to determine the maximum number of individuals that can be supported by a resource or environment without causing negative effects."@en,
+        "旨在确定某一资源或环境在不产生负面影响的情况下所能支持的最大个体数量的评估。"@zh .
+
+larule:CivilAirDefense a larule:SafetyRequirementType .
+
+larule:CivilCapacityStatus a owl:Class ;
+    rdfs:label "Civil Capacity Status"@en,
+        "民事行为能力状态"@zh ;
+    rdfs:subClassOf <http://example.org/aero#State> ;
+    skos:definition "The legal status of a person regarding their ability to perform civil juristic acts (e.g., full, limited, none)."@en,
+        "关于个人实施民事法律行为能力的法律状态（如：完全、限制、无）。"@zh .
+
+larule:ClearanceProtectionZone a larule:AirportProtectionZoneType .
+
+larule:ClimateResourceZoning a owl:Class ;
+    rdfs:label "Climate Resource Zoning"@en,
+        "气候资源区划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:PlanningDocument .
+
+larule:CollaborativeMechanism a owl:Class ;
+    rdfs:label "Collaborative Mechanism"@en,
+        "协同机制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Mechanism ;
+    skos:definition "A formal structure or agreement established to facilitate cooperation and coordinated action between two or more actors."@en,
+        "为促进两个或多个行动方之间的合作与协同行动而建立的正式结构或协议。"@zh .
+
+larule:CommandAndDispatch a larule:OrganizationalFunction,
+        larule:RadioServicePurpose .
+
+larule:Commendation a owl:Class ;
+    rdfs:label "Commendation"@en,
+        "表彰奖励"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:RegulatoryEvent ;
+    skos:definition "A regulatory event representing a formal praise, reward, or commendation for outstanding contributions or compliance."@en,
+        "一种代表因杰出贡献或合规而给予的正式表扬、奖励或嘉奖的监管事件。"@zh .
+
+larule:ConfiscationOfIllegalGains a larule:PenaltyType .
+
+larule:ConstructionControlZone a owl:Class ;
+    rdfs:label "Construction Control Zone"@en,
+        "建设控制地带"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:RegulatedZone ;
+    skos:definition "A buffer area surrounding a protection zone where construction activities are restricted to ensure compatibility with the heritage site."@en,
+        "围绕保护范围的缓冲区域，在此区域内的建设活动受到限制，以确保与遗产地的协调性。"@zh .
+
+larule:ConstructionPlan a owl:Class ;
+    rdfs:label "Construction Plan"@en,
+        "建设规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Plan ;
+    skos:definition "A plan detailing the schedule, scale, system type, laying method, and funding for a construction project, based on a network plan."@en,
+        "一种根据线网规划，详细说明建设项目的时序、规模、系统制式、敷设方式和资金筹措的规划。"@zh .
+
+larule:ConstructionUnit a owl:Class ;
+    rdfs:label "Construction Unit"@en,
+        "建设单位"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor ;
+    skos:definition "An entity responsible for organizing the construction and acceptance of a project."@en,
+        "负责组织项目建设和验收的实体。"@zh .
+
+larule:Consultation a owl:Class ;
+    rdfs:label "Consultation Process"@en,
+        "征求意见程序"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        owl:Thing ;
+    skos:definition "A formal process of seeking advice or opinions from a specific party before making a decision or taking an action, as required by law or regulation."@en,
+        "根据法律或法规要求，在做出决定或采取行动之前，向特定方征求建议或意见的正式程序。"@zh .
+
+larule:ConsultationProcess a owl:Class ;
+    rdfs:label "Consultation Process"@en,
+        "征求意见流程"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:RegulatoryProcess ;
+    skos:definition "A formal process where one party seeks the opinion or advice of another party before making a decision, as required by regulation."@en,
+        "一方在做出决定前，按规定征求另一方意见或建议的正式流程。"@zh .
+
+larule:ContingencyPlan a owl:Class ;
+    rdfs:label "Contingency Plan"@en,
+        "应急预案"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:GoverningDocument ;
+    skos:definition "A plan designed to take account of a possible future event or circumstance."@en,
+        "为应对未来可能发生的事件或情况而制定的计划。"@zh .
+
+larule:CooperativeMechanism a owl:Class ;
+    rdfs:label "Cooperative Mechanism"@en,
+        "合作机制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        skos:Concept ;
+    skos:definition "A formalized system or framework for cooperation and coordination between different organizations, such as the 'dual-chief' system."@en,
+        "用于不同组织之间合作与协调的正式化制度或框架，例如“双段长”制。"@zh .
+
+larule:CoordinatingActorRole a larule:ActorRole .
+
+larule:CoreZone a owl:Class ;
+    rdfs:label "Core Zone"@en,
+        "核心区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:SecurityZoneSubtype ;
+    skos:definition "A security zone with the highest level of restriction, typically under closed-off management and requiring specific authorization for entry."@en,
+        "具有最高限制级别的安全区域，通常实行封闭式管理，进入需要特殊授权。"@zh .
+
+larule:CorpsLevel a larule:MilitaryAuthorityLevel .
+
+larule:CounterTerrorism a larule:SafetyRequirementType .
+
+larule:CriminalProsecution a larule:PenaltyType .
+
+larule:DesignUnit a owl:Class ;
+    rdfs:label "Design Unit"@en,
+        "设计单位"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:ProjectParticipant ;
+    skos:definition "A project participant responsible for the design of the project."@en,
+        "负责项目设计的项目参与单位。"@zh .
+
+larule:DualSectionChiefSystem a larule:ManagementSystem .
+
+larule:ElectromagneticEnvironmentProtectionZone a larule:AirportProtectionZoneType .
+
+larule:ElectromagneticInterference rdfs:subClassOf larule:Hazard .
+
+larule:EnforcementRole a larule:ActorRole .
+
+larule:EnvironmentalCapacity a owl:Class ;
+    rdfs:label "Environmental Capacity"@en,
+        "环境容量"@zh ;
+    rdfs:comment "The maximum level of a certain activity (e.g., tourism) that an environment can sustain without adverse effects."@en,
+        "环境在不产生不利影响的情况下可以持续承受的某种活动（如旅游）的最高水平。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> .
+
+larule:EthnicTownship a owl:Class ;
+    rdfs:label "Ethnic Township"@en,
+        "民族乡"@zh ;
+    rdfs:subClassOf larule:AdministrativeDivision ;
+    skos:definition "An administrative division at the township level established for a specific ethnic minority."@en,
+        "为特定少数民族设立的乡级行政区划。"@zh .
+
+larule:FacilityLayoutPlan a owl:Class ;
+    rdfs:label "Facility Layout Plan"@en,
+        "设施布点方案"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Plan ;
+    skos:definition "A plan specifying the location, conditions, and responsibilities for deploying facilities."@en,
+        "明确设施部署的位置、条件和责任的方案。"@zh .
+
+larule:FeidiInnovationHub a owl:Class ;
+    rdfs:label "Feidi Innovation Hub"@en,
+        "飞地科创平台"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:SciTechPlatform ;
+    skos:definition "An off-site innovation platform established by a government or entity outside its primary administrative jurisdiction to leverage resources from another region."@en,
+        "由政府或实体在其主要行政管辖区之外建立的异地创新平台，以利用另一地区的资源。"@zh .
+
+larule:FirePreventionPeriod a owl:Class ;
+    rdfs:label "Fire Prevention Period"@en,
+        "森林防火期"@zh ;
+    rdfs:subClassOf <http://example.org/aero#TemporalEntity>,
+        time:TemporalEntity ;
+    skos:definition "A designated period for heightened fire prevention measures."@en,
+        "为加强防火措施而指定的时期。"@zh .
+
+larule:FlightServiceType a owl:Class ;
+    rdfs:label "Flight Service Type"@en,
+        "飞行服务类型"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A type of service provided by a Flight Service Station or similar organization."@en,
+        "由飞行服务站或类似组织提供的一种服务类型。"@zh .
+
+larule:FloodControlAndDrainage a larule:SafetyRequirementType .
+
+larule:FolkCeremony a owl:Class ;
+    rdfs:label "Folk Ceremony"@en,
+        "民祭活动"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:CulturalEvent ;
+    skos:definition "A memorial or celebratory event organized and conducted by the general public or non-governmental groups."@en,
+        "由公众或非政府团体组织和举行的纪念或庆祝活动。"@zh .
+
+larule:GeologicalHazard rdfs:subClassOf larule:Hazard .
+
+larule:GovernanceMechanism a owl:Class ;
+    rdfs:label "Governance Mechanism"@en,
+        "治理机制"@zh ;
+    rdfs:subClassOf larule:Mechanism ;
+    skos:definition "A structured system or process for management, coordination, or control, such as a risk assessment mechanism or an inter-agency coordination mechanism."@en,
+        "用于管理、协调或控制的结构化系统或流程，例如风险评估机制或跨部门协调机制。"@zh .
+
+larule:GovernmentalFunction a owl:Class ;
+    rdfs:label "Governmental Function"@en,
+        "政府职能"@zh ;
+    rdfs:subClassOf larule:GovernmentalMandate ;
+    skos:definition "A specific function or responsibility assigned to a governmental body, such as supervision, planning, or guidance."@en,
+        "赋予政府机构的特定职能或职责，如监督、规划或指导。"@zh .
+
+larule:GovernmentalPlan a owl:Class ;
+    rdfs:label "Governmental Plan"@en,
+        "政府规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        owl:Thing ;
+    skos:definition "A formal plan, such as a protection plan or research plan, created and implemented by a governmental body."@en,
+        "由政府机构制定和实施的正式规划，如保护规划或研究规划。"@zh .
+
+larule:HazardousConstructionActivity a owl:Class ;
+    rdfs:label "Hazardous Construction Activity"@en,
+        "危险施工作业"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Activity ;
+    skos:definition "Construction or work activities that pose a potential risk to safety, especially when conducted within a protected zone."@en,
+        "构成潜在安全风险的施工或作业活动，尤其是在保护区内进行时。"@zh .
+
+larule:HighConsumptionEmissionProject a larule:ProjectCategory .
+
+larule:IndustryCluster a owl:Class ;
+    rdfs:label "Industry Cluster"@en,
+        "产业集群"@zh ;
+    rdfs:subClassOf lapeo:IndustryClassification ;
+    skos:definition "A geographic concentration of interconnected companies and institutions in a particular field."@en,
+        "在特定领域内相互关联的公司和机构的地理集中区。"@zh .
+
+larule:InformationSharingMechanism rdfs:subClassOf larule:Mechanism .
+
+larule:InitialOperation a larule:ProjectPhase .
+
+larule:LandTransport a larule:TransportMode .
+
+larule:LayeredLandUseRight a owl:Class ;
+    rdfs:label "Layered Land Use Right"@en,
+        "分层土地使用权"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision> ;
+    skos:definition "A right to use land that is specific to a vertical layer (e.g., underground, surface, above-ground)."@en,
+        "特定于垂直层面（如地下、地表、地上）的土地使用权。"@zh .
+
+larule:LightRail a larule:UrbanRailTransitSystemType .
+
+larule:LocationType rdfs:subClassOf larule:LocationClassification .
+
+larule:LowAltitudeAirspace a owl:Class ;
+    rdfs:label "Low-Altitude Airspace"@en,
+        "低空空域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:AirspaceVolume ;
+    skos:definition "Airspace designated for operations at low altitudes, often associated with general aviation and unmanned aircraft systems."@en,
+        "为低空飞行活动指定的空域，通常与通用航空和无人机系统相关。"@zh .
+
+larule:LowAltitudeTourism a larule:GeneralAviationService .
+
+larule:ManagementAgency rdfs:subClassOf larule:Organization .
+
+larule:ManagementMechanism a owl:Class ;
+    rdfs:label "Management Mechanism"@en,
+        "管理机制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        owl:Thing ;
+    skos:definition "An established system, process, or framework for ongoing coordination, management, or governance."@en,
+        "为实现持续的协调、管理或治理而建立的系统、流程或框架。"@zh .
+
+larule:MarketSupervisionDept a larule:GovernmentDepartment .
+
+larule:Metro a larule:UrbanRailTransitSystemType .
+
+larule:Monorail a larule:UrbanRailTransitSystemType .
+
+larule:NationalityRegistration a owl:Class ;
+    rdfs:label "Nationality Registration"@en,
+        "国籍登记"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Authorization>,
+        larule:Authorization ;
+    skos:definition "A specific registration required for aircraft, including UAVs, that are involved in international flights."@en,
+        "涉及国际飞行的航空器（包括无人机）所需的特定登记。"@zh .
+
+larule:NoiseSensitiveBuildingRestrictionZone a larule:AirportProtectionZoneType .
+
+larule:NonMonetaryPenalty rdfs:subClassOf larule:Penalty .
+
+larule:ObstacleLimitationSurface rdfs:subClassOf larule:ControlledAirspace .
+
+larule:OperationalControl a larule:RadioServicePurpose .
+
+larule:PlanningControlZone a owl:Class ;
+    rdfs:label "Planning Control Zone"@en,
+        "规划控制区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicZone,
+        larule:RegulatedZone ;
+    skos:definition "A geographic area designated around planned transit routes to control future construction and land use activities before the transit infrastructure is built."@en,
+        "A zone designated for planning purposes to control future development around infrastructure like railways, distinct from a safety protection zone."@en,
+        "A zone established for land use control after a rail transit plan is approved but before construction begins, as specified in regulations."@en,
+        "为规划目的而划定的区域，用以控制铁路等基础设施周边的未来发展，区别于安全保护区。"@zh,
+        "在轨道交通设施建成前，为控制未来的建设和土地使用活动而在规划线路周围划定的地理区域。"@zh,
+        "根据法规，在轨道交通规划批准后至工程开工前，为进行用地控制而设立的区域。"@zh .
+
+larule:PolicyMechanism a owl:Class ;
+    rdfs:label "Policy Mechanism"@en,
+        "政策机制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Mechanism ;
+    skos:definition "A system or process established by a policy or regulation to achieve a specific goal, such as a review mechanism or a fault-tolerance system."@en,
+        "为实现特定目标而由政策或法规建立的系统或流程，例如审查机制或容错系统。"@zh .
+
+larule:PrimaryRegulatorRole a larule:ActorRole .
+
+larule:Principle a owl:Class ;
+    rdfs:label "Principle"@en,
+        "原则"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:LegalProvision ;
+    skos:definition "A fundamental truth or proposition that serves as the foundation for a system of belief or behavior or for a chain of reasoning, often stated in regulations."@en,
+        "作为信仰、行为体系或推理链基础的基本真理或命题，通常在法规中阐明。"@zh .
+
+larule:PriorityProtectionLand a larule:LandUseClassification .
+
+larule:ProductRecall a owl:Class ;
+    rdfs:label "Product Recall"@en,
+        "产品召回"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Process ;
+    skos:definition "A process to retrieve defective or unsafe products from consumers, which may be initiated by a producer or ordered by a regulator."@en,
+        "从消费者手中收回有缺陷或不安全产品的过程，可由生产者发起或由监管机构责令执行。"@zh .
+
+larule:ProhibitedZone a owl:Class ;
+    rdfs:label "Prohibited Zone"@en,
+        "禁设区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicArea ;
+    skos:definition "A geographic area where a certain activity, such as setting up advertising facilities, is forbidden by regulation."@en,
+        "根据法规禁止进行特定活动（例如设置广告设施）的地理区域。"@zh .
+
+larule:ProtectedAsset rdfs:subClassOf larule:ProtectedEntity .
+
+larule:ProtectedObject rdfs:subClassOf larule:ProtectedEntity .
+
+larule:ProtectionZone a owl:Class ;
+    rdfs:label "Protection Zone"@en,
+        "保护区"@zh,
+        "保护范围"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:RegulatedZone ;
+    skos:definition "A core area designated for the stringent protection of cultural or natural heritage."@en,
+        "A geographically defined area (surface, subsurface, or air) established for the protection of infrastructure, assets, or operations, distinct from airspace designated for aviation control."@en,
+        "为严格保护文化或自然遗产而划定的核心区域。"@zh,
+        "为保护基础设施、资产或运营而设立的地理定义区域（地表、地下或空中），区别于为航空管制指定的空域。"@zh .
+
+larule:QualityControl a larule:OrganizationalFunction .
+
+larule:RadioControl a owl:Class ;
+    rdfs:label "Radio Control"@en,
+        "无线电管制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:RegulatoryEvent ;
+    skos:definition "A temporary implementation of special control over radio wave transmission and reception in a specific area for national security or major events."@en,
+        "在特定区域内为国家安全或重大活动等需要，对无线电波的发射和接收实施的临时性特别控制。"@zh .
+
+larule:RailwayConstructionUnit a owl:Class ;
+    rdfs:label "Railway Construction Unit"@en,
+        "铁路建设单位"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Operator ;
+    skos:definition "An entity responsible for the construction of railway infrastructure."@en,
+        "负责铁路基础设施建设的单位。"@zh .
+
+larule:RegulatoryArticle a owl:Class ;
+    rdfs:label "Regulatory Article"@en,
+        "法规条款"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        dcterms:BibliographicResource ;
+    skos:definition "A distinct, numbered section of a regulatory text, such as a law or regulation."@en,
+        "法律或法规等监管文本中一个独立的、有编号的部分。"@zh .
+
+larule:RegulatoryComponent a owl:Class ;
+    rdfs:label "Regulatory Component"@en,
+        "法规组成部分"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:RegulatoryNorm ;
+    skos:definition "A structural part of a regulatory document, such as a chapter, article, or paragraph. Can be linked hierarchically using properties like dcterms:hasPart."@en,
+        "法规文件的结构部分，如章、条、款。可使用dcterms:hasPart等属性进行层级链接。"@zh .
+
+larule:RemedialAction a owl:Class ;
+    rdfs:label "Remedial Action"@en,
+        "补救措施"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "An action mandated by a regulator to rectify a non-compliance or mitigate a hazard, such as demolition of an illegal structure."@en,
+        "由监管机构强制执行的旨在纠正违规行为或减轻危害的行动，例如拆除非法建筑物。"@zh .
+
+larule:ReportingAirspace a larule:AirspaceCategory .
+
+larule:RestorationOrder a larule:PenaltyType .
+
+larule:RiskAssessment a owl:Class ;
+    rdfs:label "Risk Assessment"@en,
+        "风险评估"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "A systematic process of evaluating the potential risks that may be involved in a projected activity or undertaking."@en,
+        "A systematic process of identifying hazards and evaluating any associated risks, such as the quality and safety risk assessment required during the preliminary design phase of a project."@en,
+        "一个系统性过程，用于识别危害并评估任何相关风险，例如在项目初步设计阶段所需的质量安全风险评估。"@zh,
+        "系统地评估预计活动或事业中可能涉及的潜在风险的过程。"@zh .
+
+larule:RiskFocusArea a owl:Class ;
+    rdfs:label "Risk Focus Area"@en,
+        "风险重点关注领域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest> ;
+    skos:definition "A classification for key areas, regions, places, items, personnel, or periods that are subjects of targeted risk screening and assessment."@en,
+        "对作为定向风险排查和评估对象的重点领域、区域、场所、物品、人员或时段的分类。"@zh .
+
+larule:SafeUseLand a larule:LandUseClassification .
+
+larule:SafetyAgreement a owl:Class ;
+    rdfs:label "Safety Agreement"@en,
+        "安全协议"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:LegalDocument ;
+    skos:definition "A formal agreement detailing safety measures and responsibilities for activities conducted near regulated infrastructure."@en,
+        "一份详细说明在受管制基础设施附近进行活动时的安全措施和责任的正式协议。"@zh .
+
+larule:SafetyProtectionZone a owl:Class ;
+    rdfs:label "Safety Protection Zone"@en,
+        "安全保护区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicZone ;
+    skos:definition "A geographically defined area established for safety purposes, where certain activities are restricted or prohibited, not limited to airspace."@en,
+        "为安全目的而设立的地理定义区域，其中某些活动受到限制或禁止，不限于空域。"@zh .
+
+larule:SafetyZone a owl:Class ;
+    rdfs:label "Safety Zone"@en,
+        "安全保护区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        geo:Feature ;
+    skos:definition "A geographically defined area established for safety purposes, within which certain activities may be restricted or prohibited."@en,
+        "为安全目的而设立的地理定义区域，在区域内某些活动可能受到限制或禁止。"@zh .
+
+larule:SecurityControlZone a owl:Class ;
+    rdfs:label "Security Control Zone"@en,
+        "安全控制范围"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:ProtectedZone ;
+    skos:definition "A demarcated area peripheral to a military restricted zone where certain activities are prohibited to ensure security and operational effectiveness."@en,
+        "在军事禁区外围划定的区域，为保障安全和使用效能，禁止从事特定活动。"@zh .
+
+larule:SeriousSeverity a larule:PenaltySeverity .
+
+larule:SpaceMission a owl:Class ;
+    rdfs:label "Space Mission"@en,
+        "空间任务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Project ;
+    skos:definition "A coordinated project involving one or more spacecraft to achieve specific scientific or operational objectives in outer space."@en,
+        "一项涉及一个或多个航天器的协调项目，旨在实现外层空间的特定科学或操作目标。"@zh .
+
+larule:SpecialConsiderationZone a owl:Class ;
+    rdfs:label "Special Consideration Zone"@en,
+        "特殊考量区域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicArea ;
+    skos:definition "A geographical area requiring special support for emergency services, such as islands, mountains, etc."@en,
+        "需要为应急服务提供特殊支持的地理区域，如海岛、山区等。"@zh .
+
+larule:SpecialPurposeFund a owl:Class ;
+    rdfs:label "Special Purpose Fund"@en,
+        "专项资金"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Entity> ;
+    skos:definition "A fund established by a government or organization for a specific designated purpose, such as tourism development."@en,
+        "由政府或组织为特定目的（如旅游发展）而设立的基金。"@zh .
+
+larule:Standard a owl:Class ;
+    rdfs:label "Standard"@en,
+        "标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact> ;
+    skos:definition "A formal document that establishes uniform engineering or technical criteria, methods, processes, and practices (e.g., national standards, industry norms)."@en,
+        "建立统一的工程或技术标准、方法、过程和实践的正式文件（例如，国家标准、行业规范）。"@zh .
+
+larule:StandingCommittee a owl:Class ;
+    rdfs:label "Standing Committee"@en,
+        "常务委员会"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegislativeBody ;
+    skos:definition "The permanent body of a People's Congress, exercising its powers when the congress is not in session."@en,
+        "人民代表大会的常设机关，在代表大会闭会期间行使其权力。"@zh .
+
+larule:StrategicPlan a owl:Class ;
+    rdfs:label "Strategic Plan"@en,
+        "战略规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        lapeo:Plan,
+        lapeo:StrategicElement ;
+    skos:definition "A high-level governmental or organizational plan that outlines long-term goals and the approach to achieve them."@en,
+        "概述长期目标及实现方法的政府或组织层面的宏观规划。"@zh .
+
+larule:StrictControlLand a larule:LandUseClassification .
+
+larule:SupervisionUnit a owl:Class ;
+    rdfs:label "Supervision Unit"@en,
+        "监理单位"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:ProjectParticipant ;
+    skos:definition "A project participant responsible for supervising the construction quality and progress."@en,
+        "负责监督工程质量和进度的项目参与单位。"@zh .
+
+larule:SurveillanceAirspace a larule:AirspaceCategory .
+
+larule:SurveyingPlan a owl:Class ;
+    rdfs:label "Surveying Plan"@en,
+        "测绘规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        prov:Plan ;
+    skos:definition "A formal document outlining goals, schedules, and resources for surveying activities over a period."@en,
+        "阐述某时期内测绘活动的目标、时间表和资源的正式文件。"@zh .
+
+larule:TechnicalStandard a owl:Class ;
+    rdfs:label "Technical Standard"@en,
+        "技术标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A formal document that establishes uniform engineering or technical criteria, methods, processes, and practices."@en,
+        "一份正式文件，用于建立统一的工程或技术标准、方法、流程和实践。"@zh .
+
+larule:TenderAndAuction a larule:UsageRightAcquisitionMethod .
+
+larule:TextualAmendment a larule:ModificationType .
+
+larule:TheaterCommandLevel a larule:MilitaryAuthorityLevel .
+
+larule:ThirdPartyAssessor a owl:Class ;
+    rdfs:label "Third-Party Assessor"@en,
+        "第三方机构"@zh,
+        "第三方评估机构"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Agent,
+        larule:LegalActor ;
+    skos:definition "An independent organization commissioned to conduct an assessment or evaluation."@en,
+        "An independent organization that provides professional assessment or evaluation services."@en,
+        "受委托进行评估或评价的独立组织。"@zh,
+        "提供专业评估或评价服务的独立组织。"@zh .
+
+larule:TourismDevelopmentPlan a owl:Class ;
+    rdfs:label "Tourism Development Plan"@en,
+        "旅游发展规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Plan ;
+    skos:definition "A strategic document that outlines the objectives, policies, and strategies for the development of tourism in a specific area."@en,
+        "概述特定区域旅游业发展的目标、政策和战略的战略性文件。"@zh .
+
+larule:TourismZone a owl:Class ;
+    rdfs:label "Tourism Zone"@en,
+        "旅游产业带/区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        geo:Feature ;
+    skos:definition "A designated geographical area or belt developed and promoted for specific tourism purposes."@en,
+        "为特定旅游目的而开发和推广的指定地理区域或地带。"@zh .
+
+larule:TouristAirway a owl:Class ;
+    rdfs:label "Tourist Airway"@en,
+        "旅游航道"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Trajectory>,
+        larule:Airway ;
+    skos:definition "An air route or corridor specifically designated for tourism-related flights, often chosen for its scenic value."@en,
+        "为旅游相关飞行活动（通常因其风景价值）而专门指定的空中航路或走廊。"@zh .
+
+larule:UAVCategory_Small a larule:UAVCategory .
+
+larule:UncontrolledAirspace a owl:Class ;
+    rdfs:label "非管制空域" ;
+    larule:requiresPermission false ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:Airspace .
+
+larule:UrbanRailTransitPlan a owl:Class ;
+    rdfs:label "Urban Rail Transit Plan"@en,
+        "城市轨道交通规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Plan ;
+    skos:definition "A specific type of plan concerning the network, lines, and control zones of an urban rail transit system."@en,
+        "关于城市轨道交通系统的线网、线路和控制区域的特定类型规划。"@zh .
+
+larule:UrbanRailTransitType a owl:Class ;
+    rdfs:label "Urban Rail Transit Type"@en,
+        "城市轨道交通类型"@zh ;
+    rdfs:subClassOf larule:Classification ;
+    skos:definition "A classification of urban rail transit systems, such as subway, light rail, or monorail."@en,
+        "城市轨道交通系统的分类，例如地铁、轻轨或单轨。"@zh .
+
+larule:WaterTransport a larule:TransportMode .
+
+larule:amendedByDecision a owl:ObjectProperty ;
+    rdfs:label "amended by decision"@en,
+        "由决定修正"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:LegalDecision ;
+    skos:definition "Links a regulation to the specific legal decision document that formally amended it."@en,
+        "将一项法规链接到正式修正它的具体法律决定文件。"@zh .
+
+larule:amends a owl:ObjectProperty ;
+    rdfs:label "amends"@en,
+        "修正"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    skos:definition "Indicates that one regulatory norm amends another."@en,
+        "表示一个法规性规范修正了另一个。"@zh .
+
+larule:appliesToRole a owl:ObjectProperty ;
+    rdfs:label "applies to role"@en,
+        "适用于角色"@zh ;
+    rdfs:domain larule:Penalty ;
+    rdfs:range larule:AgentRole ;
+    rdfs:subClassOf <http://example.org/aero#appliesTo> ;
+    skos:definition "Specifies the role of the agent to whom a particular penalty applies."@en,
+        "指定特定处罚所适用的参与者角色。"@zh .
+
+larule:appliesUnderCondition a owl:ObjectProperty ;
+    rdfs:label "applies under condition"@en,
+        "适用条件"@zh ;
+    rdfs:domain larule:Exemption ;
+    rdfs:range larule:Condition ;
+    skos:definition "Links an exemption to the specific conditions under which it applies."@en,
+        "将豁免与其适用的具体条件相关联。"@zh .
+
+larule:approves a owl:ObjectProperty ;
+    rdfs:label "approves"@en,
+        "批准"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:PlanningDocument ;
+    skos:definition "Indicates that an agent gives formal approval to a document or plan."@en,
+        "表示一个主体对文件或计划给予正式批准。"@zh .
+
+larule:basedOn a owl:ObjectProperty ;
+    rdfs:label "based on"@en,
+        "基于"@zh ;
+    skos:definition "Indicates that one entity is founded upon or derived from another, such as a plan being based on a zoning document."@en,
+        "表示一个实体是建立在另一个实体之上或源自另一个实体，例如一项规划基于一份区划文件。"@zh .
+
+larule:basedOnLaw a owl:ObjectProperty ;
+    rdfs:label "based on law"@en,
+        "依据法律"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    skos:definition "A relationship indicating that a regulation is formulated based on the authority or framework of a higher-level law or regulation."@en,
+        "表示一个法规是依据更高级别的法律或法规的授权或框架制定的关系。"@zh .
+
+larule:basedOnPlan a owl:ObjectProperty ;
+    rdfs:label "is based on plan"@en,
+        "基于...规划"@zh ;
+    rdfs:domain larule:PlanningDocument ;
+    rdfs:range larule:PlanningDocument ;
+    skos:definition "Indicates that a planning document is derived from or must conform to another plan."@en,
+        "指明一份规划文件源于或必须符合另一份规划"@zh .
+
+larule:collaboratesWith a owl:ObjectProperty ;
+    rdfs:label "collaborates with"@en,
+        "协同"@zh,
+        "协同合作"@zh,
+        "协同部门"@zh ;
+    rdfs:domain larule:GovernmentDepartment,
+        larule:Regulator ;
+    rdfs:range larule:GovernmentDepartment,
+        larule:Regulator ;
+    skos:definition "A relationship indicating joint effort or cooperation between two or more organizations or agents."@en,
+        "Indicates a collaborative or joint working relationship between two or more organizations."@en,
+        "Models the collaborative relationship between different regulatory bodies or departments in a management task."@en,
+        "Represents the cooperative relationship between different regulatory bodies or departments in the implementation of a regulation."@en,
+        "为管理任务中不同监管机构或部门之间的协同关系建模。"@zh,
+        "表示不同监管机构或部门在执行法规过程中的合作关系。"@zh,
+        "表示两个或多个组织之间的协作或联合工作关系。"@zh,
+        "表示两个或多个组织或代理之间共同努力或合作的关系。"@zh .
+
+larule:compliesWith a owl:ObjectProperty ;
+    rdfs:label "complies with"@en,
+        "遵守"@zh ;
+    skos:definition "A relationship specifying that an entity (e.g., a project, procedure, or piece of equipment) adheres to a given standard, regulation, or norm."@en,
+        "指明一个实体（如项目、程序或设备）遵守给定的标准、法规或规范的关系。"@zh .
+
+larule:conductedBy a owl:ObjectProperty ;
+    rdfs:label "conducted by"@en,
+        "由...开展"@zh ;
+    rdfs:domain larule:SafetyAssessment ;
+    rdfs:range larule:Agent ;
+    skos:definition "Links an assessment process to the agent (e.g., a Third-Party Assessor) that performs it."@en,
+        "将评估过程与其执行主体（如第三方机构）关联。"@zh .
+
+larule:conflictsWith a owl:ObjectProperty ;
+    rdfs:label "法规冲突" ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    rdfs:subPropertyOf ns1:incompatibleWith .
+
+larule:conformsTo a owl:ObjectProperty ;
+    rdfs:label "conforms to"@en,
+        "符合"@zh ;
+    rdfs:domain larule:RegulatoryPlan ;
+    rdfs:range larule:RegulatoryPlan ;
+    skos:definition "A relationship indicating that a plan, design, or activity must align with the requirements of another plan, regulation, or standard."@en,
+        "Indicates that one plan must be consistent with or adhere to the specifications of another, higher-level plan."@en,
+        "表示一个规划必须与另一个更高级别的规划的规范保持一致或遵守。"@zh,
+        "表示某项规划、设计或活动必须与另一项规划、法规或标准的要求保持一致的关系。"@zh .
+
+larule:consultsWith a owl:ObjectProperty ;
+    rdfs:label "consults with"@en,
+        "征求意见"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Regulator ;
+    skos:definition "A property to model the process where a primary regulator seeks formal opinions from other relevant departments during a review or approval process."@en,
+        "用于描述主监管机构在审查或批准过程中向其他相关部门征求正式意见的流程的属性。"@zh .
+
+larule:coordinatesWith a owl:ObjectProperty ;
+    rdfs:label "coordinates with"@en,
+        "协同"@zh ;
+    rdfs:domain larule:Agent ;
+    rdfs:range larule:Agent ;
+    skos:definition "Represents a required or established coordination relationship between two agents or organizations."@en,
+        "表示两个角色或组织之间被要求或已建立的协调关系。"@zh .
+
+larule:coversEventType a owl:ObjectProperty ;
+    rdfs:label "covers event type"@en,
+        "涵盖事件类型"@zh ;
+    rdfs:domain larule:EmergencyPlan ;
+    rdfs:range larule:EmergencyEventType ;
+    skos:definition "Links an emergency plan to the specific type of event it is designed to address, such as natural disasters or public health events."@en,
+        "将应急预案与其旨在处理的特定事件类型（如自然灾害或公共卫生事件）相关联。"@zh .
+
+larule:deathDate rdfs:domain larule:Person .
+
+larule:defersTo a owl:ObjectProperty ;
+    rdfs:label "defers to"@en,
+        "依据"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    skos:definition "Indicates that for a specific subject, this regulation defers to the authority or stipulations of another regulation."@en,
+        "指明对于特定主题，本条例遵循另一条例的权威或规定。"@zh .
+
+larule:delegatesAuthorityTo a owl:ObjectProperty ;
+    rdfs:label "delegates authority to"@en,
+        "委托权限给"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Agent ;
+    skos:definition "Indicates that one agent formally entrusts another agent with specific authority or tasks."@en,
+        "表示一个主体将特定权限或任务正式委托给另一个主体。"@zh .
+
+larule:effectiveDate a owl:DatatypeProperty ;
+    rdfs:label "生效日期" ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf time:hasBeginning .
+
+larule:endDate a owl:DatatypeProperty ;
+    rdfs:label "end date"@en,
+        "结束日期"@zh ;
+    rdfs:domain larule:Role ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which a person officially ended a role."@en,
+        "个人正式结束某职位的日期。"@zh .
+
+larule:establishesMechanism a owl:ObjectProperty ;
+    rdfs:label "establishes mechanism"@en,
+        "建立机制"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:FinancialMechanism ;
+    skos:definition "Links a regulation to a financial or coordination mechanism it establishes or promotes."@en,
+        "将一项法规与其建立或推广的金融或协调机制联系起来。"@zh .
+
+larule:frequencyUsageRate a owl:DatatypeProperty ;
+    rdfs:label "frequency usage rate"@en,
+        "频率使用率"@zh ;
+    rdfs:comment "This property would typically apply to a Frequency Use License, a subclass of Authorization." ;
+    rdfs:domain larule:Authorization ;
+    rdfs:range xsd:float ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "The measured rate of use for a licensed radio frequency, which can be a condition for maintaining the license."@en,
+        "已许可无线电频率的测量使用率，其可作为维持许可证的条件。"@zh .
+
+larule:grantsRight a owl:ObjectProperty ;
+    rdfs:label "授予权利" ;
+    rdfs:domain larule:Authorization ;
+    rdfs:range larule:Right ;
+    rdfs:subPropertyOf ns1:confers .
+
+larule:guidedBy a owl:ObjectProperty ;
+    rdfs:label "guided by"@en,
+        "以...为指导"@zh,
+        "遵循原则"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:GuidingPrinciple,
+        larule:LegalPrinciple ;
+    skos:definition "Links a regulation to the fundamental principles that guide its intent and application."@en,
+        "Relates a regulation to the guiding principles it follows."@en,
+        "将一项法规与其遵循的指导原则相关联。"@zh,
+        "将法规与其指导意图和应用的基本原则联系起来。"@zh .
+
+larule:hasAccessControl a owl:ObjectProperty ;
+    rdfs:label "has access control"@en,
+        "具有准入控制"@zh ;
+    rdfs:domain larule:SecurityZone ;
+    rdfs:range larule:AccessControlMeasure ;
+    skos:definition "Relates a security zone to the specific measures used to control entry and activity within it."@en,
+        "将安全区域与其内部用于控制进入和活动的具体措施关联起来。"@zh .
+
+larule:hasAccessibilityFeature a owl:ObjectProperty ;
+    rdfs:label "has accessibility feature"@en,
+        "具有无障碍特性"@zh ;
+    rdfs:subClassOf <http://example.org/aero#hasQuality> ;
+    skos:definition "Relates a service or product to a feature that improves its accessibility for certain user groups."@en,
+        "将服务或产品与其为特定用户群体提高可访问性的特性相关联。"@zh .
+
+larule:hasBearer a owl:ObjectProperty ;
+    rdfs:label "has bearer"@en,
+        "负有义务者"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range larule:Agent ;
+    rdfs:subClassOf <http://example.org/aero#appliesTo> ;
+    skos:definition "Specifies the agent (person, role, or organization) who is bound by an obligation."@en,
+        "指定受义务约束的代理人（个人、角色或组织）。"@zh .
+
+larule:hasClass rdfs:range larule:SurveyMarkClass .
+
+larule:hasClassification a owl:ObjectProperty ;
+    rdfs:label "has classification"@en,
+        "具有分类"@zh ;
+    rdfs:domain larule:RegulatedActivity ;
+    rdfs:range larule:ActivityClassification ;
+    rdfs:subClassOf <http://example.org/aero#hasQuality> ;
+    skos:definition "Assigns a classification to a regulated activity, such as distinguishing between commercial and public service advertising."@en,
+        "为受监管的活动分配一个分类，例如区分商业广告和公益广告。"@zh .
+
+larule:hasConstructionResponsibility a owl:ObjectProperty ;
+    rdfs:label "has construction responsibility"@en,
+        "负有建设责任"@zh ;
+    rdfs:subClassOf larule:hasResponsibility ;
+    skos:definition "Specifies an actor's responsibility for the supervision and management of construction engineering activities."@en,
+        "指明一个参与者对建设工程活动的监督和管理所负有的责任。"@zh .
+
+larule:hasCounterpart a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "has counterpart"@en,
+        "有对应机构"@zh ;
+    rdfs:comment "This is a symmetric property."@en,
+        "这是一个对称属性。"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Regulator ;
+    skos:definition "Links an organization to its equivalent peer in another jurisdiction or collaborative context."@en,
+        "将一个组织与其在另一司法管辖区或协作环境中的对等机构联系起来。"@zh .
+
+larule:hasCreditRating a owl:ObjectProperty ;
+    rdfs:label "has credit rating"@en,
+        "具有信用评级"@zh ;
+    rdfs:subClassOf <http://example.org/aero#hasQuality> ;
+    skos:definition "Links an actor to their rating within a specific credit system, which may influence regulatory oversight."@en,
+        "将一个行动者与其在特定信用体系中的评级联系起来，该评级可能影响监管监督。"@zh .
+
+larule:hasDeadline a owl:DatatypeProperty ;
+    rdfs:label "has deadline"@en,
+        "有最后期限"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range xsd:duration ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "Specifies the time duration within which an obligation must be fulfilled, expressed as an xsd:duration (e.g., P20D for 20 days)."@en,
+        "指定必须履行义务的时间期限，以xsd:duration表示（例如P20D表示20天）。"@zh .
+
+larule:hasDirectResponsibilityFor a owl:ObjectProperty ;
+    rdfs:label "has direct responsibility for"@en,
+        "负有直接责任"@zh ;
+    rdfs:domain larule:LegalActor ;
+    skos:definition "Specifies that an actor is the directly responsible person (直接责任人) for a task, area, or initiative."@en,
+        "指明一个行为主体是某项任务、领域或举措的直接责任人。"@zh .
+
+larule:hasDuty a owl:ObjectProperty ;
+    rdfs:label "has duty"@en,
+        "负有职责"@zh ;
+    rdfs:domain larule:GovernmentalBody,
+        larule:GovernmentalOrganization ;
+    rdfs:range larule:GovernmentalDuty ;
+    skos:definition "Links a governmental body to a specific duty it is mandated to perform."@en,
+        "Links a governmental organization to a specific duty or responsibility it must perform."@en,
+        "将一个政府机构与其被授权履行的特定职责联系起来。"@zh,
+        "将一个政府组织与其必须履行的特定职责或责任联系起来。"@zh .
+
+larule:hasException a owl:ObjectProperty ;
+    rdfs:label "has exception"@en,
+        "有例外情况"@zh ;
+    rdfs:comment "Links an obligation to a condition or circumstance that constitutes an exception to the rule."@en,
+        "将一项义务与其例外情况或条件联系起来。"@zh ;
+    rdfs:domain larule:Obligation,
+        larule:Prohibition ;
+    rdfs:range larule:RegulatoryNorm ;
+    skos:definition "Links a prohibition rule to a specific condition or sub-regulation that defines an exception to it."@en,
+        "将禁止性规则与其例外条件的特定条款或子规则相关联。"@zh .
+
+larule:hasExemption a owl:ObjectProperty ;
+    rdfs:label "has exemption"@en,
+        "具有豁免条件"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range larule:ExemptionCondition ;
+    skos:definition "Links a regulatory obligation to a specific condition or set of conditions that provide an exception to the rule."@en,
+        "将法规义务与提供规则例外的特定条件或条件集相关联。"@zh .
+
+larule:hasExemptionFor a owl:ObjectProperty ;
+    rdfs:label "has exemption for"@en,
+        "对...有豁免"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range owl:Class ;
+    skos:definition "Specifies a class of entities that are exempt from an obligation."@en,
+        "指定免于某项义务的实体类别。"@zh .
+
+larule:hasIndustryCategory a owl:ObjectProperty ;
+    rdfs:label "has industry category"@en,
+        "具有产业类别"@zh ;
+    rdfs:domain larule:Industry ;
+    rdfs:range larule:IndustryCategory ;
+    rdfs:subClassOf <http://example.org/aero#hasQuality> ;
+    skos:definition "Links an industry to its classification type."@en,
+        "将一个产业与其分类类型相关联。"@zh .
+
+larule:hasJurisdiction a owl:ObjectProperty ;
+    rdfs:label "has jurisdiction"@en,
+        "has jurisdiction over"@en,
+        "具有管辖权"@zh,
+        "管辖"@zh ;
+    rdfs:domain larule:Regulator,
+        larule:RegulatoryNorm ;
+    rdfs:range larule:AdministrativeArea,
+        larule:AdministrativeRegion ;
+    rdfs:subClassOf <http://example.org/aero#validIn> ;
+    skos:definition "Relates a regulatory body to the administrative area over which it has authority."@en,
+        "Specifies the administrative region where a regulatory norm is applicable."@en,
+        "将监管机构与其拥有权力的行政区域相关联。"@zh,
+        "指定某项法规适用的行政区域。"@zh .
+
+larule:hasJurisdictionOver a owl:ObjectProperty ;
+    rdfs:label "has jurisdiction over"@en,
+        "管辖范围包括"@zh ;
+    rdfs:domain larule:GovernmentDepartment ;
+    rdfs:range larule:Topic ;
+    skos:definition "Indicates the subject matter or domain that a government department is responsible for regulating or managing."@en,
+        "指明一个政府部门负责监管或管理的主题或领域。"@zh .
+
+larule:hasLandClassification a owl:ObjectProperty ;
+    rdfs:label "has land classification"@en,
+        "具有土地分类"@zh ;
+    rdfs:domain larule:GeographicArea ;
+    rdfs:range larule:LandUseClassification ;
+    rdfs:subClassOf <http://example.org/aero#hasQuality> ;
+    skos:definition "Relates a geographic area to its official regulatory classification."@en,
+        "将一个地理区域与其官方的监管分类相关联。"@zh .
+
+larule:hasLeadershipOver a owl:ObjectProperty ;
+    rdfs:label "has leadership over"@en,
+        "领导"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Regulator ;
+    skos:definition "Indicates a hierarchical leadership or supervisory relationship between regulatory bodies."@en,
+        "表示监管机构之间的层级领导或监督关系。"@zh .
+
+larule:hasMaximumCapacity a owl:DatatypeProperty ;
+    rdfs:label "has maximum capacity"@en,
+        "有最大承载量"@zh ;
+    rdfs:domain larule:Location ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "The maximum number of visitors that a location or facility can accommodate at a given time or within a period without causing unacceptable deterioration."@en,
+        "一个地点或设施在给定时间或时期内可以容纳的最大游客数量，而不会造成不可接受的退化。"@zh .
+
+larule:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en,
+        "包含成员"@zh,
+        "有成员"@zh ;
+    rdfs:domain larule:Group,
+        larule:LegalActor ;
+    rdfs:range larule:LegalActor ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    skos:definition "Indicates that a group legal actor (e.g., a committee, a collective of departments) is composed of other legal actors."@en,
+        "Relates a group to its constituent members."@en,
+        "关联一个组事实体及其组成成员。"@zh,
+        "表示一个团体法律行为主体（如一个委员会、部门集合）由其他法律行为主体组成。"@zh .
+
+larule:hasMinimumDuration a owl:DatatypeProperty ;
+    rdfs:label "has minimum duration"@en,
+        "有最短持续时间"@zh ;
+    rdfs:domain larule:ProjectPhase ;
+    rdfs:range xsd:duration ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "Specifies the minimum required duration for a project phase, expressed as an xsd:duration (e.g., 'P1Y' for one year)."@en,
+        "指定项目阶段所需的最小持续时间，以xsd:duration表示（例如'P1Y'代表一年）。"@zh .
+
+larule:hasModificationType a owl:ObjectProperty ;
+    rdfs:label "has modification type"@en,
+        "具有修订类型"@zh ;
+    rdfs:domain larule:LegalModification ;
+    rdfs:range larule:ModificationType .
+
+larule:hasMonetaryValue a owl:DatatypeProperty ;
+    rdfs:label "has monetary value"@en,
+        "有货币价值"@zh ;
+    rdfs:domain larule:Penalty ;
+    rdfs:range rdfs:Literal ;
+    skos:definition "Specifies the monetary amount of a fine. The value can be a range and should include units (e.g., CNY, CNY per square meter)."@en,
+        "指定罚款的货币金额。该值可以是一个范围，并应包含单位（如人民币、人民币/平方米）。"@zh .
+
+larule:hasMonitoringFrequency a owl:DatatypeProperty ;
+    rdfs:label "has monitoring frequency"@en,
+        "具有监测频次"@zh ;
+    rdfs:domain larule:MonitoringPlan ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "The specified frequency at which monitoring activities should be conducted (e.g., 'quarterly', 'annually')."@en,
+        "规定应进行监测活动的频率（例如，'每季度'，'每年'）。"@zh .
+
+larule:hasObjective a owl:ObjectProperty ;
+    rdfs:label "has objective"@en,
+        "具有目标"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:PolicyObjective ;
+    skos:definition "Links a regulation to its stated high-level objectives or goals."@en,
+        "将一项法规与其声明的高级别目标联系起来。"@zh .
+
+larule:hasObligation a owl:ObjectProperty ;
+    rdfs:label "has obligation"@en,
+        "负有义务"@zh ;
+    rdfs:domain larule:LegalActor ;
+    skos:definition "Links a legal actor to a specific duty or responsibility mandated by a regulation or agreement."@en,
+        "将法律行为人链接到法规或协议规定的特定职责或责任。"@zh .
+
+larule:hasOperationalResponsibility a owl:ObjectProperty ;
+    rdfs:label "has operational responsibility"@en,
+        "负有运营责任"@zh ;
+    rdfs:subClassOf larule:hasResponsibility ;
+    skos:definition "Specifies an actor's responsibility for the supervision and management of operational activities."@en,
+        "指明一个参与者对运营活动的监督和管理所负有的责任。"@zh .
+
+larule:hasParticipant a owl:ObjectProperty ;
+    rdfs:label "has participant"@en,
+        "有参与方"@zh ;
+    rdfs:domain larule:CoordinationMechanism ;
+    rdfs:range larule:LegalActor ;
+    skos:definition "Links a coordination mechanism to a participating legal actor."@en,
+        "将协调机制与其参与的法律主体联系起来。"@zh .
+
+larule:hasPenalty a owl:ObjectProperty ;
+    rdfs:label "has penalty"@en,
+        "有处罚"@zh ;
+    rdfs:domain larule:Obligation,
+        larule:RegulatoryEvent ;
+    rdfs:range larule:Penalty ;
+    skos:definition "Links a regulatory violation event to its corresponding penalty or penalties."@en,
+        "Links an obligation or prohibited action to a specific penalty structure for its violation."@en,
+        "将一项义务或被禁止的行为与其违规后的具体处罚结构相关联。"@zh,
+        "将违规事件与其相应的处罚关联起来。"@zh .
+
+larule:hasPenaltyStructure a owl:ObjectProperty ;
+    rdfs:label "has penalty structure"@en,
+        "具有处罚结构"@zh ;
+    rdfs:domain larule:RegulatoryEvent ;
+    rdfs:range larule:PenaltyStructure ;
+    skos:definition "Links a regulatory event to a structured description of the associated penalty."@en,
+        "将一个监管事件链接到其相关处罚的结构化描述。"@zh .
+
+larule:hasPrerequisite a owl:ObjectProperty ;
+    rdfs:label "has prerequisite"@en,
+        "具有先决条件"@zh ;
+    rdfs:domain larule:Authorization ;
+    rdfs:range larule:Prerequisite ;
+    skos:definition "Links an authorization to a specific condition or requirement that must be met to obtain it."@en,
+        "将授权链接到获得该授权必须满足的特定条件或要求。"@zh .
+
+larule:hasPrimaryResponsibilityFor a owl:ObjectProperty ;
+    rdfs:label "has primary responsibility for"@en,
+        "负有主体责任"@zh,
+        "负有主要责任"@zh ;
+    rdfs:domain larule:LegalActor,
+        larule:ProjectParticipant ;
+    rdfs:range larule:Project ;
+    skos:definition "Indicates the main legal and safety responsibility of a unit for a project."@en,
+        "Specifies that an actor is the primary person responsible (第一责任人) for a task, area, or initiative."@en,
+        "指明一个单位对一个项目所承担的主要法律和安全责任。"@zh,
+        "指明一个行为主体是某项任务、领域或举措的第一责任人。"@zh .
+
+larule:hasPurpose rdfs:range larule:RadioServicePurpose .
+
+larule:hasRank a owl:ObjectProperty ;
+    rdfs:label "has rank"@en,
+        "具有级别"@zh ;
+    rdfs:domain larule:Role ;
+    rdfs:range larule:CivilServiceRank ;
+    skos:definition "Relates a role to its official rank within an administrative hierarchy."@en,
+        "将一个职位与其在行政体系中的官方级别相关联。"@zh .
+
+larule:hasResponsibilityFor a owl:ObjectProperty ;
+    rdfs:label "has responsibility for"@en,
+        "负有...职责"@zh,
+        "负责"@zh ;
+    rdfs:comment "Links a legal actor, typically a government department, to a concept, activity, or domain for which it has official responsibility."@en,
+        "将一个法律主体（通常是政府部门）与其负有官方责任的概念、活动或领域联系起来。"@zh ;
+    rdfs:domain larule:GovernmentDepartment,
+        larule:LegalActor ;
+    rdfs:range owl:Thing ;
+    skos:definition "Indicates a legal, operational, or safety responsibility held by an actor over a domain, activity, or asset."@en,
+        "Specifies the subject matter, activity, or domain for which a government department is responsible."@en,
+        "指明政府部门所负责的主题、活动或领域。"@zh,
+        "表示一个行为主体对某个领域、活动或资产所承担的法律、运营或安全责任。"@zh .
+
+larule:hasResponsibilityType a owl:ObjectProperty ;
+    rdfs:label "has responsibility type"@en,
+        "具有责任类型"@zh ;
+    rdfs:domain larule:Responsibility ;
+    rdfs:range skos:Concept ;
+    skos:definition "Specifies the nature of a responsibility, such as 'maintenance', 'construction', or 'management'."@en,
+        "指明责任的性质，如“维护”、“建设”或“管理”。"@zh .
+
+larule:hasRevocationCondition a owl:ObjectProperty ;
+    rdfs:label "has revocation condition"@en,
+        "有撤销条件"@zh ;
+    rdfs:domain larule:Right ;
+    rdfs:range larule:LicenseRevocationCondition ;
+    skos:definition "Links a right or license to a condition that can trigger its revocation."@en,
+        "将一项权利或许可证与其可能触发撤销的条件相关联。"@zh .
+
+larule:hasRole a owl:ObjectProperty ;
+    rdfs:label "has role"@en,
+        "具有角色"@zh ;
+    rdfs:domain larule:LegalActor ;
+    rdfs:range larule:ActorRole ;
+    skos:definition "Assigns a specific role to a legal actor."@en,
+        "为法律主体分配一个特定角色。"@zh .
+
+larule:hasSeverity a owl:ObjectProperty ;
+    rdfs:label "has severity"@en,
+        "具有严重性"@zh ;
+    rdfs:domain larule:Penalty ;
+    rdfs:range larule:PenaltySeverity ;
+    rdfs:subClassOf <http://example.org/aero#hasQuality> ;
+    skos:definition "Links a penalty to its level of severity."@en,
+        "将罚则与其严重性级别相关联。"@zh .
+
+larule:hasSourceArticle a owl:ObjectProperty ;
+    rdfs:label "has source article"@en,
+        "源自条款"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range larule:LegalArticle ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "Links a legal rule or obligation to the specific article in the source document from which it is derived."@en,
+        "将法律规则或义务链接到其来源文件的具体条款。"@zh .
+
+larule:hasSpecificResponsibility a owl:ObjectProperty ;
+    rdfs:label "has specific responsibility"@en,
+        "负有特定职责"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Activity ;
+    skos:definition "Links a regulatory body to a specific duty or activity it is responsible for, as defined by law or regulation."@en,
+        "将监管机构与其依据法律或法规负责的特定职责或活动联系起来。"@zh .
+
+larule:hasStep a owl:ObjectProperty ;
+    rdfs:label "has step"@en,
+        "包含步骤"@zh ;
+    rdfs:domain larule:ProceduralRequirement ;
+    rdfs:range larule:Action ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    skos:definition "Specifies an action that is a constituent step of a procedure."@en,
+        "指定一个作为程序组成步骤的行动。"@zh .
+
+larule:hasSubZone a owl:ObjectProperty ;
+    rdfs:label "has sub-zone"@en,
+        "包含子区域"@zh ;
+    rdfs:domain larule:ProtectedZone ;
+    rdfs:range larule:ProtectedZone ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    rdfs:subPropertyOf larule:hasPart ;
+    skos:definition "A property to model the hierarchical relationship between a larger protected zone and its constituent sub-zones."@en,
+        "用于建模一个较大的保护区与其组成的子区域之间层级关系的属性。"@zh .
+
+larule:hasSubordinate a owl:ObjectProperty ;
+    rdfs:label "has subordinate"@en,
+        "有下属机构"@zh ;
+    rdfs:domain larule:GovernmentBody ;
+    rdfs:range larule:GovernmentBody ;
+    rdfs:subPropertyOf larule:hasPart ;
+    skos:definition "Indicates a hierarchical relationship where one government body has authority over another."@en,
+        "表示一个政府机构对另一个政府机构拥有管辖权的层级关系。"@zh .
+
+larule:hasSupervisor owl:inverseOf larule:supervises .
+
+larule:hasTask a owl:ObjectProperty ;
+    rdfs:label "has task"@en,
+        "负有任务"@zh ;
+    rdfs:domain larule:Agent ;
+    rdfs:range larule:ManagementTask ;
+    skos:definition "Links an agent to a specific management task they are responsible for performing."@en,
+        "将一个角色链接到其负责执行的特定管理任务。"@zh .
+
+larule:hasTaxon rdfs:range larule:Taxon .
+
+larule:hasTransportMode rdfs:range larule:TransportMode .
+
+larule:hasZone rdfs:range larule:FunctionalZone .
+
+larule:holdsPosition a owl:ObjectProperty ;
+    rdfs:label "holds position"@en,
+        "担任职位"@zh ;
+    rdfs:domain larule:Person ;
+    rdfs:range lapeo:OfficialPosition ;
+    skos:definition "Relates a person to a formal position they hold or have held."@en,
+        "将个人与其担任或曾担任的正式职位相关联。"@zh .
+
+larule:imposesConstraint a owl:ObjectProperty ;
+    rdfs:label "imposes constraint"@en,
+        "施加规约"@zh ;
+    rdfs:domain larule:ProtectedZone ;
+    rdfs:range larule:ArchitecturalConstraint ;
+    skos:definition "Links a protected zone to the specific architectural constraints that apply within it."@en,
+        "将一个保护地带与其内部适用的特定建筑规约相联系。"@zh .
+
+larule:imposesObligation a owl:ObjectProperty ;
+    rdfs:label "施加义务" ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:Obligation ;
+    rdfs:subPropertyOf ns1:imposes .
+
+larule:informs a owl:ObjectProperty ;
+    rdfs:label "informs"@en,
+        "作为依据"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "Indicates that one regulatory document (e.g., a special plan) serves as the basis for another (e.g., a set of guidelines)."@en,
+        "表示一个监管文件（如专项规划）是另一个文件（如设置导则）的依据。"@zh .
+
+larule:isAlignedWith a owl:ObjectProperty ;
+    rdfs:label "is aligned with"@en,
+        "与...相衔接"@zh,
+        "与...衔接"@zh ;
+    rdfs:domain larule:GovernmentPlan,
+        larule:Plan ;
+    rdfs:range larule:GovernmentPlan,
+        larule:Plan ;
+    skos:definition "A relationship indicating that one plan must be consistent or coordinated with another plan."@en,
+        "Indicates that one plan must be consistent with or connect to another plan."@en,
+        "表示一个规划必须与另一个规划保持一致或衔接。"@zh,
+        "表示一项规划必须与另一项规划保持一致或协调的关系。"@zh .
+
+larule:isBasedOn a owl:ObjectProperty ;
+    rdfs:label "is based on"@en,
+        "依据"@zh,
+        "基于"@zh ;
+    rdfs:comment "Indicates that a regulation or management activity is legally based on a specific plan."@en,
+        "表明一项法规或管理活动在法律上是基于某项特定规划。"@zh ;
+    rdfs:domain larule:Plan,
+        larule:RegulatoryNorm,
+        larule:TourismActivity,
+        larule:TourismPlan ;
+    rdfs:range larule:Plan,
+        larule:RegulatoryNorm,
+        larule:TourismPlan,
+        larule:TourismResource ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "A relationship indicating that one regulatory norm is legally based upon or derived from another, typically higher-level, regulation."@en,
+        "Indicates that a plan is formulated based on the contents or requirements of another plan."@en,
+        "Indicates that one plan is based on or must conform to another, typically higher-level, plan."@en,
+        "Indicates that one plan or document is founded upon or uses another as its basis."@en,
+        "Relates a tourism activity or product to the primary resource it utilizes or is developed from."@en,
+        "将旅游活动或产品与其利用或开发的主要资源相关联。"@zh,
+        "表示一个规划基于或必须符合另一个（通常是更高级别的）规划。"@zh,
+        "表示一个规划或文件以另一个为基础或依据。"@zh,
+        "表示一部法规在法律上基于或源自另一部（通常是更高层级的）法规的关系。"@zh,
+        "表示一项规划是根据另一项规划的内容或要求制定的。"@zh .
+
+larule:isBasedOnLaw a owl:ObjectProperty ;
+    rdfs:label "is based on law"@en,
+        "依据法律"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "Indicates that a legal or regulatory norm is derived from or based on a higher-level law or regulation."@en,
+        "指一项法律或监管规范源自或依据于更高层级的法律或法规。"@zh .
+
+larule:isConcurrentWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "is concurrent with"@en,
+        "同期担任"@zh ;
+    rdfs:domain larule:Role ;
+    rdfs:range larule:Role ;
+    skos:definition "A symmetric property to indicate that two roles were held by the same person during the same or overlapping time period."@en,
+        "一个对称属性，用于表示同一人在相同或重叠的时间段内担任两个职位。"@zh .
+
+larule:isConditionalOn a owl:ObjectProperty ;
+    rdfs:label "is conditional on"@en,
+        "取决于"@zh ;
+    rdfs:domain larule:Right ;
+    skos:definition "Specifies a condition, event, or assessment that must be fulfilled for a right to be granted or exercised."@en,
+        "指定一项权利被授予或行使所必须满足的条件、事件或评估。"@zh .
+
+larule:isConsistentWith a owl:ObjectProperty ;
+    rdfs:label "is consistent with"@en,
+        "相衔接"@zh ;
+    rdfs:domain larule:Plan ;
+    rdfs:range larule:Plan ;
+    skos:definition "A relationship indicating that one plan must align with or be compatible with another plan."@en,
+        "Indicates that a plan aligns with or does not contradict another plan."@en,
+        "表示一个规划与另一个规划保持一致或不冲突。"@zh,
+        "表示一项规划必须与另一项规划对齐或兼容的关系。"@zh .
+
+larule:isCoordinatedWith a owl:ObjectProperty ;
+    rdfs:label "is coordinated with"@en,
+        "相衔接"@zh ;
+    rdfs:domain larule:Plan ;
+    rdfs:range larule:Plan ;
+    skos:definition "Indicates that a plan must be harmonized or aligned with another plan."@en,
+        "表示一项规划必须与另一项规划协调或对齐。"@zh .
+
+larule:isFollowedBy a owl:ObjectProperty ;
+    rdfs:label "is followed by"@en,
+        "后接"@zh ;
+    rdfs:domain larule:ProjectPhase ;
+    rdfs:range larule:ProjectPhase ;
+    owl:inverseOf larule:isPrecededBy ;
+    skos:definition "A temporal property indicating that one project phase occurs after another."@en,
+        "一个时间属性，表示一个项目阶段在另一个之后发生。"@zh .
+
+larule:isGuidedBy a owl:ObjectProperty ;
+    rdfs:label "is guided by"@en,
+        "遵循"@zh,
+        "遵循原则"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:GuidingPrinciple ;
+    skos:definition "Relates a regulation or plan to the guiding principles it adheres to."@en,
+        "Relates a regulation to the guiding principles it is based on."@en,
+        "将法规与其所依据的指导原则相关联。"@zh,
+        "将法规或规划与其所遵循的指导原则相关联。"@zh .
+
+larule:isIncorporatedInto a owl:ObjectProperty ;
+    rdfs:label "is incorporated into"@en,
+        "被纳入"@zh ;
+    rdfs:domain larule:Plan ;
+    rdfs:range larule:Plan ;
+    rdfs:subClassOf <http://example.org/aero#partOf> ;
+    skos:definition "A relationship indicating that one plan is part of or must be integrated into a larger, more comprehensive plan."@en,
+        "表示一个计划是另一个更大、更全面计划的一部分或必须被整合进去的关系。"@zh .
+
+larule:isLedBy a owl:ObjectProperty ;
+    rdfs:label "is led by"@en,
+        "由...领导"@zh ;
+    rdfs:domain larule:GovernmentAgency ;
+    rdfs:range larule:GovernmentAgency ;
+    skos:definition "Indicates a relationship of leadership or administrative supervision between two agencies."@en,
+        "表示两个机构之间的领导或行政监督关系。"@zh .
+
+larule:isLicenseExempt a owl:DatatypeProperty ;
+    rdfs:label "is license exempt"@en,
+        "免许可"@zh ;
+    rdfs:domain larule:Frequency ;
+    rdfs:range xsd:boolean ;
+    rdfs:subClassOf <http://example.org/aero#Provision> ;
+    skos:definition "A boolean flag indicating whether the use of a resource, such as a frequency, requires a formal license."@en,
+        "一个布尔标志，指示使用资源（如频率）是否需要正式许可。"@zh .
+
+larule:isPassengerCarrying a owl:DatatypeProperty ;
+    rdfs:label "is passenger carrying"@en,
+        "是否载客"@zh ;
+    rdfs:domain larule:TrialOperation ;
+    rdfs:range xsd:boolean ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A boolean flag to indicate if a trial operation involves carrying passengers."@en,
+        "一个布尔标志，用以指明试运行是否载客。"@zh .
+
+larule:isPerimeterOf a owl:ObjectProperty ;
+    rdfs:label "is perimeter of"@en,
+        "是...的外围安全控制范围"@zh ;
+    rdfs:domain larule:RegulatedZone ;
+    rdfs:range larule:RegulatedZone ;
+    skos:definition "Relates a security control perimeter zone to the core zone it surrounds and protects."@en,
+        "将一个外围安全控制区域与其所环绕和保护的核心区域关联起来。"@zh .
+
+larule:isPrerequisiteFor a owl:ObjectProperty ;
+    rdfs:label "is prerequisite for"@en,
+        "是...的先决条件"@zh ;
+    skos:definition "Specifies that the subject (e.g., an assessment, a permit) must be completed or exist before the object (e.g., an activity) can begin or occur."@en,
+        "指明主体（如评估、许可）必须在客体（如活动）开始或发生之前完成或存在。"@zh .
+
+larule:isResponsibleFor a owl:ObjectProperty ;
+    rdfs:label "is responsible for"@en,
+        "负责"@zh ;
+    rdfs:domain larule:Agent ;
+    skos:definition "Indicates that an agent has the primary duty, authority, or obligation for a specific activity, process, or domain (e.g., a department is responsible for planning)."@en,
+        "指明某个行为者对特定活动、过程或领域负有主要职责、权力或义务（例如，某部门负责规划）。"@zh .
+
+larule:isSubOrganizationOf a owl:ObjectProperty ;
+    rdfs:label "is sub-organization of"@en,
+        "是其下级组织"@zh ;
+    rdfs:domain larule:GovernmentalBody ;
+    rdfs:range larule:GovernmentalBody ;
+    rdfs:subClassOf <http://example.org/aero#partOf> ;
+    skos:definition "Indicates a hierarchical relationship where the subject is a subordinate organization to the object."@en,
+        "表示主语是宾语的下属组织的层级关系。"@zh .
+
+larule:isSubZoneOf a owl:ObjectProperty ;
+    rdfs:label "is sub-zone of"@en,
+        "是...的子区域"@zh ;
+    rdfs:domain larule:GeographicZone ;
+    rdfs:range larule:GeographicZone ;
+    rdfs:subClassOf <http://example.org/aero#partOf> ;
+    skos:definition "A spatial relationship indicating that one geographic zone is located entirely within another."@en,
+        "表示一个地理区域完全位于另一个地理区域内部的空间关系"@zh .
+
+larule:isSubordinateTo a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "is subordinate to"@en,
+        "隶属于"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Regulator ;
+    rdfs:subClassOf <http://example.org/aero#partOf> ;
+    skos:definition "Indicates that one organization is subordinate to another in a command or administrative hierarchy."@en,
+        "表示一个组织在指挥或行政层级上隶属于另一个组织。"@zh .
+
+larule:isSuccessorOf a owl:ObjectProperty ;
+    rdfs:label "is successor of"@en,
+        "是...的后继者"@zh ;
+    rdfs:domain larule:Organization ;
+    rdfs:range larule:Organization ;
+    owl:inverseOf larule:isPredecessorOf ;
+    skos:definition "Indicates that an organization chronologically and/or functionally replaced another organization."@en,
+        "表示一个组织在时间上和/或功能上取代了另一个组织。"@zh .
+
+larule:keyIndustry a owl:ObjectProperty ;
+    rdfs:label "key industry"@en,
+        "重点产业"@zh ;
+    rdfs:domain larule:GeopoliticalEntity ;
+    rdfs:range larule:Industry ;
+    skos:definition "Identifies a key industry designated for development within a geopolitical entity."@en,
+        "标识在地理政治实体内指定发展的重点产业。"@zh .
+
+larule:manages a owl:ObjectProperty ;
+    rdfs:label "manages"@en,
+        "管理"@zh ;
+    rdfs:domain larule:Operator ;
+    rdfs:range larule:KeyTarget ;
+    skos:definition "Relates an operator or management unit to a key target they are responsible for."@en,
+        "将一个运营者或管理单位与其负责的重点目标关联起来。"@zh .
+
+larule:managesPlatform a owl:ObjectProperty ;
+    rdfs:label "manages platform"@en,
+        "管理平台"@zh ;
+    rdfs:domain larule:LegalActor ;
+    rdfs:range larule:System ;
+    skos:definition "Indicates that a legal actor is responsible for the management and operation of a specific command system or platform."@en,
+        "表示一个法律主体负责某个特定指挥系统或平台的管理和运作。"@zh .
+
+larule:mandates a owl:ObjectProperty ;
+    rdfs:label "mandates"@en,
+        "指令制定"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:RegulatoryNorm ;
+    rdfs:subPropertyOf larule:creates ;
+    skos:definition "Indicates that one regulatory document mandates the creation of another, such as a regulation mandating a special plan."@en,
+        "表示一个监管文件指令创建另一个文件，例如一个条例指令制定一个专项规划。"@zh .
+
+larule:mandatesCreationOf a owl:ObjectProperty ;
+    rdfs:label "mandates creation of"@en,
+        "强制要求制定"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:Plan ;
+    skos:definition "A relationship indicating that a regulation requires the creation and implementation of a specific plan."@en,
+        "表示某项法规要求制定和实施一项特定规划的关系。"@zh .
+
+larule:mandatesMeasure a owl:ObjectProperty ;
+    rdfs:label "mandates measure"@en,
+        "强制规定措施"@zh ;
+    rdfs:domain larule:LandUseClassification ;
+    rdfs:range larule:ControlMeasure ;
+    skos:definition "Links a land classification to a control measure that is required for that class."@en,
+        "将一个土地分类与该分类所要求的管控措施相关联。"@zh .
+
+larule:manufactures rdfs:domain larule:Manufacturer .
+
+larule:maxAltitude a owl:DatatypeProperty ;
+    rdfs:label "真高上限" ;
+    rdfs:domain larule:Airspace ;
+    rdfs:range xsd:integer ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    rdfs:subPropertyOf geo:verticalExtent .
+
+larule:maxHeight a owl:DatatypeProperty ;
+    rdfs:label "maximum height"@en,
+        "最大高度"@zh ;
+    rdfs:domain larule:ArchitecturalConstraint ;
+    rdfs:range xsd:float ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "The maximum permissible height for a structure, in meters."@en,
+        "建筑物的最大允许高度，以米为单位。"@zh .
+
+larule:maxScaleDenominator a owl:DatatypeProperty ;
+    rdfs:label "maximum scale denominator"@en,
+        "最大比例尺分母"@zh ;
+    rdfs:domain larule:SurveyingProject ;
+    rdfs:range xsd:integer ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "The denominator of the maximum required map scale (e.g., 500 for 1:500)."@en,
+        "要求的最大地图比例尺的分母（例如，对于1:500，值为500）。"@zh .
+
+larule:minScaleDenominator a owl:DatatypeProperty ;
+    rdfs:label "minimum scale denominator"@en,
+        "最小比例尺分母"@zh ;
+    rdfs:domain larule:SurveyingProject ;
+    rdfs:range xsd:integer ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "The denominator of the minimum required map scale (e.g., 10000 for 1:10000)."@en,
+        "要求的最小地图比例尺的分母（例如，对于1:10000，值为10000）。"@zh .
+
+larule:mitigates a owl:ObjectProperty ;
+    rdfs:label "mitigates"@en,
+        "旨在消除"@zh ;
+    rdfs:domain larule:Responsibility ;
+    rdfs:range larule:Hazard ;
+    skos:definition "Links a responsibility or obligation to the specific hazard it is intended to prevent or reduce."@en,
+        "将职责或义务与其旨在预防或减轻的特定隐患联系起来。"@zh .
+
+larule:mustAlignWith a owl:ObjectProperty ;
+    rdfs:label "must align with"@en,
+        "应当衔接"@zh,
+        "必须衔接"@zh ;
+    rdfs:domain larule:GovernmentPlan ;
+    rdfs:range larule:GovernmentPlan ;
+    skos:definition "A relationship indicating that one plan must be consistent with and connected to another plan."@en,
+        "A relationship indicating that one plan must be developed in coordination and consistency with another plan."@en,
+        "表示一个规划必须与另一个规划保持一致和衔接的关系。"@zh,
+        "表示一项规划的制定必须与另一项规划相协调和一致的关系。"@zh .
+
+larule:mustBeConsistentWith a owl:ObjectProperty ;
+    rdfs:label "must be consistent with"@en,
+        "必须与...协调"@zh ;
+    rdfs:domain larule:Plan ;
+    rdfs:range larule:Plan ;
+    skos:definition "A constraint indicating that a plan or regulation must align with and not contradict another specified plan or regulation."@en,
+        "一项约束，表示一个规划或法规必须与另一个指定的规划或法规保持一致且不冲突。"@zh .
+
+larule:mustComplyWith a owl:ObjectProperty ;
+    rdfs:label "must comply with"@en,
+        "必须遵守"@zh ;
+    skos:definition "A relationship indicating that an activity, process, or entity is required to adhere to a specific rule or standard."@en,
+        "表示一项活动、过程或实体必须遵守特定规则或标准的关系。"@zh .
+
+larule:noLoadTestRun a larule:ProjectPhase .
+
+larule:obeysDispatchFrom a owl:ObjectProperty ;
+    rdfs:label "obeys dispatch from"@en,
+        "服从...的指挥调度"@zh ;
+    rdfs:domain larule:EmergencyNetworkInstitution ;
+    rdfs:range larule:EmergencyCommandCenter ;
+    skos:definition "Specifies that an institution must follow the dispatch commands of a command center."@en,
+        "指明一个机构必须服从某个指挥中心的调度指令。"@zh .
+
+larule:operates rdfs:domain larule:Operator .
+
+larule:penaltyAmount a owl:DatatypeProperty ;
+    rdfs:label "处罚金额" ;
+    rdfs:domain larule:Sanction ;
+    rdfs:range xsd:float ;
+    rdfs:subPropertyOf ns1:sanctionSeverity .
+
+larule:penaltyCondition a owl:DatatypeProperty ;
+    rdfs:label "penalty condition"@en,
+        "处罚条件"@zh ;
+    rdfs:domain larule:PenaltyStructure ;
+    rdfs:range xsd:string ;
+    skos:definition "The specific condition under which a penalty applies, e.g., 'serious case'."@en,
+        "适用某项处罚的具体条件，例如'情节严重'。"@zh .
+
+larule:plannedForLocationCategory a owl:ObjectProperty ;
+    rdfs:label "planned for location category"@en,
+        "规划用于场所类别"@zh ;
+    rdfs:domain larule:Infrastructure ;
+    rdfs:range larule:LocationCategory ;
+    skos:definition "Specifies the type of location where infrastructure (e.g., a helipad) is required or recommended to be planned."@en,
+        "指定要求或建议规划基础设施（如直升机停机坪）的场所类型。"@zh .
+
+larule:planningBasedOn a owl:ObjectProperty ;
+    rdfs:label "planning based on"@en,
+        "规划依据"@zh ;
+    rdfs:domain owl:Thing ;
+    rdfs:range larule:PlanningCriterion .
+
+larule:precedes a owl:ObjectProperty ;
+    rdfs:label "precedes"@en,
+        "先于"@zh ;
+    rdfs:domain larule:ProjectPhase ;
+    rdfs:range larule:ProjectPhase ;
+    owl:inverseOf larule:follows ;
+    skos:definition "Indicates that one project phase must occur before another."@en,
+        "表示一个项目阶段必须在另一个项目阶段之前发生。"@zh .
+
+larule:prohibitsActivityOn a owl:ObjectProperty ;
+    rdfs:label "prohibits activity on"@en,
+        "禁止活动于"@zh ;
+    rdfs:domain larule:ControlledAirspace ;
+    rdfs:range larule:Feature ;
+    skos:definition "A relation indicating that a regulated activity is prohibited on or using a specific type of feature (e.g., a building, vehicle, or natural landmark)."@en,
+        "一种表示受监管活动在特定类型的地物（如建筑物、车辆或自然地标）上或利用其进行的活动是被禁止的关系。"@zh .
+
+larule:prohibitsObject a owl:ObjectProperty ;
+    rdfs:label "prohibits object"@en,
+        "禁止物体"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range larule:AerialObject ;
+    skos:definition "Specifies a type of object that is prohibited by a rule or obligation, replacing generic string-based lists."@en,
+        "指定被某项规则或义务所禁止的物体类型，用以替代通用的基于字符串的列表。"@zh .
+
+larule:prohibitsProductionOf a owl:ObjectProperty ;
+    rdfs:label "prohibits production of"@en,
+        "禁止生产"@zh ;
+    rdfs:domain larule:ProhibitedProductionZone ;
+    rdfs:range larule:Product ;
+    skos:definition "Relates a prohibited zone to the specific product(s) that are not allowed to be produced there."@en,
+        "将一个禁止区域与不允许在该区域生产的特定产品相关联。"@zh .
+
+larule:prohibitsResubcontracting a owl:DatatypeProperty ;
+    rdfs:label "prohibits resubcontracting"@en,
+        "禁止再次分包"@zh ;
+    rdfs:domain larule:SurveyingProject ;
+    rdfs:range xsd:boolean ;
+    skos:definition "A boolean flag indicating that a subcontractor is forbidden from further subcontracting the work."@en,
+        "一个布尔标志，表示分包单位被禁止将工作再次分包出去。"@zh .
+
+larule:promotesIntegrationWith a owl:ObjectProperty ;
+    rdfs:label "promotes integration with"@en,
+        "促进与...融合"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:IndustrySector ;
+    skos:definition "Indicates that a regulation promotes the integration of its primary domain with another industry sector."@en,
+        "指一项法规促进其主要领域与另一个产业部门的融合。"@zh .
+
+larule:protects a owl:ObjectProperty ;
+    rdfs:label "protects"@en,
+        "保护"@zh ;
+    rdfs:domain larule:RegulatedZone ;
+    rdfs:range larule:Infrastructure ;
+    skos:definition "Relates a protection or regulated zone to the specific infrastructure it is designed to safeguard."@en,
+        "关联一个保护区或管制区与其旨在保护的特定基础设施。"@zh .
+
+larule:qualificationLevel a owl:DatatypeProperty ;
+    rdfs:label "qualification level"@en,
+        "资质等级"@zh ;
+    rdfs:domain larule:SurveyingQualification ;
+    rdfs:range xsd:string ;
+    skos:definition "The level or grade of a surveying qualification."@en,
+        "测绘资质的等级。"@zh .
+
+larule:regulatesActivity a owl:ObjectProperty ;
+    rdfs:label "regulates activity"@en,
+        "规制活动"@zh,
+        "规管活动"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:Activity,
+        larule:RegulatedActivity ;
+    skos:definition "Links a regulation to the class of activity it governs."@en,
+        "Relates a regulation to a specific activity it governs, such as an advertising flight operation."@en,
+        "将一项法规链接到其所管辖的活动类别。"@zh,
+        "将法规与其管辖的特定活动（例如广告飞行活动）相关联。"@zh .
+
+larule:requiresApprovalFrom a owl:ObjectProperty ;
+    rdfs:label "requires approval from"@en,
+        "需经批准"@zh,
+        "需要...的批准"@zh,
+        "需要批准来自"@zh ;
+    rdfs:domain larule:ConditionalActivity,
+        larule:Obligation,
+        larule:RegulatedActivity ;
+    rdfs:range larule:ApprovalRequirement,
+        larule:LegalActor,
+        larule:Regulator ;
+    skos:definition "Indicates that a specific activity requires formal approval from a designated regulatory body before it can be undertaken."@en,
+        "Indicates that an activity requires formal consent from a specified actor (e.g., regulator, enterprise) before it can be legally performed."@en,
+        "Links a legal norm (like an obligation to seek permission) to the specific approval requirement that must be met."@en,
+        "Specifies the legal actor whose approval is required to perform a conditional activity."@en,
+        "将法律规范（如寻求许可的义务）与必须满足的特定审批要求相关联。"@zh,
+        "指明执行一项有条件活动需要获得其批准的法律行为主体。"@zh,
+        "表明一项活动在合法执行前需要获得指定行为人（如监管机构、企业）的正式同意。"@zh,
+        "表示某项特定活动在进行前需要获得指定监管机构的正式批准。"@zh .
+
+larule:requiresCertification a owl:DatatypeProperty ;
+    rdfs:label "requires certification"@en,
+        "需要考核合格"@zh ;
+    rdfs:domain larule:EmergencyPersonnelRole ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Indicates if a role requires passing a certification or examination before assignment."@en,
+        "指明某角色是否需要通过认证或考核后方可上岗。"@zh .
+
+larule:requiresConsentFrom a owl:ObjectProperty ;
+    rdfs:label "requires consent from"@en,
+        "需征得同意"@zh,
+        "需经同意"@zh ;
+    rdfs:domain larule:RestrictedWorkActivity ;
+    rdfs:range larule:LegalActor ;
+    skos:definition "Indicates that an activity requires formal approval or agreement from a specified agent before it can be undertaken."@en,
+        "Specifies the legal actor whose consent is required to perform a restricted activity."@en,
+        "指定执行受限制活动需要其同意的法律行为主体。"@zh,
+        "表示某项活动在进行前需要获得指定代理的正式批准或同意。"@zh .
+
+larule:requiresDocument a owl:ObjectProperty ;
+    rdfs:label "requires document"@en,
+        "要求文件"@zh ;
+    rdfs:domain larule:Authorization ;
+    rdfs:range larule:RequiredApplicationDocument ;
+    skos:definition "Links an authorization process to the specific documents it requires."@en,
+        "将授权流程与其所需的具体文件相关联。"@zh .
+
+larule:requiresEthnicity a owl:ObjectProperty ;
+    rdfs:label "requires ethnicity"@en,
+        "要求民族"@zh ;
+    rdfs:domain larule:LegislativeRule ;
+    rdfs:range larule:EthnicGroup ;
+    skos:definition "Specifies the required ethnicity for a position or role as defined by a rule."@en,
+        "根据规则定义，指定一个职位或角色所要求的民族。"@zh .
+
+larule:requiresIntegratedSurvey a owl:DatatypeProperty ;
+    rdfs:label "requires integrated survey"@en,
+        "要求多测合一"@zh ;
+    rdfs:domain larule:SurveyingProject ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Indicates if the project must consolidate multiple surveying services into one integrated process (multi-survey integration)."@en,
+        "指示项目是否必须将多个测绘服务整合为一个综合过程（多测合一）。"@zh .
+
+larule:requiresIntegrationWith a owl:ObjectProperty ;
+    rdfs:label "requires integration with"@en,
+        "要求与...衔接"@zh ;
+    rdfs:domain larule:TransportSystem ;
+    rdfs:range larule:TransportSystem ;
+    skos:definition "A requirement for a transport system to connect and coordinate with another transport system or mode."@en,
+        "要求一个交通系统与另一个交通系统或模式进行连接和协调"@zh .
+
+larule:requiresPersonnel a owl:ObjectProperty ;
+    rdfs:label "requires personnel"@en,
+        "要求配备人员"@zh ;
+    rdfs:domain larule:SeawaterBathingPlace ;
+    rdfs:range larule:PersonnelRole ;
+    skos:definition "Specifies a type of personnel role that is required to be present or employed at a location or for an operation."@en,
+        "指定在某一地点或为某一操作需要存在或雇佣的人员角色类型。"@zh .
+
+larule:requiresProcess a owl:ObjectProperty ;
+    rdfs:label "requires process"@en,
+        "需要经过...流程"@zh ;
+    skos:definition "Specifies a mandatory process or assessment that a project or activity must undergo, such as an environmental impact assessment."@en,
+        "指定一个项目或活动必须经过的强制性流程或评估，如环境影响评价。"@zh .
+
+larule:requiresSupervisionBy a owl:ObjectProperty ;
+    rdfs:label "requires supervision by"@en,
+        "需要被监督"@zh ;
+    rdfs:domain larule:UAVOperator ;
+    rdfs:range larule:UAVOperator ;
+    skos:definition "Specifies that an operator with a certain status requires on-site supervision by another qualified operator."@en,
+        "指明具有特定状态的操作员需要由另一名合格的操作员进行现场监督。"@zh .
+
+larule:revenueUsedFor a owl:ObjectProperty ;
+    rdfs:label "revenue used for"@en,
+        "收益用于"@zh ;
+    rdfs:domain larule:ComprehensiveDevelopment ;
+    rdfs:range larule:Project ;
+    skos:definition "Specifies that the revenue generated from a comprehensive development project must be used to support another project, typically the transit project itself."@en,
+        "规定综合开发项目产生的收益必须用于支持另一个项目，通常是轨道交通项目本身。"@zh .
+
+larule:severityLevel a owl:DatatypeProperty ;
+    rdfs:label "severity level"@en,
+        "严重性级别"@zh ;
+    rdfs:domain larule:Penalty ;
+    rdfs:range xsd:string ;
+    skos:definition "A qualifier for a penalty, e.g., 'standard' or 'severe', often tied to specific violation circumstances."@en,
+        "对处罚的限定词，例如“标准”或“严重”，通常与特定的违规情况相关联。"@zh .
+
+larule:sharesDataWith a owl:ObjectProperty ;
+    rdfs:label "shares data with"@en,
+        "与之共享数据"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Regulator ;
+    skos:definition "Represents a mandated or voluntary data sharing relationship between two regulatory bodies."@en,
+        "表示两个监管机构之间法定的或自愿的数据共享关系。"@zh .
+
+larule:solicitsOpinionFrom a owl:ObjectProperty ;
+    rdfs:label "solicits opinion from"@en,
+        "征求意见于"@zh ;
+    skos:definition "A relationship indicating that an actor or process must seek the opinion of another actor as part of a procedure."@en,
+        "表示一个行动者或过程必须在程序中征求另一行动者意见的关系。"@zh .
+
+larule:sourceArticle a owl:ObjectProperty ;
+    rdfs:label "source article"@en,
+        "来源条款"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range larule:LegalReference ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "Links an obligation or rule to the specific legal article from which it is derived."@en,
+        "将一项义务或规则链接到其所源自的特定法律条款。"@zh .
+
+larule:startDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@en,
+        "开始日期"@zh ;
+    rdfs:domain larule:Role ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which a person officially started a role."@en,
+        "个人正式担任某职位的开始日期。"@zh .
+
+larule:statusContingency a owl:DatatypeProperty ;
+    rdfs:label "status contingency"@en,
+        "状态条件"@zh ;
+    rdfs:domain larule:Project ;
+    rdfs:range xsd:string ;
+    skos:definition "Describes conditions or contingencies affecting the entity's status, such as funding or technology dependencies."@en,
+        "描述影响实体状态的条件或意外情况，例如资金或技术依赖。"@zh .
+
+larule:stemsFromArticle a owl:ObjectProperty ;
+    rdfs:label "stems from article"@en,
+        "源自条款"@zh ;
+    rdfs:domain larule:Obligation ;
+    rdfs:range larule:LegalDocumentPart ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "Links an obligation or prohibition to the specific article in the legal text that defines it."@en,
+        "将义务或禁令与其在法律文本中定义的具体条款相关联。"@zh .
+
+larule:stipulatedIn a owl:ObjectProperty ;
+    rdfs:label "stipulated in"@en,
+        "规定于"@zh ;
+    rdfs:domain [ ] ;
+    rdfs:range larule:LegalArticle ;
+    rdfs:subClassOf <http://example.org/aero#derivedFrom> ;
+    skos:definition "Links a rule, obligation, or penalty to the specific legal article that defines it."@en,
+        "将规则、义务或处罚链接到定义它的特定法律条款。"@zh .
+
+larule:subOrganizationOf a rdf:Property,
+        owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "sub-organization of"@en,
+        "下属组织"@zh,
+        "隶属于"@zh ;
+    rdfs:domain larule:LegalActor,
+        larule:Regulator ;
+    rdfs:range larule:LegalActor,
+        larule:Regulator ;
+    rdfs:subClassOf <http://example.org/aero#partOf> ;
+    owl:inverseOf larule:hasSubOrganization ;
+    skos:definition "Indicates a hierarchical relationship where the subject is a subordinate part of the object."@en,
+        "Indicates that one organization is a subordinate part of another organization."@en,
+        "Indicates that one organization is a subordinate part of another, creating a hierarchy."@en,
+        "Indicates that one organization is a subordinate part of another, establishing a hierarchy."@en,
+        "表示一个层级关系，其中主语是宾语的下属部分。"@zh,
+        "表示一个组织是另一个组织的下属部分，从而形成层级关系。"@zh,
+        "表示一个组织是另一个组织的下级单位。"@zh,
+        "表示一个组织是另一个组织的下级部分，从而建立层级关系。"@zh .
+
+larule:supervisesActivity a owl:ObjectProperty ;
+    rdfs:label "supervises activity"@en,
+        "监督管理活动"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:TransitLifecycleActivity ;
+    rdfs:subPropertyOf larule:hasResponsibility ;
+    skos:definition "A structured relationship indicating that a regulator has supervisory responsibility over a specific lifecycle activity of urban rail transit."@en,
+        "一个结构化关系，表示监管机构对城市轨道交通的特定生命周期活动负有监督管理职责。"@zh .
+
+larule:supervisesConstruction a owl:ObjectProperty ;
+    rdfs:label "supervises construction of"@en,
+        "监督...的建设"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:LegalActor ;
+    rdfs:subPropertyOf larule:regulates ;
+    skos:definition "A specific regulatory relationship where a regulator oversees the construction activities of an actor."@en,
+        "一种特定的监管关系，监管机构监督某个主体的建设活动"@zh .
+
+larule:supervisesOperation a owl:ObjectProperty ;
+    rdfs:label "supervises operation of"@en,
+        "监督...的运营"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range larule:Operator ;
+    rdfs:subPropertyOf larule:regulates ;
+    skos:definition "A specific regulatory relationship where a regulator oversees the operational activities of an operator."@en,
+        "一种特定的监管关系，监管机构监督某个运营单位的运营活动"@zh .
+
+larule:targets a owl:ObjectProperty ;
+    rdfs:label "targets"@en,
+        "针对"@zh ;
+    rdfs:domain owl:Thing ;
+    rdfs:range larule:TargetMarket ;
+    skos:definition "Relates an activity, product, or strategy to its intended target market."@en,
+        "将一项活动、产品或战略与其预期的目标市场相关联。"@zh .
+
+larule:termOf a owl:ObjectProperty ;
+    rdfs:label "term of"@en,
+        "...的任期"@zh ;
+    rdfs:domain larule:OrganizationalTerm ;
+    rdfs:range larule:Organization ;
+    skos:definition "Relates a specific term to its parent organization."@en,
+        "将一个特定的任期与其所属的组织相关联。"@zh .
+
+larule:timeLimit a owl:DatatypeProperty ;
+    rdfs:label "time limit"@en,
+        "时间限制"@zh ;
+    rdfs:domain larule:Action ;
+    rdfs:range xsd:duration ;
+    skos:definition "The maximum duration allowed for the completion of an action, expressed as an xsd:duration (e.g., P15D for 15 days)."@en,
+        "完成一个行动所允许的最大时长，以xsd:duration表示（例如P15D表示15天）。"@zh .
+
+larule:triggeringCondition a owl:ObjectProperty ;
+    rdfs:label "triggering condition"@en,
+        "触发条件"@zh ;
+    rdfs:domain larule:ConditionalObligation ;
+    skos:definition "The event or state that activates a conditional obligation, such as a severe weather warning."@en,
+        "激活附条件义务的事件或状态，例如恶劣天气预警。"@zh .
+
+larule:validFrom a owl:DatatypeProperty ;
+    rdfs:label "valid from"@en,
+        "生效时间"@zh ;
+    rdfs:domain larule:TemporaryAirspace ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date and time from which the temporary airspace is active."@en,
+        "临时空域生效的日期和时间。"@zh .
+
+larule:verticalLimitType rdfs:domain larule:ControlledAirspace .
+
+larule:wasJointlyDevelopedBy a owl:ObjectProperty ;
+    rdfs:label "was jointly developed by"@en,
+        "由...共同制定"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:LegalActor ;
+    rdfs:subClassOf <http://example.org/aero#wasAttributedTo> ;
+    skos:definition "Indicates that a regulatory norm was developed through a collaborative process involving multiple actors."@en,
+        "指一项规范性文件是由多个行为主体通过协作过程共同制定的。"@zh .
+
+<http://www.larule.org/ontology#isResponsibleFor> rdfs:domain larule:Regulator .
+
+larule:AccessControlMeasure a owl:Class ;
+    rdfs:label "Access Control Measure"@en,
+        "准入控制措施"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        lapeo:AccessInformation ;
+    skos:definition "A specific method, procedure, or piece of infrastructure used to control access to a secured area, such as a permit, security check, or physical barrier."@en,
+        "用于控制对安全区域访问的特定方法、程序或基础设施，如通行证、安全检查或实物屏障。"@zh .
+
+larule:AdministrativeArea a owl:Class ;
+    rdfs:label "Administrative Area"@en,
+        "行政区域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:AdministrativeConcept ;
+    skos:definition "A geographic region defined for administrative purposes, such as a province, city, or county."@en,
+        "为行政目的定义的地理区域，例如省、市或县。"@zh .
+
+larule:ApprovalRequirement a owl:Class ;
+    rdfs:label "Approval Requirement"@en,
+        "审批要求"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A formal condition that an action requires approval from a designated authority or authority level before it can be legally performed."@en,
+        "一项行动在合法执行前需要获得指定机构或权力级别批准的正式条件。"@zh .
+
+larule:Article a owl:Class ;
+    rdfs:label "Article"@en,
+        "法条"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:LegalProvision,
+        larule:LegalReference ;
+    skos:definition "A distinct, numbered section of a legal document or regulation."@en,
+        "A distinct, numbered section of a legal document such as a regulation or law."@en,
+        "法律文件中一个独立的、有编号的章节，如条例或法律中的条款。"@zh,
+        "法律文件或条例中一个独立的、有编号的章节。"@zh .
+
+larule:ConditionalActivity a owl:Class ;
+    rdfs:label "Conditional Activity"@en,
+        "有条件活动"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Activity ;
+    skos:definition "An activity that is permitted only if certain conditions, such as obtaining approval from a designated body, are met."@en,
+        "一种只有在满足特定条件（例如获得指定机构的批准）时才被允许的活动。"@zh .
+
+larule:ConditionalObligation a owl:Class ;
+    rdfs:label "Conditional Obligation"@en,
+        "附条件义务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:Obligation ;
+    skos:definition "An obligation that is only activated when a specific triggering condition is met."@en,
+        "仅在满足特定触发条件时才被激活的义务。"@zh .
+
+larule:ControlMeasure a owl:Class ;
+    rdfs:label "Control Measure"@en,
+        "管控措施"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure> ;
+    skos:definition "A specific action or technique mandated to manage risks, improve quality, or remediate an environment, such as soil improvement or adjusting planting structure."@en,
+        "为管理风险、提高质量或修复环境而规定的具体行动或技术，如土壤改良或调整种植结构。"@zh .
+
+larule:CoordinationMechanism a owl:Class ;
+    rdfs:label "Coordination Mechanism"@en,
+        "协调机制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Mechanism ;
+    skos:definition "A formal system or process established for cooperation and coordination between multiple actors, such as an inter-agency task force or committee."@en,
+        "为多个参与者之间的合作与协调而建立的正式系统或流程，例如跨部门工作组或委员会。"@zh .
+
+larule:EmergencyPlan a owl:Class ;
+    rdfs:label "Emergency Plan"@en,
+        "应急预案"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Document,
+        larule:Plan ;
+    skos:definition "A documented plan outlining procedures and responsibilities for responding to an emergency situation, such as a construction safety accident."@en,
+        "A documented plan outlining procedures for responding to specific emergency situations."@en,
+        "一份文件化的计划，概述了应对突发事件（如建设安全事故）的程序和职责。"@zh,
+        "概述了应对特定紧急情况的程序的书面计划。"@zh .
+
+larule:Exemption a owl:Class ;
+    rdfs:label "Exemption"@en,
+        "豁免"@zh,
+        "豁免条款"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:RegulatoryProvision,
+        owl:Thing ;
+    skos:definition "A condition or provision that exempts a party from a specific obligation, often contingent on approval or other criteria."@en,
+        "A regulatory provision that exempts a party from a specific obligation or authorization requirement under certain conditions."@en,
+        "使一方免于承担某项特定义务的条件或规定，通常取决于批准或其他标准。"@zh,
+        "在特定条件下，免除一方特定义务或授权要求的法规条款。"@zh .
+
+larule:ExemptionCondition a owl:Class ;
+    rdfs:label "Exemption Condition"@en,
+        "豁免条件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint>,
+        larule:Condition ;
+    skos:definition "A set of conditions under which an obligation or prohibition may be waived."@en,
+        "一组可以豁免某项义务或禁令的条件。"@zh .
+
+larule:FinancialMechanism rdfs:subClassOf larule:Mechanism .
+
+larule:FlightOperation a owl:Class ;
+    rdfs:label "飞行活动" ;
+    larule:involvesAircraft larule:Aircraft ;
+    larule:locatedIn larule:Airspace ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:RegulatoryEvent .
+
+larule:FlightRight a owl:Class ;
+    rdfs:label "飞行权" ;
+    larule:spatialScope [ ] ;
+    larule:temporalScope [ ] ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:Right .
+
+larule:FunctionalZone a owl:Class ;
+    rdfs:label "Functional Zone"@en,
+        "功能区"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicArea ;
+    skos:definition "A designated area within a larger site, assigned a specific function or purpose, such as a swimming zone or entertainment zone within a bathing place."@en,
+        "在较大场地内为特定功能或目的指定的区域，例如海水浴场内的游泳区或娱乐区。"@zh .
+
+larule:GeneralAviationService a owl:Class ;
+    rdfs:label "General Aviation Service"@en,
+        "通用航空服务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "A specific type of service performed using general aviation aircraft, such as tourism, emergency rescue, or agricultural support."@en,
+        "使用通用航空器执行的特定类型服务，如旅游、应急救援或农业支持。"@zh .
+
+larule:GovernmentalDuty a owl:Class ;
+    rdfs:label "Governmental Duty"@en,
+        "政府职责"@zh ;
+    rdfs:subClassOf larule:GovernmentalMandate ;
+    skos:definition "A responsibility or function assigned to a governmental body as part of its mandate, such as planning, coordination, or supervision."@en,
+        "A responsibility or function assigned to a governmental organization by law or regulation."@en,
+        "作为其任务一部分分配给政府机构的责任或职能，例如规划、协调或监督。"@zh,
+        "由法律或法规分配给政府组织的责任或职能。"@zh .
+
+larule:GovernmentalResponsibility a owl:Class ;
+    rdfs:label "Governmental Responsibility"@en,
+        "政府职责"@zh ;
+    rdfs:subClassOf larule:GovernmentalMandate ;
+    skos:definition "A specific duty or function assigned to a governmental body by a regulation."@en,
+        "法规赋予政府机构的特定责任或职能。"@zh .
+
+larule:IndustryCategory a owl:Class ;
+    rdfs:label "Industry Category"@en,
+        "产业类别"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        lapeo:IndustryClassification ;
+    skos:definition "A classification for industries, such as emerging, future, or traditional industries."@en,
+        "对产业的分类，例如新兴产业、未来产业或传统产业。"@zh .
+
+larule:IndustrySector a owl:Class ;
+    rdfs:label "Industry Sector"@en,
+        "产业部门"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        skos:Concept ;
+    skos:definition "A sector of the economy, such as transportation, agriculture, or information technology."@en,
+        "A specific sector of economic activity or industry, such as Commercial Spaceflight or Artificial Intelligence."@en,
+        "经济活动或工业的特定部门，例如商业航天或人工智能。"@zh,
+        "经济的一个部门，例如交通、农业或信息技术。"@zh .
+
+larule:KeyTarget a owl:Class ;
+    rdfs:label "Key Target"@en,
+        "重点目标"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest> ;
+    skos:definition "A location, facility, system, or asset that is designated as critical and requires special security protection measures against terrorism."@en,
+        "被指定为关键并需要特殊安全保护措施以防范恐怖主义的地点、设施、系统或资产。"@zh .
+
+larule:LegalDecision a owl:Class ;
+    rdfs:label "Legal Decision"@en,
+        "法律决定"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:RegulatoryNorm ;
+    skos:definition "A formal legal decision or resolution by a legislative or administrative body that can enact, amend, or repeal other legal norms."@en,
+        "立法或行政机构作出的正式法律决定或决议，可以制定、修改或废除其他法律规范。"@zh .
+
+larule:LegalDocumentPart a owl:Class ;
+    rdfs:label "Legal Document Part"@en,
+        "法律文件部分"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact> ;
+    skos:definition "A structural component of a legal document, such as a chapter or an article."@en,
+        "A structural component of a legal document, such as a chapter, section, or article."@en,
+        "法律文件的结构组成部分，如章、节、条。"@zh,
+        "法律文件的结构组成部分，如章节或条款。"@zh .
+
+larule:LegalModification a owl:Class ;
+    rdfs:label "Legal Modification"@en,
+        "法律修订"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "An act of changing a legal document, such as an amendment, addition, or deletion of a specific article or clause."@en,
+        "对法律文件进行更改的行为，例如对特定条款的修正、增加或删除。"@zh .
+
+larule:LegalPrinciple a owl:Class ;
+    rdfs:label "Legal Principle"@en,
+        "法律原则"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A fundamental doctrine or tenet that guides the interpretation and application of a law or regulation."@en,
+        "指导法律或法规解释和应用的基本信条或原则。"@zh .
+
+larule:LegislativeRule a owl:Class ;
+    rdfs:label "Legislative Rule"@en,
+        "法律规则"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint>,
+        larule:Rule ;
+    skos:definition "A binding rule or constraint stipulated by a legislative or regulatory norm."@en,
+        "由立法或监管规范规定的具有约束力的规则或限制。"@zh .
+
+larule:LicenseRevocationCondition a owl:Class ;
+    rdfs:label "License Revocation Condition"@en,
+        "许可证撤销条件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint>,
+        larule:Condition ;
+    skos:definition "A specific condition under which a license or right may be revoked by an authority, such as non-use or violation of terms."@en,
+        "权力机构可据以撤销许可证或权利的特定条件，如未使用或违反条款。"@zh .
+
+larule:LocationCategory rdfs:subClassOf larule:LocationClassification .
+
+larule:ManagementTask a owl:Class ;
+    rdfs:label "Management Task"@en,
+        "管理任务"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:ManagementConstruct ;
+    skos:definition "A specific duty, responsibility, or activity assigned to an agent by a regulatory norm, such as investigation, coordination, or rectification."@en,
+        "由法规规范分配给某个角色的特定职责、责任或活动，如排查、协调或整治。"@zh .
+
+larule:Manufacturer a owl:Class ;
+    rdfs:label "制造商" ;
+    ns1:hasObligation larule:ProductCertification_Obligation ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor .
+
+larule:MonitoringPlan a owl:Class ;
+    rdfs:label "Monitoring Plan"@en,
+        "监测计划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        lapeo:Plan ;
+    skos:definition "A formal plan detailing the items, frequency, standards, and procedures for monitoring a specific area or process."@en,
+        "详细说明监测特定区域或过程的项目、频次、标准和流程的正式计划。"@zh .
+
+larule:PersonnelRole a owl:Class ;
+    rdfs:label "Personnel Role"@en,
+        "人员角色"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A role fulfilled by a person as part of an operational or safety requirement, such as a lifeguard or medical staff."@en,
+        "为满足运营或安全要求而由人员履行的角色，如救生员或医护人员。"@zh .
+
+larule:PlanningCriterion a owl:Class ;
+    rdfs:label "Planning Criterion"@en,
+        "规划标准"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A factor considered during the planning and layout of a system or network."@en,
+        "在规划和布局系统或网络时考虑的因素。"@zh .
+
+larule:PolicyObjective a owl:Class ;
+    rdfs:label "Policy Objective"@en,
+        "政策目标"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A high-level goal or principle that a policy or regulation aims to achieve, such as sustainable development or ecological protection."@en,
+        "政策或法规旨在实现的高级别目标或原则，例如可持续发展或生态保护。"@zh .
+
+larule:Prerequisite a owl:Class ;
+    rdfs:label "Prerequisite"@en,
+        "先决条件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A requirement, criterion, or condition that must be fulfilled to obtain an authorization or perform an activity."@en,
+        "为获得授权或执行活动必须满足的要求、标准或条件。"@zh .
+
+larule:ProceduralRequirement a owl:Class ;
+    rdfs:label "Procedural Requirement"@en,
+        "程序性要求"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:Requirement ;
+    skos:definition "A requirement that specifies a sequence of steps or actions to be followed for compliance."@en,
+        "为达成合规而指定必须遵循的一系列步骤或行动的要求。"@zh .
+
+larule:ProhibitedProductionZone a owl:Class ;
+    rdfs:label "Prohibited Production Zone"@en,
+        "禁止生产区域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicArea ;
+    skos:definition "A designated geographic area where the production of one or more specific products is legally forbidden."@en,
+        "一个指定的地理区域，法律禁止在该区域生产一种或多种特定产品。"@zh .
+
+larule:Prohibition a owl:Class ;
+    rdfs:label "Prohibition"@en,
+        "禁止性规定"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:RegulatoryProvision ;
+    skos:definition "A type of regulatory provision that forbids a specific action, state, or use in a given context."@en,
+        "一种禁止在特定背景下进行特定行为、处于特定状态或进行特定使用的法规条款。"@zh .
+
+larule:ProjectCategory a owl:Class ;
+    rdfs:label "Project Category"@en,
+        "项目类别"@zh ;
+    skos:definition "A classification for projects based on their characteristics, such as environmental impact or resource consumption."@en,
+        "根据项目特征（如环境影响或资源消耗）对项目进行的分类。"@zh .
+
+larule:RegulatoryProcess a owl:Class ;
+    rdfs:label "Regulatory Process"@en,
+        "监管流程"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:Process ;
+    skos:definition "A formal process or procedure mandated by a regulation, such as consultation, filing, or public announcement."@en,
+        "A formal process or procedure required by a regulation, such as an assessment, review, or approval."@en,
+        "法规所要求的正式过程或程序，例如评估、审查或批准。"@zh,
+        "由法规强制规定的正式流程或程序，如征求意见、备案或公告。"@zh .
+
+larule:RestrictedWorkActivity a owl:Class ;
+    rdfs:label "Restricted Work Activity"@en,
+        "受限制的作业活动"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Activity ;
+    skos:definition "A work activity that is subject to specific restrictions or requires prior consent when performed in a designated area."@en,
+        "在指定区域内进行时受到特定限制或需要事先同意的作业活动。"@zh .
+
+larule:SafetyAssessment a owl:Class ;
+    rdfs:label "Safety Assessment"@en,
+        "安全评估"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Assessment,
+        larule:Process ;
+    skos:definition "A formal process to evaluate the safety of operations, facilities, or procedures."@en,
+        "A systematic process to evaluate potential hazards and risks associated with an activity, system, or location."@en,
+        "A systematic process to identify hazards and evaluate the safety risks associated with a system, project, or operation."@en,
+        "一个用于识别危险并评估与系统、项目或运营相关的安全风险的系统性过程。"@zh,
+        "用以评估与某项活动、系统或位置相关的潜在危害和风险的系统性过程。"@zh,
+        "评估运营、设施或程序安全的正式流程。"@zh .
+
+larule:SecurityZoneSubtype a owl:Class ;
+    rdfs:label "Security Zone Subtype"@en,
+        "安全保卫区子类型"@zh ;
+    rdfs:subClassOf larule:SecurityZone ;
+    skos:definition "A classification for subtypes of security zones based on their function and access control level, such as Core, Controlled, or Restricted areas."@en,
+        "基于功能和准入控制级别对安全保卫区子类型进行的分类，例如核心区、控制区或限制区。"@zh .
+
+larule:SurveyMarkClass a owl:Class ;
+    rdfs:label "Survey Mark Class"@en,
+        "测量标志等级"@zh ;
+    rdfs:subClassOf larule:Classification ;
+    skos:definition "The official classification or grade of a survey mark, which often determines its precision and the authority responsible for it."@en,
+        "测量标志的官方分类或等级，通常决定其精度和负责机构。"@zh .
+
+larule:SurveyingQualification a owl:Class ;
+    rdfs:label "Surveying Qualification"@en,
+        "测绘资质"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Authorization> ;
+    skos:definition "A formal certification granting a unit the authority to perform surveying activities, often with a specific level and scope."@en,
+        "授予一个单位执行测绘活动权力的正式认证，通常具有特定的等级和范围。"@zh .
+
+larule:TargetMarket a owl:Class ;
+    rdfs:label "Target Market"@en,
+        "目标市场"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest>,
+        owl:Thing ;
+    skos:definition "A specific group of consumers, often defined by geography or demographics, at which a product or marketing message is aimed."@en,
+        "产品或营销信息所针对的特定消费者群体，通常按地理或人口特征定义。"@zh .
+
+larule:Taxon a owl:Class ;
+    rdfs:label "Taxon"@en,
+        "分类单元"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest> ;
+    skos:definition "A unit in a taxonomic classification, having a specific rank (e.g., Order, Family) and name (e.g., Anseriformes, Anatidae)."@en,
+        "分类学中的一个单元，具有特定的等级（如目、科）和名称（如雁形目、鸭科）。"@zh .
+
+larule:TemporaryAirspace a owl:Class ;
+    rdfs:label "Temporary Airspace"@en,
+        "临时空域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Volume>,
+        larule:AirspaceVolume ;
+    skos:definition "An airspace volume established for a limited period for specific purposes, such as large events or security missions."@en,
+        "为特定目的（如大型活动或安保任务）在有限时间内设立的空域。"@zh .
+
+larule:TransitLifecycleActivity a owl:Class ;
+    rdfs:label "Transit Lifecycle Activity"@en,
+        "轨道交通生命周期活动"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Activity ;
+    skos:definition "A distinct phase or activity in the lifecycle of a transit project, such as planning, construction, or operation."@en,
+        "轨道交通项目生命周期中的一个独特阶段或活动，如规划、建设或运营。"@zh .
+
+larule:TrialOperation a owl:Class ;
+    rdfs:label "Trial Operation"@en,
+        "试运行"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "A phase of testing a new system or service before it is made fully operational, which can be with or without passengers."@en,
+        "在系统或服务完全投入运营之前对其进行测试的阶段，可以是载客或不载客的。"@zh .
+
+larule:UAVCategory a owl:Class ;
+    rdfs:label "UAV Category"@en,
+        "无人机分类"@zh ;
+    rdfs:subClassOf <http://example.org/aero#FeatureOfInterest>,
+        skos:Concept ;
+    skos:definition "A classification of Unmanned Aerial Vehicles based on criteria such as weight, size, or operational capabilities."@en,
+        "基于重量、尺寸或操作能力等标准对无人驾驶航空器进行的分类。"@zh .
+
+larule:UsageRightAcquisitionMethod a owl:Class ;
+    rdfs:label "Usage Right Acquisition Method"@en,
+        "使用权取得方式"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure> ;
+    skos:definition "The method by which the right to use a carrier for advertising is obtained."@en,
+        "获得广告载体使用权的方式。"@zh .
+
+larule:hasSubOrganization a owl:ObjectProperty ;
+    rdfs:label "has sub-organization"@en,
+        "拥有下级组织"@zh,
+        "有下级组织"@zh ;
+    rdfs:domain larule:GovernmentalOrganization,
+        larule:Organization ;
+    rdfs:range larule:GovernmentalOrganization,
+        larule:Organization ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    skos:definition "Relates a governmental organization to a subordinate organization within its hierarchy."@en,
+        "Relates an organization to a subordinate organization within a hierarchy."@en,
+        "将一个政府组织与其层级结构中的下级组织关联起来。"@zh,
+        "将一个组织与其层级结构中的下级组织相关联。"@zh .
+
+larule:reportsTo a owl:ObjectProperty ;
+    rdfs:label "reports to"@en,
+        "报告给"@zh ;
+    rdfs:domain larule:Agent ;
+    rdfs:range larule:Agent ;
+    skos:definition "Indicates a formal reporting relationship where one agent must provide information or reports to another."@en,
+        "表示一个主体必须向另一个主体提供信息或报告的正式报告关系。"@zh .
+
+larule:supervises a owl:ObjectProperty ;
+    rdfs:label "supervises"@en,
+        "监督"@zh ;
+    rdfs:domain larule:Regulator ;
+    rdfs:range owl:Thing ;
+    skos:definition "Specifies that a regulator oversees the activities or compliance of an entity or the state of an object."@en,
+        "指明监管机构监督某个实体的活动、合规性或某个对象的状态。"@zh .
+
+larule:AdministrativeRegion a owl:Class ;
+    rdfs:label "Administrative Region"@en,
+        "行政区域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        <http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing> ;
+    skos:definition "A geographic area defined for administrative purposes, such as a province, state, or county."@en,
+        "为行政目的而定义的地理区域，如省、州或县。"@zh .
+
+larule:AgentRole a owl:Class ;
+    rdfs:label "Agent Role"@en,
+        "参与者角色"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Entity>,
+        larule:Role ;
+    skos:definition "The specific function or capacity of an agent in a particular context, such as an advertiser, implementer, or regulator."@en,
+        "参与者在特定情境下的具体职能或身份，例如广告主、实施者或监管者。"@zh .
+
+larule:ArchitecturalConstraint a owl:Class ;
+    rdfs:label "Architectural Constraint"@en,
+        "建筑规约"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint> ;
+    skos:definition "A rule or set of rules governing the physical characteristics of construction in a specific zone."@en,
+        "在特定区域内，管控建筑物理特征的规则。"@zh .
+
+larule:GuidingPrinciple a owl:Class ;
+    rdfs:label "Guiding Principle"@en,
+        "指导原则"@zh ;
+    rdfs:subClassOf owl:Thing ;
+    skos:definition "A fundamental idea or rule that guides the formation of policies, regulations, and actions."@en,
+        "A fundamental principle that guides the formulation and implementation of a regulation or plan."@en,
+        "A fundamental proposition or value that guides the formulation and interpretation of a regulation or policy."@en,
+        "A fundamental proposition or value that serves as the foundation for a system of belief, behavior, or for a chain of reasoning, such as in a regulation."@en,
+        "A fundamental rule or belief that guides actions and decisions, often stipulated in regulations or policies."@en,
+        "作为信念、行为体系或法规等推理链基础的基本主张或价值观。"@zh,
+        "指导政策、法规和行动制定的基本理念或规则。"@zh,
+        "指导法规或政策制定和解释的基本主张或价值观。"@zh,
+        "指导法规或规划制定与实施的基本原则。"@zh,
+        "指导行动和决策的基本规则或信念，通常在法规或政策中规定。"@zh .
+
+larule:LegalArticle a owl:Class ;
+    rdfs:label "Legal Article"@en,
+        "法律条款"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        skos:Concept ;
+    skos:definition "A distinct, numbered section of a legal text, such as a regulation or law."@en,
+        "A specific, numbered article within a legal or regulatory document."@en,
+        "法律或法规文件中的特定编号条款。"@zh,
+        "法律文本中一个独特的、有编号的章节，如条例或法律中的条款。"@zh .
+
+larule:LegalReference a owl:Class ;
+    rdfs:label "Legal Reference"@en,
+        "法律条文引用"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact> ;
+    skos:definition "A reference to a specific part of a legal document, such as an article or section."@en,
+        "对法律文件特定部分的引用，如条款或章节。"@zh .
+
+larule:MilitaryAuthorityLevel a owl:Class ;
+    rdfs:label "Military Authority Level"@en,
+        "军事机关级别"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A classification of military authority echelons used for determining jurisdiction and approval powers."@en,
+        "用于确定管辖权和审批权限的军事权力梯队分类。"@zh .
+
+larule:PenaltySeverity a owl:Class ;
+    rdfs:subClassOf <http://example.org/aero#Quality>,
+        larule:PenaltyAspect .
+
+larule:PenaltyStructure a owl:Class ;
+    rdfs:label "Penalty Structure"@en,
+        "处罚结构"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:PenaltyAspect ;
+    skos:definition "A structured representation of a penalty, allowing for conditions, value ranges, and units."@en,
+        "对处罚的结构化表示，允许包含条件、金额范围和单位。"@zh .
+
+larule:RegulatoryPlan a owl:Class ;
+    rdfs:label "Regulatory Plan"@en,
+        "监管规划"@zh,
+        "管理规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:InformationContentEntity,
+        larule:LegalDocument ;
+    skos:definition "A formal document that outlines the strategic and detailed requirements for a regulated activity, such as the placement of outdoor advertising."@en,
+        "A formal plan, such as a development or usage plan, created by a regulatory body to guide activities within its jurisdiction."@en,
+        "A formal plan, such as a special plan for outdoor advertising, that outlines regulations, zoning, technical specifications, and other criteria for a regulated activity."@en,
+        "一份正式文件，概述了受监管活动的战略和详细要求，例如户外广告的设置。"@zh,
+        "一份正式的规划，例如户外广告专项规划，其中概述了受监管活动的法规、分区、技术规范和其他标准。"@zh,
+        "由监管机构制定的正式规划，如发展规划或使用规划，用以指导其管辖范围内的活动。"@zh .
+
+larule:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part"@en,
+        "包含部分"@zh ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:Article ;
+    rdfs:subClassOf <http://example.org/aero#hasPart> ;
+    skos:definition "Relates a legal document to its constituent parts, such as articles or sections."@en,
+        "关联一个法律文件及其组成部分，如法条或章节。"@zh .
+
+larule:regulates a owl:ObjectProperty ;
+    rdfs:label "管辖主体" ;
+    rdfs:domain larule:RegulatoryNorm ;
+    rdfs:range larule:LegalActor ;
+    rdfs:subClassOf <http://example.org/aero#appliesTo> ;
+    rdfs:subPropertyOf ns1:governs .
+
+larule:AirportProtectionZoneType a owl:Class ;
+    rdfs:label "Airport Protection Zone Type"@en,
+        "机场保护区类型"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A classification for different types of legally defined protection zones around an airport."@en,
+        "依法定义的机场周围不同类型保护区的分类。"@zh .
+
+larule:AirspaceCategory a owl:Class ;
+    rdfs:label "Airspace Category"@en,
+        "空域类别"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A classification of airspace based on the level of control and services provided, as defined in regulations."@en,
+        "根据法规定义的、基于所提供管制和服务的空域分类。"@zh .
+
+larule:Assessment a owl:Class ;
+    rdfs:label "Assessment"@en,
+        "评估"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity> ;
+    skos:definition "A process of making a judgment about the amount, number, or value of something; an evaluation."@en,
+        "对事物的数量或价值等做出判断的过程；一种评价。"@zh .
+
+larule:ControlledAirspace a larule:AirspaceCategory,
+        owl:Class ;
+    rdfs:label "管制空域",
+        "Controlled Airspace"@en,
+        "管制空域"@zh ;
+    larule:controlAuthority larule:ATMBureau ;
+    larule:requiresPermission true ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:Airspace .
+
+larule:GovernmentalOrganization a owl:Class ;
+    rdfs:label "Governmental Organization"@en,
+        "政府组织机构"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Organization ;
+    skos:definition "An organization that is part of the structure of a government, such as a ministry, department, or agency."@en,
+        "作为政府结构一部分的组织，例如部、司、局等。"@zh .
+
+larule:OrganizationalFunction a owl:Class ;
+    rdfs:label "Organizational Function"@en,
+        "组织职能"@zh .
+
+larule:PenaltyType a owl:Class ;
+    rdfs:label "Penalty Type"@en,
+        "处罚类型"@zh ;
+    rdfs:subClassOf larule:PenaltyAspect ;
+    skos:definition "A classification for penalties and legal consequences for violating a regulation."@en,
+        "对违反法规行为的处罚和法律后果的分类。"@zh .
+
+larule:RadioServicePurpose a owl:Class ;
+    rdfs:label "Radio Service Purpose"@en,
+        "无线电业务用途"@zh ;
+    rdfs:subClassOf larule:Purpose ;
+    skos:definition "The intended application or function of a radio service."@en,
+        "无线电业务的预期应用或功能。"@zh .
+
+larule:RegulatedActivity a owl:Class ;
+    rdfs:label "Regulated Activity"@en,
+        "受监管活动"@zh,
+        "受管制活动"@zh,
+        "受规管活动"@zh,
+        "受规管的活动"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Activity ;
+    skos:definition "A class of activities that are subject to specific rules or procedures under a regulation, especially within a defined zone."@en,
+        "A specific type of activity that is subject to regulation within a defined zone or context, such as piling, drilling, or hoisting."@en,
+        "A type of activity, such as construction or operation, that is subject to regulatory oversight."@en,
+        "An action or process that is subject to rules, restrictions, or prohibitions by a regulatory norm."@en,
+        "受法规、限制或禁令约束的行动或过程。"@zh,
+        "受监管监督的一种活动类型，例如建设或运营。"@zh,
+        "在指定区域或背景下受到管制的特定类型的活动，例如打桩、钻探或吊装。"@zh,
+        "在法规下，特别是在特定区域内，受特定规则或程序约束的一类活动。"@zh .
+
+larule:Responsibility a owl:Class ;
+    rdfs:label "Responsibility"@en,
+        "职责"@zh,
+        "责任"@zh ;
+    rdfs:comment "A specific duty or task assigned to a legal actor by a regulatory norm."@en,
+        "A specific duty or task that an organization or person is required to perform."@en,
+        "由法规规范分配给法律主体的特定责任或任务。"@zh,
+        "要求组织或个人履行的特定责任或任务。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        larule:LegalProvision ;
+    skos:definition "A duty or task that a legal actor is required to perform, which can be categorized by type (e.g., construction, maintenance, financial)."@en,
+        "法律主体需要履行的职责或任务，可按类型（如建设、维护、财务）分类。"@zh .
+
+larule:SafetyRequirementType a owl:Class ;
+    rdfs:label "Safety Requirement Type"@en,
+        "安全要求类型"@zh ;
+    skos:definition "A classification of specific safety and operational requirements."@en,
+        "对特定安全和运营要求的分类。"@zh .
+
+larule:UrbanRailTransitSystemType a owl:Class ;
+    rdfs:label "Urban Rail Transit System Type"@en,
+        "城市轨道交通系统类型"@zh ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A classification of urban rail transit systems based on their technology and operational characteristics, as defined in regulations."@en,
+        "根据法规定义的，基于技术和运营特征对城市轨道交通系统进行的分类。"@zh .
+
+larule:cooperatesWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "cooperates with"@en,
+        "与...协作"@zh,
+        "与...合作"@zh,
+        "与之合作"@zh,
+        "协同合作"@zh,
+        "合作于"@zh ;
+    rdfs:domain larule:GovernmentAgency,
+        larule:LegalActor,
+        larule:Regulator ;
+    rdfs:range larule:GovernmentAgency,
+        larule:LegalActor,
+        larule:Regulator ;
+    owl:propertyChainAxiom [ ],
+        [ rdf:first larule:cooperatesWith ] ;
+    skos:definition "A relationship indicating a cooperative arrangement between two actors, such as for cross-regional tourism development."@en,
+        "Describes a collaborative relationship between entities for a common purpose."@en,
+        "Indicates a cooperation relationship between two regulatory bodies or departments as specified in regulations."@en,
+        "Indicates a cooperative or joint relationship between two regulatory bodies in performing a task."@en,
+        "Indicates a formal or informal collaborative relationship between two legal actors."@en,
+        "Represents a cooperative relationship between two entities, such as government jurisdictions or agencies."@en,
+        "描述实体为共同目标而建立的协作关系。"@zh,
+        "表示两个实体（如政府辖区或机构）之间的协作关系。"@zh,
+        "表示两个法律行为者之间存在正式或非正式的合作关系。"@zh,
+        "表示两个监管机构在执行任务时的合作或联合关系。"@zh,
+        "表示两个行动者之间存在合作安排的关系，例如跨区域旅游发展合作。"@zh,
+        "表示法规中指定的两个监管机构或部门之间的合作关系。"@zh .
+
+larule:hasResponsibility a rdf:Property,
+        owl:ObjectProperty ;
+    rdfs:label "has responsibility"@en,
+        "负有职责"@zh,
+        "负有责任"@zh ;
+    rdfs:comment "Links a regulator to a specific responsibility it holds."@en,
+        "将监管机构与其承担的特定职责联系起来。"@zh ;
+    rdfs:domain larule:GovernmentDepartment,
+        larule:LegalActor,
+        larule:Regulator ;
+    rdfs:range larule:GovernmentalResponsibility,
+        larule:Responsibility,
+        rdfs:Literal,
+        skos:Concept ;
+    skos:definition "Links a government department to its specified duties or areas of responsibility."@en,
+        "Links a legal actor to a specific duty or responsibility textually described in a regulation."@en,
+        "Links a legal actor to a specific responsibility it must fulfill."@en,
+        "Links a legal actor, such as a government department, to a specific responsibility it holds."@en,
+        "将政府部门与其特定的职责或责任领域联系起来。"@zh,
+        "将法律主体与其在法规中被文本描述的特定职责或责任联系起来。"@zh,
+        "将法律主体与其必须履行的特定职责联系起来。"@zh,
+        "将法律行为者（如政府部门）与其承担的特定职责相关联。"@zh .
+
+larule:ActorRole a owl:Class ;
+    rdfs:label "Actor Role"@en,
+        "参与者角色"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Configuration>,
+        larule:Role ;
+    skos:definition "The function or capacity in which a legal actor participates in a process or regulation."@en,
+        "法律主体在流程或法规中所扮演的职能或身份。"@zh .
+
+larule:Condition a owl:Class ;
+    rdfs:label "Condition"@en,
+        "条件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#State> ;
+    skos:definition "A state or circumstance that can trigger a rule, obligation, or event."@en,
+        "能够触发规则、义务或事件的状态或情况。"@zh .
+
+larule:GovernmentAgency a owl:Class ;
+    rdfs:label "Government Agency"@en,
+        "政府机构"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Regulator ;
+    skos:definition "A specific government department or agency with regulatory or management responsibilities."@en,
+        "负有监管或管理职责的特定政府部门或机构。"@zh .
+
+larule:GovernmentPlan a owl:Class ;
+    rdfs:label "Government Plan"@en,
+        "政府规划"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        larule:InformationObject,
+        owl:Thing ;
+    skos:definition "A formal plan created by a government body to guide development, such as a tourism plan, spatial plan, or transportation plan."@en,
+        "A formal plan or strategy document created by a government body, such as a tourism development plan or a territorial space plan."@en,
+        "A formal planning document created by a government body to guide development or management in a specific domain, such as industry or infrastructure."@en,
+        "由政府机构为指导发展而制定的正式规划，如旅游规划、空间规划或交通规划。"@zh,
+        "由政府机构制定的正式规划或战略文件，如旅游发展规划或国土空间规划。"@zh,
+        "由政府机构制定的正式规划文件，用以指导特定领域（如产业或基础设施）的发展或管理。"@zh .
+
+larule:Hazard a owl:Class ;
+    rdfs:label "Hazard"@en,
+        "危害因素"@zh,
+        "隐患"@zh ;
+    rdfs:subClassOf <http://example.org/aero#State>,
+        owl:Thing ;
+    skos:definition "A potential source of harm or adverse effect on a system, facility, or operation."@en,
+        "A potential source of harm or an adverse health effect on a person or persons."@en,
+        "对人造成伤害或不良健康影响的潜在来源。"@zh,
+        "对系统、设施或操作造成伤害或不利影响的潜在来源。"@zh .
+
+larule:ModificationType a owl:Class ;
+    rdfs:label "Modification Type"@en,
+        "修订类型"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Entity> ;
+    skos:definition "A classification of legal modification actions."@en,
+        "法律修订行为的分类。"@zh .
+
+larule:Operator a owl:Class ;
+    rdfs:label "运营商",
+        "Operator"@en,
+        "经营管理单位"@zh ;
+    ns1:hasRole [ ] ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Agent,
+        larule:LegalActor ;
+    skos:definition "An agent or organization responsible for the daily operation and management of a facility or service."@en,
+        "负责设施或服务日常运营和管理的代理人或组织。"@zh .
+
+larule:PlanningDocument a owl:Class ;
+    rdfs:label "Planning Document"@en,
+        "规划文件"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Artifact>,
+        larule:Document,
+        larule:InformationObject ;
+    skos:definition "A document that outlines plans, strategies, or zoning for a specific purpose, such as resource management or development."@en,
+        "A formal document outlining a plan, such as a basic surveying plan or an annual plan."@en,
+        "A formal document outlining a plan, such as a line network plan, construction plan, or land use plan."@en,
+        "A formal document outlining plans for a project, such as a network plan or land use plan."@en,
+        "A formal document that outlines plans for development, construction, or networks."@en,
+        "为特定目的（如资源管理或开发）概述计划、战略或区划的文件。"@zh,
+        "概述发展、建设或网络规划的正式文件"@zh,
+        "概述计划的正式文件，例如基础测绘规划或年度计划。"@zh,
+        "概述计划的正式文件，例如线网规划、建设规划或用地规划。"@zh,
+        "概述项目规划的正式文件，例如线网规划或用地规划。"@zh .
+
+larule:ProtectedZone rdfs:subClassOf larule:GeographicZone .
+
+larule:TransportMode a owl:Class ;
+    rdfs:label "Transport Mode"@en,
+        "运输方式"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Entity> .
+
+larule:Authorization a owl:Class ;
+    rdfs:label "授权规范",
+        "Authorization"@en,
+        "批准/许可"@zh ;
+    larule:grants larule:FlightRight ;
+    rdfs:subClassOf <http://example.org/aero#Authorization>,
+        larule:RegulatoryNorm ;
+    skos:definition "A formal permission or approval from a competent authority that provides an exception to a general prohibition."@en,
+        "由主管当局授予的正式许可或批准，构成对一般性禁止的例外情况。"@zh .
+
+larule:GeographicZone a owl:Class ;
+    rdfs:label "Geographic Zone"@en,
+        "地理区域"@zh ;
+    rdfs:comment "A defined geographical area with specific characteristics or regulations."@en,
+        "具有特定特征或法规的已定义地理区域。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicRegion .
+
+larule:LandUseClassification a owl:Class ;
+    rdfs:label "Land Use Classification"@en,
+        "土地利用分类"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Constraint>,
+        lapeo:ClassificationSystem ;
+    skos:definition "A classification system for land or water areas based on safety, pollution levels, or permitted activities, as defined by regulations."@en,
+        "根据法规定义，基于安全性、污染程度或允许的活动对土地或水域进行的分类系统。"@zh .
+
+larule:Right a owl:Class ;
+    rdfs:label "权利" ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        ns1:Right .
+
+larule:SurveyingProject a owl:Class ;
+    rdfs:label "Surveying Project"@en,
+        "测绘项目"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Activity,
+        larule:Process ;
+    skos:definition "A planned undertaking involving surveying, mapping, or geographic information activities."@en,
+        "An organized endeavor to perform surveying and mapping activities."@en,
+        "为执行测绘活动而组织的工程项目。"@zh,
+        "涉及测绘、制图或地理信息活动的有计划的项目。"@zh .
+
+larule:GeographicArea a owl:Class ;
+    rdfs:label "Geographic Area"@en,
+        "地理区域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicRegion ;
+    skos:definition "A defined geographical region, such as a city, province, or special administrative zone, which can serve as a jurisdiction."@en,
+        "一个已定义的地理区域，例如城市、省份或特别行政区，可作为管辖区。"@zh .
+
+larule:GovernmentDepartment a owl:Class ;
+    rdfs:label "Government Department"@en,
+        "政府部门"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:Regulator ;
+    skos:definition "A specialized division of a government responsible for a specific area of public administration."@en,
+        "A specific administrative department of a government with defined responsibilities, such as development and reform, industry and information technology, etc."@en,
+        "A specific department or agency within a government responsible for a particular area of administration or regulation."@en,
+        "A specific department or agency within a government responsible for a particular function."@en,
+        "A specific department or division of a government responsible for a particular area of public administration."@en,
+        "A specific division of a government responsible for a particular area of public administration."@en,
+        "具有明确职责的政府行政部门，如发展改革、工业和信息化等。"@zh,
+        "政府内负责特定职能的具体部门或机构。"@zh,
+        "政府内部负责特定行政或监管领域的具体部门或机构。"@zh,
+        "负责特定公共管理领域的政府具体部门或司局。"@zh,
+        "负责特定公共行政领域的政府专门分支机构。"@zh,
+        "负责特定公共行政领域的政府具体部门。"@zh .
+
+larule:Mechanism a owl:Class ;
+    rdfs:label "Mechanism"@en,
+        "机制"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Procedure>,
+        owl:Thing ;
+    skos:definition "A structured process or system for achieving a purpose, such as a coordination committee or a consultation system."@en,
+        "A structured system or process designed to achieve a specific function, such as a coordination mechanism, a regulatory system, or a communication protocol."@en,
+        "为实现某一目的而建立的结构化流程或系统，例如协调委员会或会商制度。"@zh,
+        "为实现特定功能而设计的结构化系统或流程，例如协调机制、监管体系或沟通协议。"@zh .
+
+larule:RegulatedZone a owl:Class ;
+    rdfs:label "Regulated Zone"@en,
+        "受管制区域"@zh,
+        "管制区域"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Zone>,
+        larule:GeographicArea ;
+    skos:definition "A geographic area or volume of space subject to specific rules, regulations, or controls, as defined by a legal or administrative authority."@en,
+        "A geographic area subject to specific regulations."@en,
+        "受特定法规管制的地理区域。"@zh,
+        "由法律或行政当局定义的，受特定规则、法规或管制约束的地理区域或空间。"@zh .
+
+larule:RegulatoryEvent a owl:Class ;
+    rdfs:label "监管事件" ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        ns1:Event ;
+    time:inTime time:Instant .
+
+larule:Penalty a owl:Class ;
+    rdfs:label "Penalty"@en,
+        "处罚"@zh,
+        "罚则"@zh ;
+    rdfs:comment "A punishment imposed for breaking a law, rule, or contract."@en,
+        "因违反法律、规则或合同而施加的惩罚。"@zh ;
+    rdfs:subClassOf larule:RegulatoryEvent,
+        owl:Thing ;
+    skos:definition "A punitive measure, typically a fine, imposed for a regulatory violation."@en,
+        "A punitive measure, typically a fine, imposed for violating a rule or obligation."@en,
+        "A regulatory event representing a punishment or fine imposed for a violation of a rule or obligation."@en,
+        "A structured representation of a consequence for violating an obligation, including actions, fines, and conditions."@en,
+        "A structured representation of a penalty for violating a rule, which may include monetary fines, corrective actions, and conditions."@en,
+        "一种代表因违反规则或义务而施加的惩罚或罚款的监管事件。"@zh,
+        "因违反法规而采取的惩罚性措施，通常是罚款。"@zh,
+        "因违反规则或义务而施加的惩罚性措施，通常是罚款。"@zh,
+        "对违反义务后果的结构化表示，包括措施、罚款和条件。"@zh,
+        "对违反规则的处罚的结构化表示，可包括罚款、纠正措施和条件。"@zh .
+
+larule:ProjectPhase a owl:Class ;
+    rdfs:label "Project Phase"@en,
+        "项目阶段"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Activity>,
+        larule:Process ;
+    skos:definition "A distinct phase in the lifecycle of a project, such as planning, construction, or operation."@en,
+        "A distinct stage in a project lifecycle, such as construction, testing, or operation."@en,
+        "A distinct stage in the lifecycle of a construction or operational project."@en,
+        "A distinct stage in the lifecycle of a project, such as planning, construction, or operation."@en,
+        "A distinct stage within the lifecycle of a project, such as feasibility study, construction, or initial operation."@en,
+        "建设或运营项目生命周期中的一个明确阶段"@zh,
+        "项目生命周期中的一个独特阶段，例如可行性研究、建设或初期运营。"@zh,
+        "项目生命周期中的一个独特阶段，例如建设、测试或运营。"@zh,
+        "项目生命周期中的一个独特阶段，如规划、建设或运营。"@zh,
+        "项目生命周期中的一个独立阶段，例如规划、建设或运营。"@zh .
+
+larule:Person a owl:Class ;
+    rdfs:label "Person / Individual"@en,
+        "个人"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor ;
+    skos:definition "An individual human being as a legal actor."@en,
+        "作为法律行为主体的单个自然人。"@zh .
+
+larule:Obligation a owl:Class ;
+    rdfs:label "义务" ;
+    larule:deadline xsd:duration ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        ns1:Obligation .
+
+larule:Organization a owl:Class ;
+    rdfs:label "Organization / Unit"@en,
+        "组织/单位"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor ;
+    skos:definition "A legal entity comprising one or more people, such as a company, institution, or association, having a particular purpose."@en,
+        "由一人或多人组成的具有特定目的的法律实体，如公司、机构或协会。"@zh .
+
+larule:Plan a owl:Class ;
+    rdfs:label "Plan"@en,
+        "规划"@zh,
+        "规划方案"@zh ;
+    rdfs:comment "A formal document outlining a set of intended actions or policies, such as a land use plan or emergency plan."@en,
+        "阐述一系列预期行动或政策的正式文件，例如土地使用规划或应急预案。"@zh ;
+    rdfs:subClassOf <http://example.org/aero#Plan>,
+        larule:InformationObject,
+        owl:Thing,
+        skos:Concept ;
+    skos:definition "A detailed proposal for doing or achieving something, especially a formal document related to development, land use, or transportation."@en,
+        "A detailed proposal for doing or achieving something, especially in a formal or official capacity, such as urban development or transportation."@en,
+        "A detailed proposal for doing or achieving something, especially in the context of engineering, construction, or operations."@en,
+        "A detailed proposal for doing or achieving something, often of a strategic or regulatory nature."@en,
+        "A detailed proposal for doing or achieving something, such as a special plan or an implementation scheme stipulated by a regulation."@en,
+        "A formal document outlining goals and steps for a project or development, such as a Network Plan or Construction Plan."@en,
+        "A formal document outlining goals, strategies, and actions, such as a development or layout plan."@en,
+        "一份正式文件，概述项目或发展的目标和步骤，例如线网规划或建设规划。"@zh,
+        "为做某事或实现某个目标而制定的详细方案，通常具有战略性或法规性。"@zh,
+        "为做某事或实现某事而制定的详细建议，特别是与开发、土地使用或交通相关的正式文件。"@zh,
+        "为完成或实现某事而制定的详细提案，尤指在工程、建设或运营背景下。"@zh,
+        "为实现某事而制定的详细方案，尤指官方或正式的规划，如城市发展或交通规划。"@zh,
+        "概述目标、战略和行动的正式文件，如发展规划或布局方案。"@zh,
+        "由法规等规定的，为实现特定目标而制定的详细方案，例如专项规划或实施方案。"@zh .
+
+larule:LegalActor a owl:Class ;
+    rdfs:label "法律主体" ;
+    ns1:hasRole ns1:Role ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        ns1:LegalAgent ;
+    owl:equivalentClass ns1:LegalAgent .
+
+larule:Regulator a owl:Class ;
+    rdfs:label "监管机构" ;
+    rdfs:subClassOf <http://example.org/aero#Agent>,
+        larule:LegalActor ;
+    owl:equivalentClass [ ] .
+
+larule:RegulatoryNorm a owl:Class ;
+    rdfs:label "监管规范" ;
+    ns1:hasNormStructure [ ns1:normObligation larule:Obligation ;
+            ns1:normRight larule:Right ;
+            ns1:normSubject larule:LegalActor ],
+        ns1:NormativeStatement ;
+    rdfs:subClassOf <http://example.org/aero#Provision>,
+        ns1:Norm ;
+    owl:equivalentClass ns1:Norm .
+
+[] owl:someValuesFrom larule:Organization .
+
+[] rdf:first larule:reportsTo .
+
+[] rdf:first larule:Obligation .
+
+[] rdf:first larule:Penalty .
+
+[] rdf:first larule:cooperatesWith .
+
+[] rdf:first larule:cooperatesWith .
+
